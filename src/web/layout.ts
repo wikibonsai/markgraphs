@@ -108,7 +108,7 @@ export function layoutWeb(web: Web): WebLayout {
     const x: number = dir * (core.width / 2 + SIDE);
     const relations: WebRelation[] = on(side);
     const tall: number = relations.reduce((h: number, r: WebRelation): number => h + HEAD + r.concepts.length * ROW, 0)
-      + Math.max(0, relations.length - 1) * GROUP_GAP;
+                       + Math.max(0, relations.length - 1) * GROUP_GAP;
     let y: number = -tall / 2;
     for (const r of relations) {
       const nodes: WebNode[] = r.concepts.map((name: string, i: number): WebNode =>

@@ -28,8 +28,8 @@ function singular(key: string): string {
 function strings(value: unknown): string[] {
   const list: unknown[] = Array.isArray(value) ? value.flat(Infinity) : [value];
   return list.filter((v: unknown): boolean => v !== null && v !== undefined)
-    .map((v: unknown): string => bare(String(v)))
-    .filter((v: string): boolean => v !== '');
+             .map((v: unknown): string => bare(String(v)))
+             .filter((v: string): boolean => v !== '');
 }
 
 /** an entry from attributes already read: a plural key joins its singular */

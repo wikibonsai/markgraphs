@@ -89,7 +89,7 @@ export class LabelLayer {
     const open: boolean = s.open[i] === 1;
     const up: number = hub && open ? s.thick(i) * Math.max(0.45, Math.min(1.5, s.k)) / 2 / fs : 1;
     const state: string = `${x.toFixed(1)},${y.toFixed(1)},${fs.toFixed(3)},${opacity.toFixed(2)},${open},${i === s.selected},`
-      + `${i === s.hovered},${this.look.paper},${s.k < 0.55},${s.row * s.k < 20},${w | 0}`;
+                        + `${i === s.hovered},${this.look.paper},${s.k < 0.55},${s.row * s.k < 20},${w | 0}`;
     if (l.state === state) { return; }
     l.state = state;
     const st: CSSStyleDeclaration = l.el.style;

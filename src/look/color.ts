@@ -72,8 +72,8 @@ export class Color {
   // HSL of the linear channels, or of the gamma encoded ones
   getHSL(srgb: boolean = false): HSL {
     return srgb
-      ? rgbToHsl(linearToSrgb(this.r), linearToSrgb(this.g), linearToSrgb(this.b))
-      : rgbToHsl(this.r, this.g, this.b);
+         ? rgbToHsl(linearToSrgb(this.r), linearToSrgb(this.g), linearToSrgb(this.b))
+         : rgbToHsl(this.r, this.g, this.b);
   }
 
   setHSL(h: number, s: number, l: number, srgb: boolean = false): this {
