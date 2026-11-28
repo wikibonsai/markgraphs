@@ -61,7 +61,11 @@ export class LabelLayer {
     if (dots.length > 0) {
       const d: HTMLDivElement = document.createElement('div');
       d.className = 'dots';
-      for (const c of dots) { const dot: HTMLElement = document.createElement('i'); dot.style.background = c; d.append(dot); }
+      for (const c of dots) {
+        const dot: HTMLElement = document.createElement('i');
+        dot.style.background = c;
+        d.append(dot);
+      }
       el.append(d);
     }
     let toggle: HTMLButtonElement | null = null, badge: HTMLButtonElement | null = null;
@@ -69,7 +73,8 @@ export class LabelLayer {
       toggle = document.createElement('button');
       toggle.className = 'tg'; toggle.dataset.t = String(i);
       badge = document.createElement('button');
-      badge.className = 'bd'; badge.dataset.t = String(i); badge.tabIndex = -1; badge.setAttribute('aria-hidden', 'true');
+      badge.className = 'bd'; badge.dataset.t = String(i);
+      badge.tabIndex = -1; badge.setAttribute('aria-hidden', 'true');
       el.prepend(toggle); el.append(badge);
     }
     this.host.append(el);
@@ -138,7 +143,11 @@ export class LabelLayer {
         const b0: number = Math.max(0, ((y - 17) / CELL_H) | 0);
         const b1: number = Math.min(gh - 1, Math.max(0, ((y + 4) / CELL_H) | 0));
         let free: boolean = true;
-        for (let b: number = b0; b <= b1 && free; b++) { for (let a: number = a0; a <= a1; a++) { if (grid[b * gw + a]) { free = false; break; } } }
+        for (let b: number = b0; b <= b1 && free; b++) {
+          for (let a: number = a0; a <= a1; a++) {
+            if (grid[b * gw + a]) { free = false; break; }
+          }
+        }
         if (!free && !force(i)) { continue; }
         for (let b: number = b0; b <= b1; b++) { grid.fill(1, b * gw + a0, b * gw + a1 + 1); }
       }

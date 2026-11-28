@@ -82,7 +82,13 @@ export function bindInput(surface: InputSurface, scene: Scene, act: InputActions
     scene.ty += scene.whole() ? 0 : dy;
     scene.dirty = true;
   };
-  const onLeave = (): void => { if (scene.hovered >= 0) { scene.hovered = -1; scene.dirty = true; act.hover(-1); } };
+  const onLeave = (): void => {
+    if (scene.hovered >= 0) {
+      scene.hovered = -1;
+      scene.dirty = true;
+      act.hover(-1);
+    }
+  };
   const onUp = (e: PointerEvent): void => {
     touches.delete(e.pointerId);
     const onLabel: boolean = (e.target as HTMLElement).closest('button') !== null;
@@ -97,7 +103,10 @@ export function bindInput(surface: InputSurface, scene: Scene, act: InputActions
     e.preventDefault();
     scene.glide = null;
     const p: Point = at(e);
-    if (e.ctrlKey || e.metaKey) { act.zoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.008)), p.x, p.y); return; }
+    if (e.ctrlKey || e.metaKey) {
+      act.zoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.008)), p.x, p.y);
+      return;
+    }
     const m: number = e.deltaMode ? 24 : 1;
     act.moved();
     scene.tx -= (e.shiftKey ? e.deltaY : e.deltaX) * m;
@@ -107,7 +116,8 @@ export function bindInput(surface: InputSurface, scene: Scene, act: InputActions
   const onClick = (e: MouseEvent): void => {
     if (dragged) { dragged = false; return; }
     const b: HTMLElement = e.target as HTMLElement;
-    if (b.dataset.t) { act.toggle(Number(b.dataset.t)); } else if (b.dataset.i) { act.pick(Number(b.dataset.i)); }
+    if (b.dataset.t) { act.toggle(Number(b.dataset.t)); }
+    else if (b.dataset.i) { act.pick(Number(b.dataset.i)); }
   };
   const onDouble = (e: MouseEvent): void => {
     const b: HTMLElement = e.target as HTMLElement;

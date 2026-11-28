@@ -98,16 +98,27 @@ function drawWood(s: Scene, pen: Pen): number[] {
     const w1: number = Math.max(k < 0.3 ? 0.9 : 1.4, s.thick(i) * z * gr);
     const w0: number = limb ? w1 * 2.2 + 7 * z : Math.max(w1, Math.min(s.thick(p) * z * 0.85, w1 * 1.6));
     const si: number = bandOf(s, i);
-    if (Math.max(w0, w1) < 1.6) { const m: number = (x0 + x1) / 2; thin[si].moveTo(x0, y0); thin[si].bezierCurveTo(m, y0, m, y1, x1, y1); }
-    else if (s.rootShown && depth[i] === 1) { rootRibbon(pen, si, { x0, y0, w0, x1, y1, w1 }); }
-    else { ribbon(path[si], { x0, y0, w0, x1, y1, w1 }); }
+    if (Math.max(w0, w1) < 1.6) {
+      const m: number = (x0 + x1) / 2;
+      thin[si].moveTo(x0, y0);
+      thin[si].bezierCurveTo(m, y0, m, y1, x1, y1);
+    } else if (s.rootShown && depth[i] === 1) {
+      rootRibbon(pen, si, { x0, y0, w0, x1, y1, w1 });
+    } else {
+      ribbon(path[si], { x0, y0, w0, x1, y1, w1 });
+    }
     // the stalk its name stands on
     if (hub && x2 > x1) {
       const e: number = s.open[i] ? Math.max(w1 * 0.9, 1.6) : 1.6;
       path[si].rect(x1, y1 - e / 2, x2 - x1, e);
     }
     const hp: Path2D | null = lit.has(i) ? halo : warm.has(i) ? halo2 : null;
-    if (hp) { const m: number = (x0 + x1) / 2; hp.moveTo(x0, y0); hp.bezierCurveTo(m, y0, m, y1, x1, y1); if (hub) { hp.lineTo(x2, y1); } }
+    if (hp) {
+      const m: number = (x0 + x1) / 2;
+      hp.moveTo(x0, y0);
+      hp.bezierCurveTo(m, y0, m, y1, x1, y1);
+      if (hub) { hp.lineTo(x2, y1); }
+    }
   }
   // the root's own stalk
   if (s.rootShown && s.drawn.includes(0) && kids[0].length) {
@@ -119,7 +130,9 @@ function drawWood(s: Scene, pen: Pen): number[] {
   g.globalAlpha = look.dark ? 0.32 : 0.26; g.stroke(halo);
   g.globalAlpha = 0.22; g.stroke(halo2); g.globalAlpha = 1;
   for (let si: number = 0; si < bands; si++) {
-    g.fillStyle = g.strokeStyle = look.subjects[si]; g.lineWidth = k < 0.12 ? 0.8 : 1.4; g.stroke(thin[si]); g.fill(path[si]);
+    g.fillStyle = g.strokeStyle = look.subjects[si];
+    g.lineWidth = k < 0.12 ? 0.8 : 1.4;
+    g.stroke(thin[si]); g.fill(path[si]);
   }
   return shown;
 }
@@ -136,17 +149,26 @@ function drawKnots(s: Scene, pen: Pen, shown: number[]): void {
     if (kids[i].length) {
       if (s.span[i] * k < 3) { continue; }
       const r: number = Math.max(2, knotRadius(s, i) * z * gr) * (sel ? 1.35 : 1);
-      if (sel) { g.globalAlpha = 0.3; g.fillStyle = look.warm; g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.fill(); g.globalAlpha = 1; }
+      if (sel) {
+        g.globalAlpha = 0.3; g.fillStyle = look.warm;
+        g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.fill();
+        g.globalAlpha = 1;
+      }
       g.beginPath(); g.arc(x, y, r, 0, 7);
       g.fillStyle = s.open[i] ? (sel ? look.warm : bg) : wood; g.fill();
       g.lineWidth = Math.max(1.2, Math.min(2.4, r * 0.44)); g.strokeStyle = wood; g.stroke();
     } else if (k < 0.3 && s.opts.across > 0) {
       // (squeezed, far out: a square a leaf, and only every other one under a pixel)
       if (s.span[i] * k < 1.2 && i % 2) { continue; }
-      const r: number = Math.max(0.8, 6 * k); g.fillStyle = look.leaves[i] || look.root; g.fillRect(x, y - r, 2 * r, 2 * r);
+      const r: number = Math.max(0.8, 6 * k);
+      g.fillStyle = look.leaves[i] || look.root; g.fillRect(x, y - r, 2 * r, 2 * r);
     } else {
       const L: number = LEAF * z * gr * (sel ? 1.28 : 1);
-      if (sel) { g.globalAlpha = 0.35; g.fillStyle = look.pick; g.beginPath(); g.arc(x + L * 0.55, y, L * 0.62, 0, 7); g.fill(); g.globalAlpha = 1; }
+      if (sel) {
+        g.globalAlpha = 0.35; g.fillStyle = look.pick;
+        g.beginPath(); g.arc(x + L * 0.55, y, L * 0.62, 0, 7); g.fill();
+        g.globalAlpha = 1;
+      }
       g.setTransform(0, dpr * L, dpr * L, 0, dpr * x, dpr * y);
       g.fillStyle = look.leaves[i] || look.root; g.fill(leaf);
       if (sel) { g.lineWidth = 2 / L; g.strokeStyle = look.warm; g.stroke(leaf); }

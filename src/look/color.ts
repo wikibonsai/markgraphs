@@ -99,7 +99,10 @@ export class Color {
 
 /** WCAG relative luminance of an sRGB hex */
 export function luminance(hex: number): number {
-  const ch = (v: number): number => { const x: number = v / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+  const ch = (v: number): number => {
+    const x: number = v / 255;
+    return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+  };
   return 0.2126 * ch((hex >> 16) & 255) + 0.7152 * ch((hex >> 8) & 255) + 0.0722 * ch(hex & 255);
 }
 

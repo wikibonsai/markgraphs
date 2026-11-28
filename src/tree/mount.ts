@@ -200,7 +200,11 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     for (let i: number = root + 1; i < root + model.count[root]; i++) {
       if (model.kids[i].length && (root > 0 || model.depth[i] > 1 || v || rootShown)) { scene.open[i] = v; }
     }
-    if (root > 0) { scene.open[root] = v; } else if (!v && !rootShown) { for (const s of model.subjects) { scene.open[s] = 0; } }
+    if (root > 0) {
+      scene.open[root] = v;
+    } else if (!v && !rootShown) {
+      for (const s of model.subjects) { scene.open[s] = 0; }
+    }
     scene.relayout(-1);
     fit();
   }
@@ -230,7 +234,9 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     let to: number = -1;
     if (key === 'ArrowDown') { to = sib[j + 1] ?? -1; }
     if (key === 'ArrowUp') { to = sib[j - 1] ?? -1; }
-    if (key === 'ArrowRight' && model.kids[sel].length) { if (!scene.open[sel]) { toggle(sel); } else { to = model.kids[sel][0]; } }
+    if (key === 'ArrowRight' && model.kids[sel].length) {
+      if (!scene.open[sel]) { toggle(sel); } else { to = model.kids[sel][0]; }
+    }
     if (key === 'ArrowLeft') {
       if (scene.open[sel] && model.kids[sel].length) { toggle(sel); }
       else if (model.depth[sel] > (rootShown ? 0 : 2)) { to = model.parents[sel]; }
@@ -287,9 +293,12 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     if (t !== null && (EDITING.has(t.tagName) || t.isContentEditable)) { return; }
     if (e.metaKey || e.ctrlKey || e.altKey) { return; }
     if (e.key === 'Escape') { select(-1); return; }
-    if (e.key === ']') { setAll(1); } else if (e.key === '[') { setAll(0); }
-    else if (e.key === 'r') { reset(); } else if (e.key === 'f' || e.key === '0') { fit(); }
-    else if (e.key === '+' || e.key === '=') { zoomMid(1.25); } else if (e.key === '-') { zoomMid(0.8); }
+    if (e.key === ']') { setAll(1); }
+    else if (e.key === '[') { setAll(0); }
+    else if (e.key === 'r') { reset(); }
+    else if (e.key === 'f' || e.key === '0') { fit(); }
+    else if (e.key === '+' || e.key === '=') { zoomMid(1.25); }
+    else if (e.key === '-') { zoomMid(0.8); }
     else if (e.key.startsWith('Arrow')) { walk(e.key); }
     else { return; }
     e.preventDefault();
@@ -312,7 +321,10 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     resize();
     scene.relayout(-1, true);
     // a tree too wide to read whole opens on its limbs
-    if (opts.foldUnder !== undefined && widthFit() < opts.foldUnder) { scene.openRootOnly(); scene.relayout(-1, true); }
+    if (opts.foldUnder !== undefined && widthFit() < opts.foldUnder) {
+      scene.openRootOnly();
+      scene.relayout(-1, true);
+    }
     home();
   }
   function clear(): void {

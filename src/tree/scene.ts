@@ -113,8 +113,13 @@ export class Scene {
   // the tree as it opens: everything open under a shown root; a hidden root's subjects open, all under them folded
   openDefaults(): void {
     this.open.fill(0);
-    if (this.rootShown) { for (let i: number = 0; i < this.model.size; i++) { if (this.model.kids[i].length) { this.open[i] = 1; } } }
-    else { for (const s of this.model.subjects) { this.open[s] = 1; } }
+    if (this.rootShown) {
+      for (let i: number = 0; i < this.model.size; i++) {
+        if (this.model.kids[i].length) { this.open[i] = 1; }
+      }
+    } else {
+      for (const s of this.model.subjects) { this.open[s] = 1; }
+    }
   }
 
   // only the root open: the limbs shut
@@ -194,14 +199,27 @@ export class Scene {
     if (jump || this.opts.reducedMotion) {
       this.tall = this.tallTo; this.wide = this.wideTo;
       this.drawn = this.visible;
-      for (const i of this.visible) { this.drawnX[i] = this.x[i]; this.drawnY[i] = this.y[i]; this.drawnGrow[i] = 1; }
+      for (const i of this.visible) {
+        this.drawnX[i] = this.x[i];
+        this.drawnY[i] = this.y[i];
+        this.drawnGrow[i] = 1;
+      }
       for (const i of was) { if (!now.has(i)) { this.grow[i] = this.drawnGrow[i] = 0; } }
       this.tweenStart = -1;
     } else {
       // the nearest ancestor in a set: what a newcomer grows out of, what a leaver folds into
-      const up = (i: number, set: Set<number>): number => { let a: number = parents[i]; while (a > 0 && !set.has(a)) { a = parents[a]; } return a; };
+      const up = (i: number, set: Set<number>): number => {
+        let a: number = parents[i];
+        while (a > 0 && !set.has(a)) { a = parents[a]; }
+        return a;
+      };
       for (const i of this.visible) {
-        if (before.has(i)) { this.fromX[i] = this.drawnX[i]; this.fromY[i] = this.drawnY[i]; this.fromGrow[i] = this.drawnGrow[i]; continue; }
+        if (before.has(i)) {
+          this.fromX[i] = this.drawnX[i];
+          this.fromY[i] = this.drawnY[i];
+          this.fromGrow[i] = this.drawnGrow[i];
+          continue;
+        }
         this.came.push(i);
         const a: number = up(i, before);
         this.fromX[i] = a > 0 ? this.drawnX[a] + this.labelWidth(a) : 0;
@@ -212,7 +230,9 @@ export class Scene {
       this.left = gone;
       for (const i of gone) {
         const a: number = up(i, now);
-        this.fromX[i] = this.drawnX[i]; this.fromY[i] = this.drawnY[i]; this.fromGrow[i] = this.drawnGrow[i];
+        this.fromX[i] = this.drawnX[i];
+        this.fromY[i] = this.drawnY[i];
+        this.fromGrow[i] = this.drawnGrow[i];
         this.x[i] = a > 0 ? this.x[a] + this.labelWidth(a) : 0;
         this.y[i] = a > 0 ? this.y[a] : this.drawnY[i];
         this.grow[i] = 0;
@@ -246,7 +266,12 @@ export class Scene {
 
   // the glide lands at once
   settle(): void {
-    if (this.glide) { this.k = this.glide.k1; this.tx = this.glide.x1; this.ty = this.glide.y1; this.glide = null; }
+    if (this.glide) {
+      this.k = this.glide.k1;
+      this.tx = this.glide.x1;
+      this.ty = this.glide.y1;
+      this.glide = null;
+    }
     this.dirty = true;
   }
 
@@ -258,7 +283,11 @@ export class Scene {
     this.growth = growth;
     this.dirty = true;
     if (growth !== null) { return; }
-    for (const i of this.drawn) { this.drawnX[i] = this.x[i]; this.drawnY[i] = this.y[i]; this.drawnGrow[i] = this.grow[i]; }
+    for (const i of this.drawn) {
+      this.drawnX[i] = this.x[i];
+      this.drawnY[i] = this.y[i];
+      this.drawnGrow[i] = this.grow[i];
+    }
   }
 
   private grown(growth: (i: number) => number): void {
@@ -280,7 +309,10 @@ export class Scene {
         this.tweenStart = now;
         const endK: number = this.glide ? this.glide.k1 : this.k;
         const endY: number = !Number.isNaN(this.tyGoal) ? this.tyGoal : this.glide ? this.glide.y1 : this.ty;
-        for (const i of this.came) { const y: number = endY + this.y[i] * endK; this.skip[i] = y < -this.H * 0.5 || y > this.H * 1.5 ? 1 : 0; }
+        for (const i of this.came) {
+          const y: number = endY + this.y[i] * endK;
+          this.skip[i] = y < -this.H * 0.5 || y > this.H * 1.5 ? 1 : 0;
+        }
         for (const i of this.left) {
           const y: number = this.ty + this.fromY[i] * this.k;
           this.skip[i] = y < -this.H * 0.5 || y > this.H * 1.5 ? 1 : 0;
@@ -298,14 +330,20 @@ export class Scene {
       if (u === 1) {
         for (const i of this.came) { this.skip[i] = 0; }
         for (const i of this.left) { this.skip[i] = 0; this.drawnGrow[i] = 0; }
-        this.came = []; this.left = []; this.tweenStart = -1; this.tyGoal = NaN; this.drawn = this.visible;
+        this.came = [];
+        this.left = [];
+        this.tweenStart = -1;
+        this.tyGoal = NaN;
+        this.drawn = this.visible;
       }
       this.dirty = true;
     }
     if (this.glide) {
       const g: Glide = this.glide;
       const u: number = Math.min(1, (now - g.t) / GLIDE_MS), e: number = easeInOut(u);
-      this.k = g.k0 + (g.k1 - g.k0) * e; this.tx = g.x0 + (g.x1 - g.x0) * e; this.ty = g.y0 + (g.y1 - g.y0) * e;
+      this.k = g.k0 + (g.k1 - g.k0) * e;
+      this.tx = g.x0 + (g.x1 - g.x0) * e;
+      this.ty = g.y0 + (g.y1 - g.y0) * e;
       if (u >= 1) { this.glide = null; }
       this.dirty = true;
     }

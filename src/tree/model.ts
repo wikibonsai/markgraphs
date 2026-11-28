@@ -36,7 +36,9 @@ export function buildModel(data: TreeArrays): TreeModel {
   const subjects: number[] = kids[0];
   const subjectOf: Int16Array = new Int16Array(size).fill(-1);
   subjects.forEach((s: number, band: number): void => { subjectOf[s] = band; });
-  for (let i: number = 1; i < size; i++) { if (depth[i] > 1) { subjectOf[i] = subjectOf[parents[i]]; } }
+  for (let i: number = 1; i < size; i++) {
+    if (depth[i] > 1) { subjectOf[i] = subjectOf[parents[i]]; }
+  }
   const names: string[] = data.names.map((name: string): string => name.replace(/[-_]+/g, ' '));
   return { size, names, parents, kids, depth, count, subjectOf, subjects };
 }

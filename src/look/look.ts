@@ -100,7 +100,9 @@ export function treeLook(model: TreeModel, paper: Paper): TreeLook {
   // the bands: the subjects with children, in list order (a leaf straight off the root is in no band)
   const bandOf: Int16Array = new Int16Array(model.subjects.length).fill(-1);
   let n: number = 0;
-  model.subjects.forEach((s: number, k: number): void => { if (model.kids[s].length > 0) { bandOf[k] = n++; } });
+  model.subjects.forEach((s: number, k: number): void => {
+    if (model.kids[s].length > 0) { bandOf[k] = n++; }
+  });
   // (one band, or none: every branch the one tone)
   const banded: boolean = n > 1;
   // the leaf greens, one per top branch
