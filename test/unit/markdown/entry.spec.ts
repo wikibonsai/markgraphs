@@ -36,9 +36,13 @@ describe('readEntry', () => {
     assert.deepEqual(relation(readEntry(': aliases :: ML\n'), 'alias'), ['ML']);
   });
 
-  for (const text of ['', 'sorry, no']) {
-    it(`an entry with nothing in it: '${text}'`, () => assert.deepEqual(readEntry(text), { title: '', tldr: '', relations: [] }));
-  }
+  const testEmpty = (params: { text: string }) => (): void => {
+    assert.deepEqual(readEntry(params.text), { title: '', tldr: '', relations: [] });
+  };
+
+  it('an entry with nothing in it: \'\'', testEmpty({ text: '' }));
+
+  it('an entry with nothing in it: \'sorry, no\'', testEmpty({ text: 'sorry, no' }));
 
 });
 

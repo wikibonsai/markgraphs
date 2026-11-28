@@ -5,24 +5,40 @@ import * as markdown from '../../src/markdown';
 import * as tree from '../../src/tree';
 import * as web from '../../src/web';
 
+interface SurfaceCase {
+  surface: object;
+  names: string[];
+}
+
 // each subpath's surface as listed in the readme
-const SURFACES: [string, object, string[]][] = [
-  ['tree', tree, [
-    'fromNested', 'toArrays', 'packTree', 'unpackTree', 'buildModel', 'pathOf', 'layoutTree', 'thickness', 'branchView', 'fitView',
-    'scaleAcross', 'zoomView', 'revealView', 'holdTx', 'holdTy', 'isWhole', 'limbDrop', 'mountTree',
-  ]],
-  ['web', web, ['layoutWeb', 'mountWeb']],
-  ['markdown', markdown, ['bare', 'spoken', 'entryOf', 'readEntry', 'readTree']],
-  ['look', look, ['treeLook', 'webLook']],
-];
+const testSurface = (params: SurfaceCase) => (): void => {
+  assert.deepEqual(Object.keys(params.surface).sort(), [...params.names].sort());
+  for (const [key, value] of Object.entries(params.surface)) { assert.equal(typeof value, 'function', key); }
+};
 
 describe('surface', () => {
 
-  for (const [name, surface, names] of SURFACES) {
-    it(`/${name} exports every documented name, and nothing else`, () => {
-      assert.deepEqual(Object.keys(surface).sort(), [...names].sort());
-      for (const [key, value] of Object.entries(surface)) { assert.equal(typeof value, 'function', key); }
-    });
-  }
+  it('/tree exports every documented name, and nothing else', testSurface({
+    surface: tree,
+    names: [
+      'fromNested', 'toArrays', 'packTree', 'unpackTree', 'buildModel', 'pathOf', 'layoutTree', 'thickness', 'branchView', 'fitView',
+      'scaleAcross', 'zoomView', 'revealView', 'holdTx', 'holdTy', 'isWhole', 'limbDrop', 'mountTree',
+    ],
+  }));
+
+  it('/web exports every documented name, and nothing else', testSurface({
+    surface: web,
+    names: ['layoutWeb', 'mountWeb'],
+  }));
+
+  it('/markdown exports every documented name, and nothing else', testSurface({
+    surface: markdown,
+    names: ['bare', 'spoken', 'entryOf', 'readEntry', 'readTree'],
+  }));
+
+  it('/look exports every documented name, and nothing else', testSurface({
+    surface: look,
+    names: ['treeLook', 'webLook'],
+  }));
 
 });

@@ -10,16 +10,21 @@ describe('view', () => {
 
   describe('fitView', () => {
 
-    for (const [tall, wide] of [[100, 2000], [5000, 100], [50, 50]]) {
-      it(`fits ${wide} by ${tall} whole, centred`, () => {
-        const v: ViewTarget = fitView(room, tall, wide, { most: 1.15, squeeze: false });
-        assert.ok(wide * v.k <= 400 - 28 + 0.01);
-        assert.ok(tall * v.k <= 300 - 28 + 0.01);
-        assert.ok(Math.abs(v.tx * 2 + wide * v.k - 400) < 0.01);
-        assert.ok(Math.abs(v.ty * 2 + tall * v.k - 300) < 0.01);
-        assert.ok(v.k <= 1.15);
-      });
-    }
+    const testFits = (params: { tall: number; wide: number }) => (): void => {
+      const { tall, wide } = params;
+      const v: ViewTarget = fitView(room, tall, wide, { most: 1.15, squeeze: false });
+      assert.ok(wide * v.k <= 400 - 28 + 0.01);
+      assert.ok(tall * v.k <= 300 - 28 + 0.01);
+      assert.ok(Math.abs(v.tx * 2 + wide * v.k - 400) < 0.01);
+      assert.ok(Math.abs(v.ty * 2 + tall * v.k - 300) < 0.01);
+      assert.ok(v.k <= 1.15);
+    };
+
+    it('fits 2000 by 100 whole, centred', testFits({ tall: 100, wide: 2000 }));
+
+    it('fits 100 by 5000 whole, centred', testFits({ tall: 5000, wide: 100 }));
+
+    it('fits 50 by 50 whole, centred', testFits({ tall: 50, wide: 50 }));
 
     it('squeezed: only the height sets the scale, the tree hugs the left', () => {
       const v: ViewTarget = fitView({ W: 1440, H: 900, inset: { top: 0, right: 0, bottom: 32, left: 176 } }, 840, 9000, { most: 1, squeeze: true });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 import type { TreeModel } from '../../../src/tree/model';
-import type { TreeLook } from '../../../src/look/look';
+import type { Paper, TreeLook } from '../../../src/look/look';
 import { buildModel } from '../../../src/tree/model';
 import { bandTone, treeLook } from '../../../src/look/look';
 import { Color, contrast, cssHex, liftToContrast } from '../../../src/look/color';
@@ -18,18 +18,20 @@ describe('look', () => {
     assert.throws(() => bandTone(3, 3), /no band 3 of 3/);
   });
 
-  for (const paper of ['dark', 'light'] as const) {
-    it(`${paper}: every branch and leaf reads on the paper`, () => {
-      const look: TreeLook = treeLook(model, paper);
-      const bg: number = parseInt(look.bg.slice(1), 16);
-      assert.equal(look.subjects.length, 3);
-      for (const c of look.subjects) { assert.ok(contrast(parseInt(c.slice(1), 16), bg) >= 3, c); }
-      assert.ok(contrast(parseInt(look.bark.slice(1), 16), bg) >= 3, look.bark);
-      for (const i of [2, 3, 5, 6]) { assert.ok(contrast(parseInt(look.leaves[i].slice(1), 16), bg) >= 3, look.leaves[i]); }
-      assert.equal(look.leaves[1], '');
-      assert.equal(look.dark, paper === 'dark');
-    });
-  }
+  const testReads = (params: { paper: Paper }) => (): void => {
+    const look: TreeLook = treeLook(model, params.paper);
+    const bg: number = parseInt(look.bg.slice(1), 16);
+    assert.equal(look.subjects.length, 3);
+    for (const c of look.subjects) { assert.ok(contrast(parseInt(c.slice(1), 16), bg) >= 3, c); }
+    assert.ok(contrast(parseInt(look.bark.slice(1), 16), bg) >= 3, look.bark);
+    for (const i of [2, 3, 5, 6]) { assert.ok(contrast(parseInt(look.leaves[i].slice(1), 16), bg) >= 3, look.leaves[i]); }
+    assert.equal(look.leaves[1], '');
+    assert.equal(look.dark, params.paper === 'dark');
+  };
+
+  it('dark: every branch and leaf reads on the paper', testReads({ paper: 'dark' }));
+
+  it('light: every branch and leaf reads on the paper', testReads({ paper: 'light' }));
 
   it('subjects with children get different bands; a childless subject wears its leaf colour', () => {
     const look: TreeLook = treeLook(model, 'dark');

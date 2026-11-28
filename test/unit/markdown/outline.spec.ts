@@ -9,14 +9,19 @@ function outline(node: OutlineNode | null): unknown {
 
 describe('readTree', () => {
 
-  for (const indent of ['  ', '    ', '\t']) {
-    it(`reads ${JSON.stringify(indent)} indents`, () => {
-      assert.deepEqual(
-        outline(readTree(`- [[a]]\n${indent}- [[b]]\n${indent}${indent}- [[c]]\n${indent}- [[d]]`)),
-        ['a', ['b', ['c']], ['d']],
-      );
-    });
-  }
+  const testIndent = (params: { indent: string }) => (): void => {
+    const indent: string = params.indent;
+    assert.deepEqual(
+      outline(readTree(`- [[a]]\n${indent}- [[b]]\n${indent}${indent}- [[c]]\n${indent}- [[d]]`)),
+      ['a', ['b', ['c']], ['d']],
+    );
+  };
+
+  it('reads "  " indents', testIndent({ indent: '  ' }));
+
+  it('reads "    " indents', testIndent({ indent: '    ' }));
+
+  it('reads "\\t" indents', testIndent({ indent: '\t' }));
 
   it('several roots hang from a nameless one', () => assert.deepEqual(outline(readTree('- a\n- b')), ['', ['a'], ['b']]));
 
