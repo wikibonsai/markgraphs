@@ -27,7 +27,8 @@ describe('contract: a tree laid out', () => {
 
   const testLayout = (cse: LayoutCase) => (): void => {
     const out: tree.LayoutOut = { x: new Float32Array(4), y: new Float32Array(4), span: new Float32Array(4) };
-    const result: tree.LayoutResult = tree.layoutTree(MODEL, new Uint8Array(cse.open), { row: 30, rootShown: cse.rootShown, labelWidth: (): number => 40 }, out);
+    const opts: tree.LayoutOpts = { row: 30, rootShown: cse.rootShown, labelWidth: (): number => 40 };
+    const result: tree.LayoutResult = tree.layoutTree(MODEL, new Uint8Array(cse.open), opts, out);
     assert.deepStrictEqual({ result, x: [...out.x], y: [...out.y], span: [...out.span] }, cse.expected);
   };
 
@@ -81,14 +82,20 @@ describe('contract: a branch\'s thickness', () => {
 
   // success
 
-  it('a branch thickens with what it holds; a leaf is thin', testThick({ model: MODEL, expected: [3.9959794127895076, 3.352791934129513, 1.5, 1.5] }));
+  it('a branch thickens with what it holds; a leaf is thin', testThick({
+    model: MODEL,
+    expected: [3.9959794127895076, 3.352791934129513, 1.5, 1.5],
+  }));
 
   // edge
 
   it('a lone root is a leaf', testThick({ model: tree.buildModel({ names: ['r'], parents: [-1] }), expected: [1.5] }));
 
   it('a branch of 43 nodes or more is as thick as a branch gets', testThick({
-    model: tree.buildModel({ names: Array.from({ length: 44 }, (_: unknown, i: number): string => `n${i}`), parents: [-1, ...Array.from({ length: 43 }, (): number => 0)] }),
+    model: tree.buildModel({
+      names: Array.from({ length: 44 }, (_: unknown, i: number): string => `n${i}`),
+      parents: [-1, ...Array.from({ length: 43 }, (): number => 0)],
+    }),
     expected: [9, ...Array.from({ length: 43 }, (): number => 1.5)],
   }));
 
@@ -150,7 +157,10 @@ describe('contract: the view held in the window', () => {
 
   it('holdTy keeps a short tree below the top', testHold({ held: () => tree.holdTy(-500, 100, 1, 600), expected: 14 }));
 
-  it('holdTx keeps a hugging tree from standing right of the edge', testHold({ held: () => tree.holdTx(50, V, { wide: 2000, kx: 1, hug: true }), expected: 0 }));
+  it('holdTx keeps a hugging tree from standing right of the edge', testHold({
+    held: () => tree.holdTx(50, V, { wide: 2000, kx: 1, hug: true }),
+    expected: 0,
+  }));
 
   it('scaleAcross holds the scale open at least', testHold({ held: () => tree.scaleAcross(0.5, V, 2000, 0.8), expected: 0.5 }));
 
@@ -160,7 +170,10 @@ describe('contract: the view held in the window', () => {
 
   it('holdTy keeps a tall tree\'s top from dropping below 70', testHold({ held: () => tree.holdTy(500, 2000, 1, 600), expected: 70 }));
 
-  it('holdTx keeps a free tree from passing its far edge', testHold({ held: () => tree.holdTx(-5000, V, { wide: 2000, kx: 1, hug: false }), expected: -1214 }));
+  it('holdTx keeps a free tree from passing its far edge', testHold({
+    held: () => tree.holdTx(-5000, V, { wide: 2000, kx: 1, hug: false }),
+    expected: -1214,
+  }));
 
   it('scaleAcross with no width is the least', testHold({ held: () => tree.scaleAcross(0.5, V, 0, 0.8), expected: 0.8 }));
 

@@ -93,12 +93,28 @@ describe('contract: a tree mounted on a host', () => {
 
   it('a mount wears the paper it is given', testMount({
     opts: { paper: 'light' },
-    expected: { host: { ...HOST, paper: 'light' }, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: [] },
+    expected: {
+      host: { ...HOST, paper: 'light' },
+      labels: ALL,
+      toggles: ['0:true', '1:true'],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: [],
+    },
   }));
 
   it('toggle folds a branch and tells onFold', testMount({
     act: (m: tree.TreeMount): void => { m.toggle(1); },
-    expected: { host: HOST, labels: ['0:r', '1:a b', '4:e'], toggles: ['0:true', '1:false'], dots: 0, visible: 3, open: [true, false, false, false, false], events: ['fold 1 false'] },
+    expected: {
+      host: HOST,
+      labels: ['0:r', '1:a b', '4:e'],
+      toggles: ['0:true', '1:false'],
+      dots: 0,
+      visible: 3,
+      open: [true, false, false, false, false],
+      events: ['fold 1 false'],
+    },
   }));
 
   it('toggle on a leaf does nothing', testMount({
@@ -108,7 +124,15 @@ describe('contract: a tree mounted on a host', () => {
 
   it('collapseAll folds every branch under the root', testMount({
     act: (m: tree.TreeMount): void => { m.collapseAll(); },
-    expected: { host: HOST, labels: ['0:r', '1:a b', '4:e'], toggles: ['0:true', '1:false'], dots: 0, visible: 3, open: [true, false, false, false, false], events: [] },
+    expected: {
+      host: HOST,
+      labels: ['0:r', '1:a b', '4:e'],
+      toggles: ['0:true', '1:false'],
+      dots: 0,
+      visible: 3,
+      open: [true, false, false, false, false],
+      events: [],
+    },
   }));
 
   it('expandAll opens every branch again', testMount({
@@ -118,32 +142,80 @@ describe('contract: a tree mounted on a host', () => {
 
   it('select picks and tells onPick; select(-1) drops it and tells onUnpick', testMount({
     act: (m: tree.TreeMount): void => { m.select(2); m.select(-1); },
-    expected: { host: HOST, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: ['pick 2', 'unpick'] },
+    expected: {
+      host: HOST,
+      labels: ALL,
+      toggles: ['0:true', '1:true'],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: ['pick 2', 'unpick'],
+    },
   }));
 
   it('reset opens the defaults and drops the pick', testMount({
     act: (m: tree.TreeMount): void => { m.select(2); m.toggle(1); m.reset(); },
-    expected: { host: HOST, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: ['pick 2', 'fold 1 false', 'unpick'] },
+    expected: {
+      host: HOST,
+      labels: ALL,
+      toggles: ['0:true', '1:true'],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: ['pick 2', 'fold 1 false', 'unpick'],
+    },
   }));
 
   it('reveal opens a node\'s ancestors and picks it', testMount({
     act: (m: tree.TreeMount): void => { m.collapseAll(); m.reveal(3); },
-    expected: { host: HOST, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: ['pick 3'] },
+    expected: {
+      host: HOST,
+      labels: ALL,
+      toggles: ['0:true', '1:true'],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: ['pick 3'],
+    },
   }));
 
   it('focusBranch opens a folded branch', testMount({
     act: (m: tree.TreeMount): void => { m.toggle(1); m.focusBranch(1); },
-    expected: { host: HOST, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: ['fold 1 false', 'fold 1 true'] },
+    expected: {
+      host: HOST,
+      labels: ALL,
+      toggles: ['0:true', '1:true'],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: ['fold 1 false', 'fold 1 true'],
+    },
   }));
 
   it('find takes a name as read, its dashes as spaces', testMount({
     act: (m: tree.TreeMount): void => { m.select(m.find('a b')); },
-    expected: { host: HOST, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: ['pick 1'] },
+    expected: {
+      host: HOST,
+      labels: ALL,
+      toggles: ['0:true', '1:true'],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: ['pick 1'],
+    },
   }));
 
   it('setPaper wears the next paper', testMount({
     act: (m: tree.TreeMount): void => { m.setPaper('light'); },
-    expected: { host: { ...HOST, paper: 'light' }, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: [] },
+    expected: {
+      host: { ...HOST, paper: 'light' },
+      labels: ALL,
+      toggles: ['0:true', '1:true'],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: [],
+    },
   }));
 
   it('setData draws the next tree in place of the last', testMount({
@@ -158,28 +230,68 @@ describe('contract: a tree mounted on a host', () => {
 
   it('dispose leaves the host as it was', testMount({
     act: (m: tree.TreeMount): void => { m.dispose(); },
-    expected: { host: { classes: '', paper: undefined, canvases: 0 }, labels: [], toggles: [], dots: 0, visible: 5, open: [true, true, false, false, false], events: [] },
+    expected: {
+      host: { classes: '', paper: undefined, canvases: 0 },
+      labels: [],
+      toggles: [],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: [],
+    },
   }));
 
   it('keys on the host by default: [ folds all, ] opens all', testMount({
     act: (m: tree.TreeMount, d: Dom): void => { key(d, d.host, '['); },
-    expected: { host: HOST, labels: ['0:r', '1:a b', '4:e'], toggles: ['0:true', '1:false'], dots: 0, visible: 3, open: [true, false, false, false, false], events: [] },
+    expected: {
+      host: HOST,
+      labels: ['0:r', '1:a b', '4:e'],
+      toggles: ['0:true', '1:false'],
+      dots: 0,
+      visible: 3,
+      open: [true, false, false, false, false],
+      events: [],
+    },
   }));
 
   it('keys on the window when asked', testMount({
     opts: { keys: 'window' },
     act: (m: tree.TreeMount, d: Dom): void => { key(d, d.window, '['); },
-    expected: { host: HOST, labels: ['0:r', '1:a b', '4:e'], toggles: ['0:true', '1:false'], dots: 0, visible: 3, open: [true, false, false, false, false], events: [] },
+    expected: {
+      host: HOST,
+      labels: ['0:r', '1:a b', '4:e'],
+      toggles: ['0:true', '1:false'],
+      dots: 0,
+      visible: 3,
+      open: [true, false, false, false, false],
+      events: [],
+    },
   }));
 
   it('the arrows walk: down picks the first, right opens or steps in, left folds', testMount({
     act: (m: tree.TreeMount, d: Dom): void => { for (const k of ['ArrowDown', 'ArrowRight', 'ArrowLeft']) { key(d, d.host, k); } },
-    expected: { host: HOST, labels: ['0:r', '1:a b', '4:e'], toggles: ['0:true', '1:false'], dots: 0, visible: 3, open: [true, false, false, false, false], events: ['pick 0', 'pick 1', 'fold 1 false'] },
+    expected: {
+      host: HOST,
+      labels: ['0:r', '1:a b', '4:e'],
+      toggles: ['0:true', '1:false'],
+      dots: 0,
+      visible: 3,
+      open: [true, false, false, false, false],
+      events: ['pick 0', 'pick 1', 'fold 1 false'],
+    },
   }));
 
   it('r resets, Escape drops the pick', testMount({
     act: (m: tree.TreeMount, d: Dom): void => { m.toggle(1); m.select(4); key(d, d.host, 'r'); m.select(4); key(d, d.host, 'Escape'); },
-    expected: { host: HOST, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: ['fold 1 false', 'pick 4', 'unpick', 'pick 4', 'unpick'] },
+    expected: {
+      host: HOST,
+      labels: ALL,
+      toggles: ['0:true', '1:true'],
+      dots: 0,
+      visible: 5,
+      open: [true, true, false, false, false],
+      events: ['fold 1 false', 'pick 4', 'unpick', 'pick 4', 'unpick'],
+    },
   }));
 
   // edge
@@ -191,7 +303,11 @@ describe('contract: a tree mounted on a host', () => {
   }));
 
   it('a key with a modifier is not the tree\'s', testMount({
-    act: (m: tree.TreeMount, d: Dom): void => { key(d, d.host, '[', { ctrlKey: true }); key(d, d.host, '[', { metaKey: true }); key(d, d.host, '[', { altKey: true }); },
+    act: (m: tree.TreeMount, d: Dom): void => {
+      key(d, d.host, '[', { ctrlKey: true });
+      key(d, d.host, '[', { metaKey: true });
+      key(d, d.host, '[', { altKey: true });
+    },
     expected: { host: HOST, labels: ALL, toggles: ['0:true', '1:true'], dots: 0, visible: 5, open: [true, true, false, false, false], events: [] },
   }));
 
@@ -228,7 +344,8 @@ describe('contract: a tree mounted on a host', () => {
 
   it('a tree with no root throws', testThrows({ contexts: true, tree: { names: [], parents: [] }, error: /^Error: markgraphs: the tree has no root at index 0$/ }));
 
-  // bug: mountTree(host, { names: [], parents: [] }) throws but leaves a canvas, the label layer and class 'mg' on the host; expected the host as it was
+  // bug: mountTree(host, { names: [], parents: [] }) throws but leaves a canvas, the label layer and class 'mg' on the host;
+  // expected the host as it was
   it.skip('a mount that throws leaves the host as it was', () => {
     const d: Dom = dom();
     assert.throws(() => tree.mountTree(d.host, { names: [], parents: [] }), /no root/);

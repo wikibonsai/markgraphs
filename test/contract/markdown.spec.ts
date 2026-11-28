@@ -201,7 +201,9 @@ describe('contract: a concept\'s name', () => {
 
   it('single quotes round a name are dropped', testName({ text: '\'a_b\'', bare: 'a_b', spoken: 'a b' }));
 
-  it('spoken folds runs of dashes, underscores and spaces into one space', testName({ text: ' [[a--b__c  d]] ', bare: 'a--b__c  d', spoken: 'a b c d' }));
+  it('spoken folds runs of dashes, underscores and spaces into one space', testName({
+    text: ' [[a--b__c  d]] ', bare: 'a--b__c  d', spoken: 'a b c d',
+  }));
 
   it('a lone bracket pair is dropped only at the ends', testName({ text: 'a [[b]] c', bare: 'a [[b]] c', spoken: 'a [[b]] c' }));
 
