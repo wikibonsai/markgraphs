@@ -88,6 +88,10 @@ flowchart TB
         mount --> draw
         mount --> labels
         mount --> input
+        mount --> view
+        mount --> look
+        mount --> model
+        mount --> data
         scene --> layout
         scene --> view
         draw --> look
@@ -99,6 +103,7 @@ flowchart TB
     consumers -->|"a concept's relations"| web
     consumers -->|"markdown"| markdown
 
+    style consumers stroke-dasharray:6 4,fill:none
     style mount stroke:#4caf50,stroke-width:2px,fill:none
     style scene stroke:#4caf50,stroke-width:2px,fill:none
     style labels stroke:#4caf50,stroke-width:2px,fill:none
