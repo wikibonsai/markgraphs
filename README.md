@@ -66,7 +66,7 @@ The tree's host is any positioned element: the mount fills it with a canvas and 
 %% wb:unbound consumers
 %% wb:role blue = stateless compute
 %% wb:role green = stateful
-flowchart TB
+flowchart BT
     consumers["<b>consumers</b><br/>own the outline, the chrome and the paper"]
 
     subgraph engine[" "]
