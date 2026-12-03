@@ -99,9 +99,9 @@ flowchart TB
 
     consumers["<b>consumers</b><br/>own the outline, the chrome and the paper"]
 
-    mount -.->|"nodes, options in"| consumers
-    web -.->|"a concept's relations in"| consumers
-    markdown -.->|"markdown in"| consumers
+    mount -.->|"nodes, options in, a tree mount out"| consumers
+    web -.->|"a concept's relations in, a web mount out"| consumers
+    markdown -.->|"markdown in, outline nodes, an entry out"| consumers
 
     style consumers stroke-dasharray:6 4,fill:none
     style mount stroke:#4caf50,stroke-width:2px,fill:none
