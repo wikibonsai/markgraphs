@@ -66,42 +66,42 @@ The tree's host is any positioned element: the mount fills it with a canvas and 
 %% wb:unbound consumers
 %% wb:role blue = stateless compute
 %% wb:role green = stateful
-flowchart BT
-    consumers["<b>consumers</b><br/>own the outline, the chrome and the paper"]
-
+flowchart TB
     subgraph engine[" "]
-        mount["<b>mount</b><br/>wires the pieces, runs the frame loop, binds keys and resize<br/>owns: the actions<hr/><i>src/tree/mount.ts</i>"]
+        data["<b>data</b><br/>nested nodes, arrays, the packed text<hr/><i>src/tree/data.ts</i>"]
+        model["<b>model</b><br/>children, depth, counts, subjects<hr/><i>src/tree/model.ts</i>"]
+        layout["<b>layout</b><br/>rows and columns<hr/><i>src/tree/layout.ts</i>"]
+        view["<b>view</b><br/>fit, zoom, reveal, clamps<hr/><i>src/tree/view.ts</i>"]
+        look["<b>look</b><br/>the colours on a paper<hr/><i>src/look</i>"]
+        markdown["<b>markdown</b><br/>an outline as nodes, caml attributes as an entry<hr/><i>src/markdown</i>"]
         scene["<b>scene</b><br/>the tree as drawn: target and drawn positions, the fold tween, the view<hr/><i>src/tree/scene.ts</i>"]
         draw["<b>draw</b><br/>one canvas frame: ribbons, knots, leaves<hr/><i>src/tree/draw.ts</i>"]
         labels["<b>labels</b><br/>pooled DOM names placed each frame<hr/><i>src/tree/labels.ts</i>"]
         input["<b>input</b><br/>pointer, pinch, wheel, clicks<hr/><i>src/tree/input.ts</i>"]
-        layout["<b>layout</b><br/>rows and columns<hr/><i>src/tree/layout.ts</i>"]
-        view["<b>view</b><br/>fit, zoom, reveal, clamps<hr/><i>src/tree/view.ts</i>"]
-        look["<b>look</b><br/>the colours on a paper<hr/><i>src/look</i>"]
-        model["<b>model</b><br/>children, depth, counts, subjects<hr/><i>src/tree/model.ts</i>"]
-        data["<b>data</b><br/>nested nodes, arrays, the packed text<hr/><i>src/tree/data.ts</i>"]
-        markdown["<b>markdown</b><br/>an outline as nodes, caml attributes as an entry<hr/><i>src/markdown</i>"]
+        mount["<b>mount</b><br/>wires the pieces, runs the frame loop, binds keys and resize<br/>owns: the actions<hr/><i>src/tree/mount.ts</i>"]
         web["<b>web</b><br/>a concept's clusters laid out and drawn as an svg<hr/><i>src/web</i>"]
-        web --> look
-        web --> markdown
-        mount --> scene
-        mount --> draw
-        mount --> labels
-        mount --> input
-        mount --> view
-        mount --> look
-        mount --> model
-        mount --> data
-        scene --> layout
-        scene --> view
-        draw --> look
-        model --> data
-        scene --> model
+        look -.-> web
+        markdown -.-> web
+        scene -.-> mount
+        draw -.-> mount
+        labels -.-> mount
+        input -.-> mount
+        view -.-> mount
+        look -.-> mount
+        model -.-> mount
+        data -.-> mount
+        layout -.-> scene
+        view -.-> scene
+        look -.-> draw
+        data -.-> model
+        model -.-> scene
     end
 
-    consumers -->|"nodes, options"| mount
-    consumers -->|"a concept's relations"| web
-    consumers -->|"markdown"| markdown
+    consumers["<b>consumers</b><br/>own the outline, the chrome and the paper"]
+
+    mount -.->|"nodes, options in"| consumers
+    web -.->|"a concept's relations in"| consumers
+    markdown -.->|"markdown in"| consumers
 
     style consumers stroke-dasharray:6 4,fill:none
     style mount stroke:#4caf50,stroke-width:2px,fill:none
