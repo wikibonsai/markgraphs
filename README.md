@@ -80,28 +80,28 @@ flowchart TB
         input["<b>input</b><br/>pointer, pinch, wheel, clicks<hr/><i>src/tree/input.ts</i>"]
         mount["<b>mount</b><br/>wires the pieces, runs the frame loop, binds keys and resize<br/>owns: the actions<hr/><i>src/tree/mount.ts</i>"]
         web["<b>web</b><br/>a concept's clusters laid out and drawn as an svg<hr/><i>src/web</i>"]
-        look -.-> web
-        markdown -.-> web
-        scene -.-> mount
-        draw -.-> mount
-        labels -.-> mount
-        input -.-> mount
-        view -.-> mount
-        look -.-> mount
-        model -.-> mount
-        data -.-> mount
-        layout -.-> scene
-        view -.-> scene
-        look -.-> draw
-        data -.-> model
-        model -.-> scene
+        look -.->|"a paper in, colours out"| web
+        markdown -.->|"names in, spoken names out"| web
+        scene -.->|"folds and view moves in, drawn positions out"| mount
+        draw -.->|"scene and pen in, a frame and shown nodes out"| mount
+        labels -.->|"shown nodes in, placed names out"| mount
+        input -.->|"host and actions in, action calls out"| mount
+        view -.->|"viewport and sizes in, view targets out"| mount
+        look -.->|"model and paper in, colours out"| mount
+        model -.->|"arrays in, a model out"| mount
+        data -.->|"nodes in, arrays out"| mount
+        layout -.->|"model and folds in, rows and columns out"| scene
+        view -.->|"a view in, clamped view and easing out"| scene
+        look -.->|"the colours"| draw
+        data -.->|"arrays in, checked arrays out"| model
+        model -.->|"children, depth, counts, subjects"| scene
     end
 
     consumers["<b>consumers</b><br/>own the outline, the chrome and the paper"]
 
-    mount -.->|"nodes, options in, a tree mount out"| consumers
+    mount -.->|"nodes and options in, a tree mount out"| consumers
     web -.->|"a concept's relations in, a web mount out"| consumers
-    markdown -.->|"markdown in, outline nodes, an entry out"| consumers
+    markdown -.->|"markdown in, outline nodes and an entry out"| consumers
 
     style consumers stroke-dasharray:6 4,fill:none
     style mount stroke:#9b7fc7,stroke-width:2px,fill:none
