@@ -65,7 +65,7 @@ The tree's host is any positioned element: the mount fills it with a canvas and 
 %% wb:diagram system
 %% wb:unbound consumers
 %% wb:role blue = stateless compute
-%% wb:role green = stateful
+%% wb:role purple = owns state
 flowchart TB
     subgraph engine[" "]
         data["<b>data</b><br/>nested nodes, arrays, the packed text<hr/><i>src/tree/data.ts</i>"]
@@ -104,11 +104,11 @@ flowchart TB
     markdown -.->|"markdown in, outline nodes, an entry out"| consumers
 
     style consumers stroke-dasharray:6 4,fill:none
-    style mount stroke:#4caf50,stroke-width:2px,fill:none
-    style scene stroke:#4caf50,stroke-width:2px,fill:none
-    style labels stroke:#4caf50,stroke-width:2px,fill:none
-    style input stroke:#4caf50,stroke-width:2px,fill:none
-    style web stroke:#4caf50,stroke-width:2px,fill:none
+    style mount stroke:#9b7fc7,stroke-width:2px,fill:none
+    style scene stroke:#9b7fc7,stroke-width:2px,fill:none
+    style labels stroke:#9b7fc7,stroke-width:2px,fill:none
+    style input stroke:#9b7fc7,stroke-width:2px,fill:none
+    style web stroke:#9b7fc7,stroke-width:2px,fill:none
     style markdown stroke:#5a8fd6,stroke-width:2px,fill:none
     style draw stroke:#5a8fd6,stroke-width:2px,fill:none
     style layout stroke:#5a8fd6,stroke-width:2px,fill:none
