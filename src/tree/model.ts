@@ -2,18 +2,19 @@
 import type { TreeArrays } from './data';
 import { checkArrays } from './data';
 
+/** the tree in memory, as `buildModel` derives it from the arrays */
 export interface TreeModel {
   size: number;
-  // the name as read ('plant anatomy')
+  /** the name as read ('plant anatomy') */
   names: string[];
   parents: Int32Array;
   kids: number[][];
   depth: Uint8Array;
-  // nodes in the subtree, itself included
+  /** nodes in the subtree, itself included */
   count: Int32Array;
-  // the index into `subjects` of the subject a node hangs under; -1 for the root
+  /** the index into `subjects` of the subject a node hangs under; -1 for the root */
   subjectOf: Int16Array;
-  // the root's children, in order
+  /** the root's children, in order */
   subjects: number[];
 }
 

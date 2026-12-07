@@ -9,16 +9,16 @@ export interface InputActions {
   pick(i: number): void;
   zoom(f: number, cx: number, cy: number): void;
   hover(i: number): void;
-  // the view was moved by hand
+  /** the view was moved by hand */
   moved(): void;
 }
 
 interface Drag { x: number; y: number; moved: boolean }
 interface Point { x: number; y: number }
 
-// the hit radius, px, of a knot or leaf under the pointer
+/** the hit radius, px, of a knot or leaf under the pointer */
 const HIT: number = 13;
-// a press that moved this far is a drag, not a click
+/** a press that moved this far is a drag, not a click */
 const DRAG: number = 4;
 
 /** the nearest knot or leaf to a host point among the laid out nodes, or -1 */
@@ -32,7 +32,7 @@ export function nearest(scene: Scene, x: number, y: number): number {
   return hit;
 }
 
-// what input is bound to: the host, its label layer, and a client point mapped onto the host
+/** what input is bound to: the host, its label layer, and a client point mapped onto the host */
 export interface InputSurface {
   host: HTMLElement;
   labels: HTMLElement;

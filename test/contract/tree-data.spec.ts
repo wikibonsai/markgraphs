@@ -24,7 +24,7 @@ interface ModelCase {
   expected: tree.TreeModel;
 }
 
-// r > (a-b > c), d
+/** r > (a-b > c), d */
 const NESTED: tree.TreeNode = {
   name: 'r', children: [
     { name: 'a-b', children: [{ name: 'c', children: [] }] },

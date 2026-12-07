@@ -6,7 +6,7 @@ import { buildModel } from '../../../src/tree/model';
 import { bandTone, treeLook } from '../../../src/look/look';
 import { Color, contrast, cssHex, liftToContrast } from '../../../src/look/color';
 
-// r > (a > b, c), (d > e), f
+/** r > (a > b, c), (d > e), f */
 const model: TreeModel = buildModel({ names: ['r', 'a', 'b', 'c', 'd', 'e', 'f'], parents: [-1, 0, 1, 1, 0, 4, 0] });
 
 describe('look', () => {

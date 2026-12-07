@@ -5,7 +5,7 @@
 import type { Scene } from './scene';
 import type { TreeLook } from '../look/look';
 
-// a leaf's length at scale 1
+/** a leaf's length at scale 1 */
 const LEAF: number = 19;
 /** a hidden root's limb drops this far below its row before it meets the host's edge */
 export function limbDrop(k: number): number { return Math.min(46, 50 * k); }
@@ -13,7 +13,10 @@ export function limbDrop(k: number): number { return Math.min(46, 50 * k); }
 /** the screen x where a limb meets the host's edge at screen y */
 export type Edge = (sy: number) => number;
 
-// what a frame is drawn with: the context, the colours, the leaf's path, and the host's edge, paper and hooks
+/**
+ * what a frame is drawn with: the context, the colours, the leaf's path, and the host's edge, paper
+ * and hooks
+ */
 export interface Pen {
   g: CanvasRenderingContext2D;
   look: TreeLook;
@@ -24,7 +27,10 @@ export interface Pen {
   front: () => void;
 }
 
-// a branch on screen: a cubic from (x0, y0) to (x1, y1), level at both ends, its width easing w0 to w1
+/**
+ * a branch on screen: a cubic from (x0, y0) to (x1, y1), level at both ends, its width easing w0 to
+ * w1
+ */
 interface Branch { x0: number; y0: number; w0: number; x1: number; y1: number; w1: number }
 
 const NX: number[] = [], NY: number[] = [], NW: number[] = [];
@@ -45,7 +51,9 @@ function ribbon(p: Path2D, b: Branch): void {
   p.closePath();
 }
 
-// a shown root's branch: its own ribbon, blending from the bark into its band over the first half
+/**
+ * a shown root's branch: its own ribbon, blending from the bark into its band over the first half
+ */
 function rootRibbon(pen: Pen, si: number, b: Branch): void {
   const { g, look } = pen;
   const p: Path2D = new Path2D();
@@ -56,18 +64,21 @@ function rootRibbon(pen: Pen, si: number, b: Branch): void {
   g.fillStyle = fill; g.fill(p);
 }
 
-// a knot's radius at scale 1: a limb's (a hidden root's child) or the root's own is the larger
+/** a knot's radius at scale 1: a limb's (a hidden root's child) or the root's own is the larger */
 function knotRadius(s: Scene, i: number): number {
   return (s.rootShown ? i === 0 : s.model.depth[i] === 1) ? 7 : 4.5;
 }
 
-// the band a node's wood wears: the root's own is its first subject's
+/** the band a node's wood wears: the root's own is its first subject's */
 function bandOf(s: Scene, i: number): number {
   return Math.max(0, s.model.subjectOf[i]);
 }
 
-// draws the wood: ribbons per band, the halo under the picked and hovered paths. Returns the nodes whose knot or
-// leaf is on screen (the labels' candidates), and leaves each one's hit point in the scene
+/**
+ * draws the wood: ribbons per band, the halo under the picked and hovered paths. Returns the nodes
+ * whose knot or leaf is on screen (the labels' candidates), and leaves each one's hit point in the
+ * scene
+ */
 function drawWood(s: Scene, pen: Pen): number[] {
   const { g, look, edge } = pen;
   const { kids, depth, parents, subjects } = s.model;
@@ -137,7 +148,7 @@ function drawWood(s: Scene, pen: Pen): number[] {
   return shown;
 }
 
-// the knots, hollow open and filled folded, and the leaves
+/** the knots, hollow open and filled folded, and the leaves */
 function drawKnots(s: Scene, pen: Pen, shown: number[]): void {
   const { g, look, leaf, bg } = pen;
   const { kids } = s.model;
@@ -177,7 +188,10 @@ function drawKnots(s: Scene, pen: Pen, shown: number[]): void {
   }
 }
 
-/** draws one frame of the tree between the host's hooks; returns the nodes on screen (the labels' candidates) */
+/**
+ * draws one frame of the tree between the host's hooks;
+ * returns the nodes on screen (the labels' candidates)
+ */
 export function drawScene(s: Scene, pen: Pen): number[] {
   const { g } = pen;
   const dpr: number = s.dpr;

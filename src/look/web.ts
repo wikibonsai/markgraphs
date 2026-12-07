@@ -1,15 +1,16 @@
 /** the web's colours: one per kind of relation */
 import type { Paper } from './look';
 
+/** the web's colours on one paper, as `webLook` answers them */
 export interface WebLook {
   bg: string;
   ink: string;
   hover: string;
-  // the core's ring
+  /** the core's ring */
   core: string;
-  // a bond from the core to a cluster
+  /** a bond from the core to a cluster */
   bark: string;
-  // each kind of relation's colour; a kind not named wears `other`
+  /** each kind of relation's colour; a kind not named wears `other` */
   kinds: Record<string, string>;
   other: string;
 }

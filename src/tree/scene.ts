@@ -1,4 +1,7 @@
-/** the tree as drawn: each node's target and drawn position, the fold's tween between them, and the view */
+/**
+ * the tree as drawn: each node's target and drawn
+ * position, the fold's tween between them, and the view
+ */
 import type { TreeModel } from './model';
 import type { LayoutOpts, LayoutOut, LayoutResult } from './layout';
 import type { FitOpts, Inset, Viewport } from './view';
@@ -8,10 +11,12 @@ import { easeInOut, easeOut, holdTx, holdTy, isWhole, scaleAcross } from './view
 /** a fold's tween and a view glide, ms */
 export const FOLD_MS: number = 420;
 export const GLIDE_MS: number = 600;
-// an open branch's knot slides along its children to stay in view, clear of the top and the foot
+/**
+ * an open branch's knot slides along its children to stay in view, clear of the top and the foot
+ */
 const PAD_TOP: number = 76;
 const PAD_BOTTOM: number = 44;
-// a hidden root's children carry no label: only a knot's width
+/** a hidden root's children carry no label: only a knot's width */
 const KNOT_ONLY: number = 26;
 
 export interface Glide { t: number; k0: number; k1: number; x0: number; x1: number; y0: number; y1: number }
@@ -21,9 +26,9 @@ export interface Rows { least: number; most: number }
 export interface SceneOpts {
   reducedMotion: boolean;
   rootShown: boolean;
-  // the row height's range: rows spread to fill the height between them
+  /** the row height's range: rows spread to fill the height between them */
   rows: Rows;
-  // the least scale across (0 for none)
+  /** the least scale across (0 for none) */
   across: number;
   fit: FitOpts;
 }
@@ -31,7 +36,7 @@ export interface SceneOpts {
 /** the px a label takes: `root` for the root's larger font */
 export type Measure = (text: string, root: boolean) => number;
 
-// how far inside the host's edge a limb starts to grow, world px
+/** how far inside the host's edge a limb starts to grow, world px */
 const LIMB_START: number = 30;
 
 export class Scene {

@@ -10,13 +10,13 @@ interface LayoutCase {
   expected: web.WebLayout;
 }
 
-// what a user of a web mount can see: the host, the svg's parts, and the names picked
+/** what a user of a web mount can see: the host, the svg's parts, and the names picked */
 interface WebFacts {
   classes: string;
   svgs: number;
   label: string | null;
   core: { text: string | null; stroke: string | null };
-  // each cluster as `heading:hub stroke:names`
+  /** each cluster as `heading:hub stroke:names` */
   clusters: string[];
   paper: string;
   picked: string[];
@@ -29,7 +29,7 @@ interface MountCase {
   expected: WebFacts;
 }
 
-// numbers to two places: the layout's widths are estimates, not measures
+/** numbers to two places: the layout's widths are estimates, not measures */
 const rounded = (value: unknown): unknown => JSON.parse(JSON.stringify(value, (_: string, v: unknown): unknown =>
   typeof v === 'number' ? Math.round(v * 100) / 100 : v));
 

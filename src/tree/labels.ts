@@ -5,11 +5,11 @@
 import type { Scene } from './scene';
 import type { TreeLook } from '../look/look';
 
-// the collision grid's cell, px, when the rows are too tight for every label
+/** the collision grid's cell, px, when the rows are too tight for every label */
 const CELL_W: number = 24;
 const CELL_H: number = 6;
 const MAX_LABELS: number = 400;
-// one long name would push the whole tree over: cut, the whole name on hover
+/** one long name would push the whole tree over: cut, the whole name on hover */
 const LONGEST: number = 30;
 
 export const LABEL_FONT: string = '500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
@@ -24,11 +24,11 @@ interface Label {
   name: HTMLButtonElement;
   toggle: HTMLButtonElement | null;
   badge: HTMLButtonElement | null;
-  // the last state dressed, so an unchanged label costs no style writes
+  /** the last state dressed, so an unchanged label costs no style writes */
   state: string;
 }
 
-// where a label stands on screen, its scale and its opacity
+/** where a label stands on screen, its scale and its opacity */
 interface Spot { x: number; y: number; fs: number; opacity: number }
 
 export class LabelLayer {

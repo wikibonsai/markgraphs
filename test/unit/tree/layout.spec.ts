@@ -5,7 +5,7 @@ import type { LayoutOut, LayoutResult } from '../../../src/tree/layout';
 import { buildModel } from '../../../src/tree/model';
 import { layoutTree, thickness } from '../../../src/tree/layout';
 
-// r > (a > b, c), d
+/** r > (a > b, c), d */
 const model: TreeModel = buildModel({ names: ['r', 'a', 'b', 'c', 'd'], parents: [-1, 0, 1, 1, 0] });
 const width = (i: number): number => 40 + i;
 

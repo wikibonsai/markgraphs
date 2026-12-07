@@ -4,10 +4,10 @@ import type { TreeModel } from '../../../src/tree/model';
 import { buildModel } from '../../../src/tree/model';
 import { FOLD_MS, Scene } from '../../../src/tree/scene';
 
-// what an unfold armed: the newcomers, where each starts its growth, and what is drawn
+/** what an unfold armed: the newcomers, where each starts its growth, and what is drawn */
 interface UnfoldFacts {
   came: number[];
-  // each newcomer as `index:fromX,fromY,fromGrow`
+  /** each newcomer as `index:fromX,fromY,fromGrow` */
   from: string[];
   drawn: number[];
   tweenStart: number;
@@ -15,12 +15,12 @@ interface UnfoldFacts {
 
 interface UnfoldCase {
   branch: number;
-  // where each newcomer starts, read off the scene before the unfold
+  /** where each newcomer starts, read off the scene before the unfold */
   from: (s: Scene) => string[];
   expected: { came: number[]; drawn: number[]; tweenStart: number };
 }
 
-// r > (a > b, c), (d > e)
+/** r > (a > b, c), (d > e) */
 const model: TreeModel = buildModel({ names: ['r', 'a', 'b', 'c', 'd', 'e'], parents: [-1, 0, 1, 1, 0, 4] });
 const measure = (text: string): number => text.length * 8;
 

@@ -5,14 +5,16 @@ import { webLook } from '../look';
 import { CORE_FONT, FONT, layoutWeb } from './layout';
 import { WEB_CSS } from './style';
 
+/** how `mountWeb` mounts a web: the paper, the host's paper colour, and the pick hook */
 export interface WebOpts {
   paper?: Paper;
-  // the host's paper colour, for the core, the hubs and the names' halo (the look's by default)
+  /** the host's paper colour, for the core, the hubs and the names' halo (the look's by default) */
   bg?: string;
-  // a name was clicked, as written
+  /** a name was clicked, as written */
   onPick?: (name: string) => void;
 }
 
+/** a mounted web, as `mountWeb` answers it: its data, paper and disposal */
 export interface WebMount {
   setData(web: Web): void;
   setPaper(paper: Paper, bg?: string): void;
@@ -28,7 +30,7 @@ function el(tag: string, attrs: Attrs, text?: string): SVGElement {
   return e;
 }
 
-// the styles, once per document
+/** the styles, once per document */
 function ensureStyle(): void {
   if (document.head.querySelector('style[data-markgraphs-web]') !== null) { return; }
   const style: HTMLStyleElement = document.createElement('style');
@@ -39,7 +41,7 @@ function ensureStyle(): void {
 
 const upright = (c: Cluster): boolean => c.side === 'above' || c.side === 'below';
 
-// a bond from the core: level into a side's hub, upright into a row's
+/** a bond from the core: level into a side's hub, upright into a row's */
 function toHub(c: Cluster, coreWidth: number): string {
   if (upright(c)) { return `M0 0 L${c.hub.x} ${c.hub.y}`; }
   const x: number = Math.sign(c.hub.x) * coreWidth / 2;

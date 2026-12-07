@@ -4,43 +4,58 @@
  */
 import type { TreeModel } from './model';
 
-// where the first row starts, and the root's column when shown
+/** where the first row starts, and the root's column when shown */
 const TOP: number = 30;
 const ROOT_X: number = 16;
-// a hidden root's children: their column, the gap between their blocks, and the lead into each block
+/**
+ * a hidden root's children: their column, the gap between their blocks, and the lead into each
+ * block
+ */
 const SUBJECT_X: number = 62;
 const SUBJECT_GAP: number = 34;
 const SUBJECT_LEAD: number = 20;
-// the farthest a child column stands from its parent's label
+/** the farthest a child column stands from its parent's label */
 const MAX_STEP: number = 120;
 
-/** a branch's thickness, by how much it holds: 43 nodes is as thick as a branch gets, and more in a tree of thousands */
+/**
+ * a branch's thickness, by how much it holds: 43 nodes is as
+ * thick as a branch gets, and more in a tree of thousands
+ */
 export function thickness(model: TreeModel, i: number): number {
   const most: number = Math.max(43, model.count[0] / 4.6);
   return model.kids[i].length ? 1.8 + 7.2 * Math.sqrt(Math.min(1, model.count[i] / most)) : 1.5;
 }
 
+/**
+ * what a layout reads beside the model: the row height, whether the root shows, and each node's
+ * label width
+ */
 export interface LayoutOpts {
   row: number;
   rootShown: boolean;
-  // the px a node's label takes
+  /** the px a node's label takes */
   labelWidth: (i: number) => number;
 }
 
+/** where a layout writes each node's place, one entry per node */
 export interface LayoutOut {
-  // each node's target column and row (world px), and the rows its subtree spans
+  /** each node's target column (world px) */
   x: Float32Array;
+  /** each node's target row (world px) */
   y: Float32Array;
+  /** the rows each node's subtree spans */
   span: Float32Array;
 }
 
+/** what a layout answers: the nodes laid out, the tree's world size, and the rows on show */
 export interface LayoutResult {
-  // the nodes laid out, parents first
+  /** the nodes laid out, parents first */
   visible: number[];
-  // the tree's world height and width
+  /** the tree's world height */
   tall: number;
+  /** the tree's world width */
   wide: number;
-  // leaves and folded branches on show
+  /** leaves and folded branches on show */
   rows: number;
 }
 

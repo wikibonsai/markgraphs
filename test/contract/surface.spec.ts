@@ -10,7 +10,7 @@ interface SurfaceCase {
   names: string[];
 }
 
-// each subpath's surface as listed in the readme
+/** each subpath's surface as listed in the readme */
 const testSurface = (params: SurfaceCase) => (): void => {
   assert.deepEqual(Object.keys(params.surface).sort(), [...params.names].sort());
   for (const [key, value] of Object.entries(params.surface)) { assert.equal(typeof value, 'function', key); }

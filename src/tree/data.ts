@@ -3,21 +3,27 @@
  * subtree is a contiguous index range after its root, the root at 0). The packed text ships the arrays as lines
  */
 
+/** a tree as nested nodes */
 export interface TreeNode {
   name: string;
   children: TreeNode[];
 }
 
+/** a tree as the engine's arrays: one entry per node in document order, the root at 0 */
 export interface TreeArrays {
   names: string[];
-  // each node's parent index; -1 for the root
+  /** each node's parent index; -1 for the root */
   parents: number[];
 }
 
+/** a tree in either form: nested nodes or arrays */
 export type TreeInput = TreeNode | TreeArrays;
 
+/** a tree's arrays read back from packed text, with its extra columns */
 export interface UnpackedTree extends TreeArrays {
-  // the extra columns read, one array per column with a value per node ('' where a line had none)
+  /**
+   * the extra columns read, one array per column with a value per node ('' where a line had none)
+   */
   columns: string[][];
 }
 

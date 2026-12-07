@@ -18,7 +18,7 @@ function hue2rgb(p: number, q: number, t: number): number {
   return p;
 }
 
-// (r, g, b) in [0, 1], gamma encoded, as HSL
+/** (r, g, b) in [0, 1], gamma encoded, as HSL */
 function rgbToHsl(r: number, g: number, b: number): HSL {
   const max: number = Math.max(r, g, b), min: number = Math.min(r, g, b);
   const l: number = (min + max) / 2;

@@ -5,18 +5,19 @@ import { bare } from './name';
 
 /** an attribute that names other concepts */
 export interface Relation {
-  // the attribute, singular: 'synonym'
+  /** the attribute, singular: 'synonym' */
   kind: string;
   concepts: string[];
 }
 
+/** a concept's entry as read: its title, its tldr, and its relations */
 export interface Entry {
   title: string;
   tldr: string;
   relations: Relation[];
 }
 
-// attributes that describe the concept rather than relate it
+/** attributes that describe the concept rather than relate it */
 const PLAIN: string[] = ['title', 'tldr'];
 
 function singular(key: string): string {

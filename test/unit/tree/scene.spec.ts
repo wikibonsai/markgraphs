@@ -4,7 +4,7 @@ import type { TreeModel } from '../../../src/tree/model';
 import { buildModel } from '../../../src/tree/model';
 import { Scene } from '../../../src/tree/scene';
 
-// r > (a > b, c), (d > e)
+/** r > (a > b, c), (d > e) */
 const model: TreeModel = buildModel({ names: ['r', 'a', 'b', 'c', 'd', 'e'], parents: [-1, 0, 1, 1, 0, 4] });
 const measure = (text: string): number => text.length * 8;
 const INSET = { top: 0, right: 0, bottom: 0, left: 0 };

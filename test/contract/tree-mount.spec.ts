@@ -4,12 +4,15 @@ import * as tree from '../../src/tree';
 import type { Dom } from '../dom';
 import { dom, frame, undom } from '../dom';
 
-// what a user of a mount can see: the host, the labels on it, what is open, and what the hooks were told
+/**
+ * what a user of a mount can see: the host, the labels on it, what is open, and what the hooks were
+ * told
+ */
 interface MountFacts {
   host: { classes: string; paper: string | undefined; canvases: number };
-  // each label as `index:name`, in index order
+  /** each label as `index:name`, in index order */
   labels: string[];
-  // each fold toggle as `index:expanded`
+  /** each fold toggle as `index:expanded` */
   toggles: string[];
   dots: number;
   visible: number;
@@ -25,13 +28,13 @@ interface MountCase {
 }
 
 interface ThrowCase {
-  // how many canvases get a 2d context
+  /** how many canvases get a 2d context */
   contexts: boolean | number;
   tree: tree.TreeInput;
   error: RegExp;
 }
 
-// r > (a-b > c, d), e
+/** r > (a-b > c, d), e */
 const TREE: tree.TreeNode = {
   name: 'r', children: [
     { name: 'a-b', children: [{ name: 'c', children: [] }, { name: 'd', children: [] }] },

@@ -19,6 +19,10 @@ import { bindInput } from './input';
 import { branchView, fitView, revealView, zoomView } from './view';
 import { LABEL_CSS } from './style';
 
+/**
+ * what a frame is drawn with: the host's size and pixel ratio, the view, the tree's world size,
+ * the inset and the look
+ */
 export interface Frame {
   W: number; H: number; dpr: number;
   k: number; kx: number; tx: number; ty: number;
@@ -27,39 +31,45 @@ export interface Frame {
   look: TreeLook;
 }
 
+/**
+ * how `mountTree` mounts a tree: the paper, the root, the inset, the hooks, the keys, and the fit
+ * and zoom limits
+ */
 export interface MountOpts {
   paper?: Paper;
-  // the host's paper colour, for hollow knots and the names' halo (the look's by default)
+  /** the host's paper colour, for hollow knots and the names' halo (the look's by default) */
   bg?: string;
   reducedMotion?: boolean;
   root?: 'show' | 'hide';
-  // px kept clear per side, read each frame
+  /** px kept clear per side, read each frame */
   inset?: Inset | ((W: number, H: number) => Inset);
-  // hidden root: the screen x where a limb meets the host's edge at screen y
+  /** hidden root: the screen x where a limb meets the host's edge at screen y */
   edge?: (sy: number, frame: Frame) => number;
-  // drawn on the same canvas under the tree, and over it
+  /** drawn on the same canvas under the tree */
   behind?: (g: CanvasRenderingContext2D, frame: Frame) => void;
+  /** drawn on the same canvas over the tree */
   front?: (g: CanvasRenderingContext2D, frame: Frame) => void;
-  // dot colours under a name
+  /** dot colours under a name */
   decorate?: (i: number) => string[];
   onPick?: (i: number) => void;
   onUnpick?: () => void;
   onFold?: (i: number, open: boolean) => void;
-  // -1 when nothing is hovered
+  /** -1 when nothing is hovered */
   onHover?: (i: number) => void;
-  // the view was moved by hand
+  /** the view was moved by hand */
   onMoved?: () => void;
   onFrame?: (frame: Frame) => void;
   keys?: 'host' | 'window' | 'none';
   rows?: Rows;
   fit?: FitOpts;
   zoom?: ZoomOpts;
-  // open with only the root open when the tree's width would be under this scale to fit
+  /** open with only the root open when the tree's width would be under this scale to fit */
   foldUnder?: number;
-  // fit again after a fold or a resize until the view is moved by hand
+  /** fit again after a fold or a resize until the view is moved by hand */
   refit?: boolean;
 }
 
+/** a mounted tree, as `mountTree` answers it: its data, view, paper and disposal */
 export interface TreeMount {
   model: TreeModel;
   setData(tree: TreeInput): void;
@@ -68,22 +78,25 @@ export interface TreeMount {
   collapseAll(): void;
   reset(): void;
   reveal(i: number): void;
-  // opens the branch and frames its rows
+  /** opens the branch and frames its rows */
   focusBranch(i: number): void;
-  // -1 drops the pick
+  /** -1 drops the pick */
   select(i: number): void;
   toggle(i: number): void;
-  // about the middle
+  /** about the middle */
   zoom(f: number): void;
-  // an arrow key's name
+  /** an arrow key's name */
   walk(key: string): void;
   setPaper(paper: Paper, bg?: string): void;
   resize(): void;
-  // how far each node has grown out of its parent (0 to 1), asked every frame; null stands the tree grown
+  /**
+   * how far each node has grown out of its parent (0 to 1), asked every frame; null stands the tree
+   * grown
+   */
   setGrowth(growth: ((i: number) => number) | null): void;
   frame(): Frame;
   screenY(i: number): number;
-  // the screen y where a node's rows start
+  /** the screen y where a node's rows start */
   blockTop(i: number): number;
   isOpen(i: number): boolean;
   visible(): number;
@@ -94,7 +107,7 @@ export interface TreeMount {
 const EDITING: Set<string> = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
 const NO_INSET: Inset = { top: 0, right: 0, bottom: 0, left: 0 };
 
-// the label styles, once per document
+/** the label styles, once per document */
 function ensureStyle(): void {
   if (document.head.querySelector('style[data-markgraphs]') !== null) { return; }
   const style: HTMLStyleElement = document.createElement('style');
@@ -109,7 +122,9 @@ function context(canvas: HTMLCanvasElement, what: string): CanvasRenderingContex
   return g;
 }
 
-/** mounts a tree on the host: a canvas and a label layer, the frame loop, the keys and the resize */
+/**
+ * mounts a tree on the host: a canvas and a label layer, the frame loop, the keys and the resize
+ */
 export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = {}): TreeMount {
   const paperOf = (p: Paper | undefined): Paper => p === 'light' ? 'light' : 'dark';
   const rootShown: boolean = opts.root !== 'hide';

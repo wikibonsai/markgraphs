@@ -14,9 +14,9 @@ interface WebLookCase {
   expected: look.WebLook;
 }
 
-// r > (a > b), (c > d), e
+/** r > (a > b), (c > d), e */
 const BANDED: tree.TreeArrays = { names: ['r', 'a', 'b', 'c', 'd', 'e'], parents: [-1, 0, 1, 0, 3, 0] };
-// each paper's own colours; a case fills in its subjects and leaves
+/** each paper's own colours; a case fills in its subjects and leaves */
 const DARK: look.TreeLook = {
   paper: 'dark', dark: true, bg: '#061412', soil: '#1c3030', warm: '#ffc861', pick: '#f2b84b', root: '#7fd65a', bark: '#9c7450',
   subjects: [], leaves: [],

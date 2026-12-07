@@ -18,7 +18,7 @@ interface HoldCase {
   expected: number | boolean;
 }
 
-// r > (a > b), c; every label 40px
+/** r > (a > b), c; every label 40px */
 const MODEL: tree.TreeModel = tree.buildModel({ names: ['r', 'a', 'b', 'c'], parents: [-1, 0, 1, 0] });
 const V: tree.Viewport = { W: 800, H: 600, inset: { top: 0, right: 0, bottom: 0, left: 0 } };
 const ZOOM: tree.ZoomOpts = { least: 0.15, most: 4 };

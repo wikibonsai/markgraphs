@@ -5,7 +5,7 @@
 
 const f = (n: number): string => (Math.abs(n) < 5e-4 ? '0' : n.toFixed(3).replace(/\.?0+$/, ''));
 
-// a closed circle of four cubics
+/** a closed circle of four cubics */
 function circle(cx: number, cy: number, r: number): string {
   const k: number = 0.5523 * r;
   return `M${f(cx)} ${f(cy - r)}`

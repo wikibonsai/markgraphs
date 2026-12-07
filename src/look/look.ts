@@ -7,33 +7,38 @@ import type { TreeModel } from '../tree/model';
 import type { HSL } from './color';
 import { Color, cssHex, liftToContrast, luminance } from './color';
 
+/** the paper a tree or a web is drawn on: dark or light */
 export type Paper = 'dark' | 'light';
 
 interface Palette { young: number; old: number }
-// the juniper palette
+/** the juniper palette */
 const JUNIPER: Palette = { young: 0xb2dc7c, old: 0x3a8050 };
-// the leaf greens, one per top branch, on each paper
+/** the leaf greens, one per top branch, on each paper */
 const LEAVES: Record<Paper, number[]> = {
   dark: [0x79ad57, 0x94a650, 0x8cbc5d, 0xa8d162, 0x97d267, 0x61b456, 0x7ec761, 0x7dc85e],
   light: [0x6e9c4f, 0x869549, 0x73984d, 0x7c9849, 0x70994d, 0x569c4c, 0x659b4d, 0x649c4b],
 };
 
-// `count` top branches spread over the palette's slots
+/** `count` top branches spread over the palette's slots */
 function slot(index: number, count: number, of: number): number {
   return count >= of ? index % of : Math.floor((index * of) / count);
 }
-// the bark a band keeps a share of
+/** the bark a band keeps a share of */
 const BONSAI_BARK: number = 0x4e3d30;
 
 interface PaperTokens { bg: number; ink: number; soil: number; warm: number; light: [number, number]; root: number; bark: number }
-// the papers: the background, the label ink, the soil, a focus's warm,
-// a branch's lightness range (sRGB HSL), the root's green and its bark
+/**
+ * the papers: the background, the label ink, the soil, a focus's warm,
+ * a branch's lightness range (sRGB HSL), the root's green and its bark
+ */
 const PAPERS: Record<Paper, PaperTokens> = {
   dark: { bg: 0x061412, ink: 0xeae6da, soil: 0x1c3030, warm: 0xffc861, light: [0.6, 0.72], root: 0x7fd65a, bark: 0x9c7450 },
   light: { bg: 0xf3fcf8, ink: 0x2f2a24, soil: 0xe4d6bc, warm: 0xd9861c, light: [0.34, 0.48], root: 0x4f9a2e, bark: 0x4e3d30 },
 };
-// the gold of a picked leaf; a band's hue drift's width; a branch's least
-// saturation and the share of bark it keeps; WCAG's least contrast for wood on the paper (AA non-text)
+/**
+ * the gold of a picked leaf; a band's hue drift's width; a branch's least saturation and the share
+ * of bark it keeps; WCAG's least contrast for wood on the paper (AA non-text)
+ */
 const PICK: number = 0xf2b84b;
 const SPREAD: number = 3.2;
 const LEAST_SAT: number = 0.42;
@@ -46,7 +51,9 @@ export function treeTone(pal: Palette = JUNIPER): number {
   return mid(16) | mid(8) | mid(0);
 }
 
-/** a band's tone over a palette: a gentle hue drift in list order and a lightness that alternates */
+/**
+ * a band's tone over a palette: a gentle hue drift in list order and a lightness that alternates
+ */
 export function bandTone(i: number, n: number): { dh: number; dl: number } {
   if (!Number.isInteger(i) || !Number.isInteger(n) || i < 0 || i >= n) { throw new Error(`markgraphs look: no band ${i} of ${n}`); }
   if (n === 1) { return { dh: 0, dl: 0 }; }
@@ -64,7 +71,10 @@ export function bandColor(hex: number, i: number, n: number, k: number = 1): num
   return c.getHex();
 }
 
-/** a band made bold for the paper: its drift widened, its lightness held in the paper's range, a little bark kept */
+/**
+ * a band made bold for the paper: its drift widened, its
+ * lightness held in the paper's range, a little bark kept
+ */
 export function branchTone(band: number, n: number, paper: PaperTokens): number {
   const bark: number = liftToContrast(BONSAI_BARK, paper.bg, WOOD_CONTRAST, paper.ink);
   const c: Color = new Color(bandColor(treeTone(), band, n, SPREAD));
@@ -75,6 +85,7 @@ export function branchTone(band: number, n: number, paper: PaperTokens): number 
   return liftToContrast(c.lerp(new Color(bark), BARK_SHARE).getHex(), paper.bg, WOOD_CONTRAST, paper.ink);
 }
 
+/** one tree's colours on one paper, as `treeLook` answers them */
 export interface TreeLook {
   paper: Paper;
   dark: boolean;
@@ -82,13 +93,13 @@ export interface TreeLook {
   soil: string;
   warm: string;
   pick: string;
-  // a lone root's leaf green
+  /** a lone root's leaf green */
   root: string;
-  // the bark: a shown root's knot and stalk, and the root side of its branches
+  /** the bark: a shown root's knot and stalk, and the root side of its branches */
   bark: string;
-  // each subject's branch colour, in the root's list order
+  /** each subject's branch colour, in the root's list order */
   subjects: string[];
-  // each node's leaf colour; '' for a node with children (it is a branch, not a leaf)
+  /** each node's leaf colour; '' for a node with children (it is a branch, not a leaf) */
   leaves: string[];
 }
 

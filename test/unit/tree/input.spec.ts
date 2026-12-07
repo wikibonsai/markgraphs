@@ -8,7 +8,7 @@ import { buildModel } from '../../../src/tree/model';
 import { Scene } from '../../../src/tree/scene';
 import { dom, undom } from '../../dom';
 
-// what the input did: the actions it called, and the view and host after
+/** what the input did: the actions it called, and the view and host after */
 interface InputFacts {
   acts: string[];
   tx: number;
@@ -19,7 +19,7 @@ interface InputFacts {
 
 interface InputCase {
   inset?: number;
-  // each step gets the host, the label layer and a label button per node
+  /** each step gets the host, the label layer and a label button per node */
   steps: (on: Surface) => void;
   expected: InputFacts;
 }
@@ -32,7 +32,7 @@ interface Surface {
   unbind: () => void;
 }
 
-// r > (a > b), c; each node's knot or leaf at (100 + 100i, 100)
+/** r > (a > b), c; each node's knot or leaf at (100 + 100i, 100) */
 const MODEL: TreeModel = buildModel({ names: ['r', 'a', 'b', 'c'], parents: [-1, 0, 1, 0] });
 
 const pointer = (on: Surface, type: string, [x, y]: [number, number], extra: { id?: number; button?: number; target?: Element } = {}): void => {

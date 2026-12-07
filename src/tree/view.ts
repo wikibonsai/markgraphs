@@ -3,19 +3,27 @@
  * tree stands right of the left inset's edge, `ty` the screen y of world 0
  */
 
+/** the px kept clear on each side of the host */
 export interface Inset { top: number; right: number; bottom: number; left: number }
+/** the host's size and the inset kept clear on each side */
 export interface Viewport { W: number; H: number; inset: Inset }
+/**
+ * a view: the scale `k`, `tx` the px the tree stands right of the left inset's edge, and `ty`
+ * the screen y of world 0
+ */
 export interface ViewTarget { k: number; tx: number; ty: number }
+/** a fit's largest scale, and whether it squeezes (only the height sets the scale) */
 export interface FitOpts { most: number; squeeze: boolean }
+/** the least and the most scale a zoom holds to */
 export interface ZoomOpts { least: number; most: number }
-// a tree's reach sideways: its world width, the scale across, and whether it hugs the left edge
+/** a tree's reach sideways: its world width, the scale across, and whether it hugs the left edge */
 export interface Reach { wide: number; kx: number; hug: boolean }
-// a zoom by `f` about the screen point (cx, cy)
+/** a zoom by `f` about the screen point (cx, cy) */
 export interface ZoomStep { f: number; cx: number; cy: number }
-// what a zoom is held by: the tree's world size, the scale's limits, and the least scale across
+/** what a zoom is held by: the tree's world size, the scale's limits, and the least scale across */
 export interface ZoomBounds { tall: number; wide: number; zoom: ZoomOpts; least: number }
 
-// the margin a fit keeps clear of the inset
+/** the margin a fit keeps clear of the inset */
 const MARGIN: number = 14;
 
 /**
@@ -32,7 +40,10 @@ export function isWhole(ty: number, tall: number, k: number, H: number): boolean
   return ty > 8 && ty + tall * k < H - 8;
 }
 
-/** `ty` held so the foot never climbs past the window's, unless the whole tree is shorter than the window */
+/**
+ * `ty` held so the foot never climbs past the window's,
+ * unless the whole tree is shorter than the window
+ */
 export function holdTy(ty: number, tall: number, k: number, H: number): number {
   const t: number = tall * k, least: number = Math.min(14 + (H - 60 - t) / 2, H - 50 - t);
   return t < H - 60 ? Math.min(H - 14 - t, Math.max(ty, 14)) : Math.min(70, Math.max(ty, least));
@@ -67,7 +78,10 @@ export function branchView(H: number, y: number, span: number): ViewTarget {
   return { k, tx: 0, ty: span * k < H - 100 ? H / 2 - y * k : 70 - (y - span / 2) * k };
 }
 
-/** a node brought into view: at least scale 0.9, its column a third of the way across, its row at the middle */
+/**
+ * a node brought into view: at least scale 0.9, its
+ * column a third of the way across, its row at the middle
+ */
 export function revealView(v: Viewport, k: number, x: number, y: number): ViewTarget {
   const kk: number = Math.max(k, 0.9);
   return { k: kk, tx: Math.min(0, (v.W - v.inset.left) * 0.35 - x * Math.max(kk, 0.8)), ty: v.H / 2 - y * kk };

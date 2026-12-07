@@ -1,13 +1,13 @@
-/** an outline of list items as nested nodes */
 import { bare } from './name';
 
+/** one list item of an outline and the items nested under it */
 export interface OutlineNode {
-  // as written, without its brackets
+  /** as written, without its brackets */
   name: string;
   children: OutlineNode[];
 }
 
-/** an outline's tree; several top level items hang from one nameless root */
+/** an outline of list items as nested nodes; several top level items hang from one nameless root */
 export function readTree(markdown: string): OutlineNode | null {
   const root: OutlineNode = { name: '', children: [] };
   const path: { indent: number; node: OutlineNode }[] = [{ indent: -1, node: root }];

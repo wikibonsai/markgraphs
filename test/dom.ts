@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 
-// a 2d context that records nothing and measures 8px a character: jsdom draws no canvas
+/** a 2d context that records nothing and measures 8px a character: jsdom draws no canvas */
 function fakeContext(): CanvasRenderingContext2D {
   const noop = (): void => {};
   return new Proxy({} as CanvasRenderingContext2D, {
@@ -14,7 +14,7 @@ function fakeContext(): CanvasRenderingContext2D {
 
 export interface Dom { window: Window & typeof globalThis; host: HTMLElement; frames: FrameRequestCallback[]; contexts: number }
 
-// `context`: how many canvases get a 2d context before the rest get none
+/** `context`: how many canvases get a 2d context before the rest get none */
 export function dom(width: number = 800, height: number = 600, context: boolean | number = true): Dom {
   const { window } = new JSDOM('<!doctype html><html><body><div id="host"></div></body></html>', { pretendToBeVisual: true });
   const frames: FrameRequestCallback[] = [];
@@ -41,14 +41,14 @@ export function dom(width: number = 800, height: number = 600, context: boolean 
   return d;
 }
 
-// one frame drawn
+/** one frame drawn */
 export function frame(d: Dom): void {
   const cb: FrameRequestCallback | undefined = d.frames.pop();
   assert.ok(cb, 'a frame was requested');
   cb(performance.now() + 5000);
 }
 
-// the globals a dom set, dropped
+/** the globals a dom set, dropped */
 export function undom(): void {
   Object.assign(globalThis, { window: undefined, document: undefined });
 }

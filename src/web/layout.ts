@@ -1,14 +1,20 @@
-/** a concept in a web of the concepts it relates to: each kind of relation a cluster on its side of the core */
+/**
+ * a concept in a web of the concepts it relates to: each
+ * kind of relation a cluster on its side of the core
+ */
 import { spoken } from '../markdown/name';
 
+/** a point in the web's drawing */
 export interface Point { x: number; y: number }
 
+/** one kind of relation and the concepts it names */
 export interface WebRelation {
-  // the relation's name: 'synonym'
+  /** the relation's name: 'synonym' */
   kind: string;
   concepts: string[];
 }
 
+/** a concept and its relations; an `Entry` is one */
 export interface Web {
   title: string;
   relations: WebRelation[];
@@ -23,32 +29,37 @@ const SIDE: number = 84;   // from the core to a side cluster's names
 const RISE: number = 34;   // a row's hub to its names
 const PAD: number = 10;
 
-// where a cluster sits round the core
+/** where a cluster sits round the core */
 export type Side = 'above' | 'below' | 'left' | 'right';
 
+/** where a text stands against its point, as svg `text-anchor` reads it */
 export type Anchor = 'start' | 'middle' | 'end';
 
+/** one concept in a cluster: its label as shown, its name as written, and its text's anchor */
 export interface WebNode extends Point { label: string; name: string; anchor: Anchor }
 
+/** a cluster's heading: its point and its text's anchor */
 export interface Heading extends Point { anchor: Anchor }
 
+/** one kind of relation laid out: its side of the core, its hub, its heading and its concepts */
 export interface Cluster {
   kind: string;
   side: Side;
-  // where the core's bond ends and the concepts' begin
+  /** where the core's bond ends and the concepts' begin */
   hub: Point;
   heading: Heading;
   nodes: WebNode[];
 }
 
+/** a web laid out: the core, its clusters and the drawing's box */
 export interface WebLayout {
   core: { label: string; width: number; height: number };
   clusters: Cluster[];
-  // the drawing's box, the core at (0, 0)
+  /** the drawing's box, the core at (0, 0) */
   box: { x: number; y: number; width: number; height: number };
 }
 
-// broader above, narrower below, unlike to the left, alike to the right
+/** broader above, narrower below, unlike to the left, alike to the right */
 const SIDES: Record<string, Side> = {
   hypernym: 'above', holonym: 'above',
   hyponym: 'below', meronym: 'below',
@@ -79,7 +90,7 @@ function wrap(slots: Slot[], most: number): Slot[][] {
   return rows;
 }
 
-// about how wide a label is: there is no canvas to measure on when a layout runs
+/** about how wide a label is: there is no canvas to measure on when a layout runs */
 function textWidth(text: string, size: number): number {
   let w: number = 0;
   for (const c of text) { w += /[ijlt.,'()\-|fI ]/.test(c) ? 0.33 : /[mwMW]/.test(c) ? 0.86 : /[A-Z]/.test(c) ? 0.68 : 0.61; }
