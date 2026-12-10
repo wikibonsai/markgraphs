@@ -232,23 +232,17 @@ describe('contract: a tree packs to text and back', () => {
       error: /node 2 \('c'\) holds a tab or a line break/,
     }));
 
-    // bug: packTree never checks its arrays, so empty arrays pack as '' instead of throwing as
-    // toArrays does
-    it.skip('empty arrays to pack have no root', testError({
+    it('empty arrays to pack have no root', testError({
       run: () => tree.packTree({ names: [], parents: [] }),
       error: /^Error: markgraphs: the tree has no root at index 0$/,
     }));
 
-    // bug: packTree({ names: ['r', 'a'], parents: [-1, 5] }) should throw as toArrays does; it
-    // returns '0\tr\nNaN\ta'
-    it.skip('arrays whose parent is not before its child throw', testError({
+    it('arrays whose parent is not before its child throw', testError({
       run: () => tree.packTree({ names: ['r', 'a'], parents: [-1, 5] }),
       error: /^Error: markgraphs: node 1 \('a'\) has parent 5, which is not before it$/,
     }));
 
-    // bug: packTree never checks its arrays, so a second root packs silently as another line at
-    // depth 0
-    it.skip('arrays with a second root throw', testError({
+    it('arrays with a second root throw', testError({
       run: () => tree.packTree({ names: ['r', 's'], parents: [-1, -1] }),
       error: /^Error: markgraphs: node 1 \('s'\) has parent -1, which is not before it$/,
     }));

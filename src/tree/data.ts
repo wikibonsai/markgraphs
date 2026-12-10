@@ -58,6 +58,7 @@ export function toArrays(tree: TreeInput): TreeArrays {
 
 /** the tree as one line per node: the depth, the name, then each extra column's value */
 export function packTree(data: TreeArrays, columns: string[][] = []): string {
+  checkArrays(data);
   const depth: number[] = [];
   const lines: string[] = data.names.map((name: string, i: number): string => {
     const cells: string[] = [name, ...columns.map((col: string[]): string => col[i] ?? '')];

@@ -159,7 +159,7 @@ Either form as arrays: nested nodes are converted, arrays are checked (a root at
 packTree(data: TreeArrays, columns?: string[][]): string
 ```
 
-The tree as one line per node: `<depth>\t<name>` followed by each extra column's value for that node, trailing empty columns dropped. A name or a column value holding a tab or a line break throws.
+The tree as one line per node: `<depth>\t<name>` followed by each extra column's value for that node, trailing empty columns dropped. Arrays with no root at 0 or a parent that is not before its child throw, as does a name or a column value holding a tab or a line break.
 
 - `data`: the arrays.
 - `columns`: extra columns, one array per column with a value per node.
