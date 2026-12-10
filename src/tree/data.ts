@@ -80,7 +80,7 @@ export function unpackTree(text: string): UnpackedTree {
   text.split('\n').forEach((line: string, i: number): void => {
     const [at, name, ...cells]: string[] = line.split('\t');
     const depth: number = Number(at);
-    if (!Number.isInteger(depth) || name === undefined || depth > last.length) {
+    if (!Number.isInteger(depth) || depth < 0 || name === undefined || depth > last.length) {
       throw new Error(`markgraphs: line ${i + 1} cannot be read: "${line}"`);
     }
     data.names.push(name);

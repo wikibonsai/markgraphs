@@ -257,9 +257,7 @@ describe('contract: a tree packs to text and back', () => {
       error: /line 2 cannot be read/,
     }));
 
-    // bug: unpackTree lets a negative depth through, which throws a RangeError (Invalid array
-    // length) naming no line
-    it.skip('a negative depth throws with its line', testError({
+    it('a negative depth throws with its line', testError({
       run: () => tree.unpackTree('0\tr\n'
                                + '-1\ta'),
       error: /^Error: markgraphs: line 2 cannot be read: "-1\ta"$/,
