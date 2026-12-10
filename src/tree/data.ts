@@ -61,10 +61,14 @@ export function packTree(data: TreeArrays, columns: string[][] = []): string {
   checkArrays(data);
   const depth: number[] = [];
   const lines: string[] = data.names.map((name: string, i: number): string => {
-    const cells: string[] = [name, ...columns.map((col: string[]): string => col[i] ?? '')];
-    if (cells.some((c: string): boolean => /[\t\n]/.test(c))) { throw new Error(`markgraphs: node ${i} ('${name}') holds a tab or a line break`); }
+    const cells: string[] = columns.map((col: string[]): string => col[i] ?? '');
+    if ([name, ...cells].some((c: string): boolean => /[\t\n]/.test(c))) {
+      throw new Error(`markgraphs: node ${i} ('${name}') holds a tab or a line break`);
+    }
     depth[i] = data.parents[i] < 0 ? 0 : depth[data.parents[i]] + 1;
-    return `${depth[i]}\t${cells.join('\t')}`.replace(/\t+$/, '');
+    // trailing empty columns drop; the name stays, even when empty
+    const rest: string = cells.map((c: string): string => `\t${c}`).join('').replace(/\t+$/, '');
+    return `${depth[i]}\t${name}${rest}`;
   });
   return lines.join('\n');
 }

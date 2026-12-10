@@ -208,9 +208,7 @@ describe('contract: a tree packs to text and back', () => {
       unpacked: { names: ['r'], parents: [-1], columns: [] },
     }));
 
-    // bug: packTree strips the tab after an empty name, so a nameless root packs as '0' and
-    // unpackTree cannot read it back
-    it.skip('an empty name packs and reads back, as a nameless root does', testPack({
+    it('an empty name packs and reads back, as a nameless root does', testPack({
       data: { names: ['', 'a'], parents: [-1, 0] },
       text: '0\t\n'
           + '1\ta',
