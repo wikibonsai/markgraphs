@@ -434,7 +434,7 @@ Mounts a tree on the host: a canvas and a label layer are appended and sized to 
 - `tree`: nested nodes or arrays.
 - `opts`: see `MountOpts`.
 - returns: the mount.
-- throws when the host's canvas has no 2d context.
+- throws when the tree has no root at 0 or a parent that is not before its child, or when the host's canvas has no 2d context; the host is left as it was. A `setData()` that throws keeps the last tree.
 
 ### web
 

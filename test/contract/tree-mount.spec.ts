@@ -801,23 +801,17 @@ describe('contract: a tree mounted on a host', () => {
       error: /^Error: markgraphs: the tree has no root at index 0$/,
     }));
 
-    // bug: mountTree touches the host before it reads the tree: a tree with no root throws but
-    // leaves a canvas, the labels and class 'mg'
-    it.skip('a tree with no root leaves the host as it was', testHostKept({
+    it('a tree with no root leaves the host as it was', testHostKept({
       contexts: true,
       tree: { names: [], parents: [] },
     }));
 
-    // bug: mountTree appends to the host before it takes the 2d context: the throw leaves a canvas,
-    // the labels and class 'mg'
-    it.skip('a host canvas with no 2d context leaves the host as it was', testHostKept({
+    it('a host canvas with no 2d context leaves the host as it was', testHostKept({
       contexts: false,
       tree: TREE,
     }));
 
-    // bug: mountTree appends to the host before it takes the measuring context: the throw leaves a
-    // canvas, the labels and class 'mg'
-    it.skip('no 2d context to measure labels with leaves the host as it was', testHostKept({
+    it('no 2d context to measure labels with leaves the host as it was', testHostKept({
       contexts: 1,
       tree: TREE,
     }));
@@ -841,9 +835,7 @@ describe('contract: a tree mounted on a host', () => {
       );
     });
 
-    // bug: setData({ names: [], parents: [] }) throws after the old tree's labels are cleared and
-    // its input unbound; a name click then picks nothing
-    it.skip('setData that throws keeps the old tree drawn and listening', () => {
+    it('setData that throws keeps the old tree drawn and listening', () => {
       const d: Dom = dom();
       const events: string[] = [];
       const m: tree.TreeMount = tree.mountTree(d.host, TREE, {

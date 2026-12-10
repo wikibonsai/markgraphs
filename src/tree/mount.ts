@@ -2,7 +2,7 @@
  * mounts the tree on a host: the canvas, the label layer, the frame loop, the keys and the resize. Everything it
  * binds is unbound by dispose()
  */
-import type { TreeArrays, TreeInput } from './data';
+import type { TreeInput } from './data';
 import type { TreeModel } from './model';
 import type { Paper, TreeLook } from '../look/look';
 import type { FitOpts, Inset, ViewTarget, ZoomOpts } from './view';
@@ -135,15 +135,18 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
   const reducedMotion: boolean = opts.reducedMotion === true;
   const insetOf = (W: number, H: number): Inset => typeof opts.inset === 'function' ? opts.inset(W, H) : opts.inset ?? NO_INSET;
 
-  ensureStyle();
-  host.classList.add('mg');
+  // the tree is read and both contexts taken before the host is touched, so a mount that throws
+  // leaves the host as it was
+  const first: TreeModel = buildModel(toArrays(tree));
   const canvas: HTMLCanvasElement = document.createElement('canvas');
   canvas.className = 'mg-canvas';
   const labelHost: HTMLDivElement = document.createElement('div');
   labelHost.className = 'mg-labels';
-  host.append(canvas, labelHost);
   const g: CanvasRenderingContext2D = context(canvas, 'on the host\'s canvas');
   const measurer: CanvasRenderingContext2D = context(document.createElement('canvas'), 'to measure labels with');
+  ensureStyle();
+  host.classList.add('mg');
+  host.append(canvas, labelHost);
   const measure = (text: string, root: boolean): number => {
     measurer.font = root ? ROOT_FONT : LABEL_FONT;
     return measurer.measureText(text).width;
@@ -321,9 +324,8 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
 
   // the tree
 
-  function boot(input: TreeInput): void {
-    const data: TreeArrays = toArrays(input);
-    model = buildModel(data);
+  function boot(next: TreeModel): void {
+    model = next;
     looks = new Map();
     look = lookOf(paper);
     scene = new Scene(model, measure, { reducedMotion, rootShown, rows, across, fit: fitOpts });
@@ -347,7 +349,7 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     labels.clear();
   }
 
-  boot(tree);
+  boot(first);
   const keyTarget: Window | HTMLElement | null = opts.keys === 'window' ? window : opts.keys === 'none' ? null : host;
   keyTarget?.addEventListener('keydown', onKey as EventListener);
   const observer: ResizeObserver | null = typeof ResizeObserver === 'function' ? new ResizeObserver((): void => resize()) : null;
@@ -357,7 +359,12 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
 
   return {
     get model(): TreeModel { return model; },
-    setData: (next: TreeInput): void => { clear(); boot(next); },
+    // the next tree is read before the last is cleared, so a setData that throws keeps the last one
+    setData: (next: TreeInput): void => {
+      const nextModel: TreeModel = buildModel(toArrays(next));
+      clear();
+      boot(nextModel);
+    },
     fit, reset, reveal, focusBranch, select, toggle, walk, setPaper, resize, frame,
     expandAll: (): void => setAll(1),
     collapseAll: (): void => setAll(0),
