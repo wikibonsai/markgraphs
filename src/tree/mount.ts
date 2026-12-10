@@ -179,6 +179,12 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
 
   // acts
 
+  /** throws unless `i` is a node of the tree, naming the call */
+  function checkNode(call: string, i: number): void {
+    if (!Number.isInteger(i) || i < 0 || i >= model.size) {
+      throw new Error(`markgraphs: ${call}(${i}): the tree has nodes 0 to ${model.size - 1}`);
+    }
+  }
   const glide = (v: ViewTarget): void => scene.glideTo(v.k, v.tx, v.ty);
   const fitTarget = (): ViewTarget => fitView(scene.viewport(), scene.tallTo, scene.wideTo, fitOpts);
   const widthFit = (): number => Math.min(fitOpts.most, (scene.W - scene.inset.left - scene.inset.right - 28) / scene.wideTo);
@@ -187,6 +193,7 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
   // a fold or a resize keeps the fit until the view was moved by hand
   function refit(): void { if (opts.refit === true && !movedByHand) { home(); } }
   function toggle(i: number): void {
+    checkNode('toggle', i);
     if (!model.kids[i].length) { return; }
     scene.open[i] = scene.open[i] ? 0 : 1;
     // the fold holds the view
@@ -196,12 +203,14 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     opts.onFold?.(i, scene.open[i] === 1);
   }
   function select(i: number): void {
+    if (i >= 0) { checkNode('select', i); }
     const was: number = scene.selected;
     scene.selected = i; scene.dirty = true;
     if (i < 0) { if (was >= 0) { opts.onUnpick?.(); } return; }
     opts.onPick?.(i);
   }
   function reveal(i: number): void {
+    checkNode('reveal', i);
     for (let a: number = model.parents[i]; a > 0; a = model.parents[a]) { scene.open[a] = 1; }
     // (its glide is the motion)
     scene.relayout(i, true);
@@ -209,6 +218,7 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     glide(revealView(scene.viewport(), scene.k, scene.x[i], scene.y[i]));
   }
   function focusBranch(i: number): void {
+    checkNode('focusBranch', i);
     if (!scene.open[i]) { toggle(i); }
     glide(branchView(scene.H, scene.y[i], scene.span[i]));
   }

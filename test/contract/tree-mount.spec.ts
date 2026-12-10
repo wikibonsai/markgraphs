@@ -849,45 +849,37 @@ describe('contract: a tree mounted on a host', () => {
       assert.deepStrictEqual(facts(m, d, events), { ...WHOLE, events: ['pick 2'] });
     });
 
-    // bug: toggle takes any index, so toggle(-1) throws a TypeError that names no call
-    it.skip('toggle(-1) throws, naming the call', testCallThrows({
+    it('toggle(-1) throws, naming the call', testCallThrows({
       call: (m: tree.TreeMount): void => { m.toggle(-1); },
       error: /^Error: markgraphs: toggle\(-1\): /,
     }));
 
-    // bug: toggle takes any index, so toggle(5) throws a TypeError that names no call
-    it.skip('toggle past the last node throws, naming the call', testCallThrows({
+    it('toggle past the last node throws, naming the call', testCallThrows({
       call: (m: tree.TreeMount): void => { m.toggle(5); },
       error: /^Error: markgraphs: toggle\(5\): /,
     }));
 
-    // bug: focusBranch takes any index, so focusBranch(-1) throws a TypeError that names no call
-    it.skip('focusBranch(-1) throws, naming the call', testCallThrows({
+    it('focusBranch(-1) throws, naming the call', testCallThrows({
       call: (m: tree.TreeMount): void => { m.focusBranch(-1); },
       error: /^Error: markgraphs: focusBranch\(-1\): /,
     }));
 
-    // bug: focusBranch takes any index, so focusBranch(5) throws a TypeError that names no call
-    it.skip('focusBranch past the last node throws, naming the call', testCallThrows({
+    it('focusBranch past the last node throws, naming the call', testCallThrows({
       call: (m: tree.TreeMount): void => { m.focusBranch(5); },
       error: /^Error: markgraphs: focusBranch\(5\): /,
     }));
 
-    // bug: reveal takes any index, so reveal(-1) glides the view to NaN instead of throwing
-    it.skip('reveal(-1), as for a name find did not find, throws, naming the call', testCallThrows({
+    it('reveal(-1), as for a name find did not find, throws, naming the call', testCallThrows({
       call: (m: tree.TreeMount): void => { m.reveal(m.find('missing')); },
       error: /^Error: markgraphs: reveal\(-1\): /,
     }));
 
-    // bug: reveal takes any index, so reveal(5) glides the view to NaN and picks a node the tree
-    // does not have
-    it.skip('reveal past the last node throws, naming the call', testCallThrows({
+    it('reveal past the last node throws, naming the call', testCallThrows({
       call: (m: tree.TreeMount): void => { m.reveal(5); },
       error: /^Error: markgraphs: reveal\(5\): /,
     }));
 
-    // bug: select takes any index, so select(5) picks a node the tree does not have
-    it.skip('select past the last node throws, naming the call', testCallThrows({
+    it('select past the last node throws, naming the call', testCallThrows({
       call: (m: tree.TreeMount): void => { m.select(5); },
       error: /^Error: markgraphs: select\(5\): /,
     }));
