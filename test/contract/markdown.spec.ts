@@ -237,9 +237,7 @@ describe('contract: an outline read from markdown', () => {
       expected: { name: 'a', children: [leaf('b'), leaf('c')] },
     }));
 
-    // bug: readTree splits on '\n' only, so the '\r' left on each line keeps it from matching a
-    // list item: no tree
-    it.skip('crlf line endings read as lf', testTree({
+    it('crlf line endings read as lf', testTree({
       markdown: '- a\r\n'
               + '  - b\r\n',
       expected: { name: 'a', children: [leaf('b')] },

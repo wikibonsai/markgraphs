@@ -11,7 +11,7 @@ export interface OutlineNode {
 export function readTree(markdown: string): OutlineNode | null {
   const root: OutlineNode = { name: '', children: [] };
   const path: { indent: number; node: OutlineNode }[] = [{ indent: -1, node: root }];
-  for (const line of markdown.split('\n')) {
+  for (const line of markdown.split(/\r?\n/)) {
     const item: RegExpMatchArray | null = line.match(/^(\s*)[-*+] +(.+)$/);
     if (item === null) { continue; }
     const indent: number = item[1].replace(/\t/g, '    ').length;
