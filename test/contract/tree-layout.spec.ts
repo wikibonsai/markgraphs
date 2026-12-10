@@ -21,7 +21,7 @@ interface ViewCase {
 }
 
 interface HoldCase {
-  held: () => number | boolean;
+  actual: () => number | boolean;
   expected: number | boolean;
 }
 
@@ -277,103 +277,103 @@ describe('contract: the view', () => {
 describe('contract: the view held in the window', () => {
 
   const testHold = (cse: HoldCase) => (): void => {
-    assert.equal(cse.held(), cse.expected);
+    assert.equal(cse.actual(), cse.expected);
   };
 
   describe('happy path', () => {
 
     it('isWhole: a tree inside the window is whole', testHold({
-      held: () => tree.isWhole(20, 100, 1, 600),
+      actual: () => tree.isWhole(20, 100, 1, 600),
       expected: true,
     }));
 
-    it('holdTy keeps a short tree below the top', testHold({
-      held: () => tree.holdTy(-500, 100, 1, 600),
+    it('clampTy keeps a short tree below the top', testHold({
+      actual: () => tree.clampTy(-500, 100, 1, 600),
       expected: 14,
     }));
 
-    it('holdTx keeps a hugging tree from standing right of the edge', testHold({
-      held: () => tree.holdTx(50, V, { wide: 2000, kx: 1, hug: true }),
+    it('clampTx keeps a hugging tree from standing right of the edge', testHold({
+      actual: () => tree.clampTx(50, V, { wide: 2000, kx: 1, hug: true }),
       expected: 0,
     }));
 
-    it('holdTx leaves a free tree that fits where it stands', testHold({
-      held: () => tree.holdTx(100, V, { wide: 400, kx: 1, hug: false }),
+    it('clampTx leaves a free tree that fits where it stands', testHold({
+      actual: () => tree.clampTx(100, V, { wide: 400, kx: 1, hug: false }),
       expected: 100,
     }));
 
     it('scaleAcross keeps a scale zoomed in past the fit', testHold({
-      held: () => tree.scaleAcross(0.5, V, 2000, 0.8),
+      actual: () => tree.scaleAcross(0.5, V, 2000, 0.8),
       expected: 0.5,
     }));
 
-    it('limbDrop grows with the scale', testHold({ held: () => tree.limbDrop(0.5), expected: 25 }));
+    it('limbDrop grows with the scale', testHold({ actual: () => tree.limbDrop(0.5), expected: 25 }));
 
   });
 
   describe('edge', () => {
 
     it('isWhole: a tree touching the top is not whole', testHold({
-      held: () => tree.isWhole(0, 100, 1, 600),
+      actual: () => tree.isWhole(0, 100, 1, 600),
       expected: false,
     }));
 
     it('isWhole: a tree whose foot passes the window is not whole', testHold({
-      held: () => tree.isWhole(20, 1000, 1, 600),
+      actual: () => tree.isWhole(20, 1000, 1, 600),
       expected: false,
     }));
 
-    it('holdTy keeps a short tree\'s foot inside the window', testHold({
-      held: () => tree.holdTy(1000, 100, 1, 600),
+    it('clampTy keeps a short tree\'s foot inside the window', testHold({
+      actual: () => tree.clampTy(1000, 100, 1, 600),
       expected: 486,
     }));
 
-    it('holdTy keeps a tall tree\'s top from dropping below 70', testHold({
-      held: () => tree.holdTy(500, 2000, 1, 600),
+    it('clampTy keeps a tall tree\'s top from dropping below 70', testHold({
+      actual: () => tree.clampTy(500, 2000, 1, 600),
       expected: 70,
     }));
 
-    it('holdTy keeps a tall tree\'s foot from climbing past the window\'s', testHold({
-      held: () => tree.holdTy(-5000, 2000, 1, 600),
+    it('clampTy keeps a tall tree\'s foot from climbing past the window\'s', testHold({
+      actual: () => tree.clampTy(-5000, 2000, 1, 600),
       expected: -1450,
     }));
 
-    it('holdTx keeps a free tree from passing its far edge', testHold({
-      held: () => tree.holdTx(-5000, V, { wide: 2000, kx: 1, hug: false }),
+    it('clampTx keeps a free tree from passing its far edge', testHold({
+      actual: () => tree.clampTx(-5000, V, { wide: 2000, kx: 1, hug: false }),
       expected: -1214,
     }));
 
-    it('holdTx keeps a free tree that fits 14px clear of the left', testHold({
-      held: () => tree.holdTx(-50, V, { wide: 400, kx: 1, hug: false }),
+    it('clampTx keeps a free tree that fits 14px clear of the left', testHold({
+      actual: () => tree.clampTx(-50, V, { wide: 400, kx: 1, hug: false }),
       expected: 14,
     }));
 
-    it('holdTx keeps a free tree that fits 14px clear of the right', testHold({
-      held: () => tree.holdTx(500, V, { wide: 400, kx: 1, hug: false }),
+    it('clampTx keeps a free tree that fits 14px clear of the right', testHold({
+      actual: () => tree.clampTx(500, V, { wide: 400, kx: 1, hug: false }),
       expected: 386,
     }));
 
-    it('holdTx keeps a hugging tree from passing its far edge', testHold({
-      held: () => tree.holdTx(-5000, V, { wide: 2000, kx: 1, hug: true }),
+    it('clampTx keeps a hugging tree from passing its far edge', testHold({
+      actual: () => tree.clampTx(-5000, V, { wide: 2000, kx: 1, hug: true }),
       expected: -1220,
     }));
 
     it('scaleAcross with no width is the least', testHold({
-      held: () => tree.scaleAcross(0.5, V, 0, 0.8),
+      actual: () => tree.scaleAcross(0.5, V, 0, 0.8),
       expected: 0.8,
     }));
 
     it('scaleAcross opens a small scale to the least when the tree fits at it', testHold({
-      held: () => tree.scaleAcross(0.2, V, 400, 0.8),
+      actual: () => tree.scaleAcross(0.2, V, 400, 0.8),
       expected: 0.8,
     }));
 
     it('scaleAcross opens a small scale only as far as the window fits', testHold({
-      held: () => tree.scaleAcross(0.2, V, 2000, 0.8),
+      actual: () => tree.scaleAcross(0.2, V, 2000, 0.8),
       expected: 0.388,
     }));
 
-    it('limbDrop stops at 46', testHold({ held: () => tree.limbDrop(2), expected: 46 }));
+    it('limbDrop stops at 46', testHold({ actual: () => tree.limbDrop(2), expected: 46 }));
 
   });
 

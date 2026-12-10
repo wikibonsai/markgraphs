@@ -6,7 +6,7 @@ import type { TreeModel } from './model';
 import type { LayoutOpts, LayoutOut, LayoutResult } from './layout';
 import type { FitOpts, Inset, Viewport } from './view';
 import { layoutTree, thickness } from './layout';
-import { easeInOut, easeOut, holdTx, holdTy, isWhole, scaleAcross } from './view';
+import { clampTx, clampTy, easeInOut, easeOut, isWhole, scaleAcross } from './view';
 
 /** a fold's tween and a view glide, ms */
 export const FOLD_MS: number = 420;
@@ -246,7 +246,7 @@ export class Scene {
       this.tweenStart = 0;
     }
     if (!Number.isNaN(keepY)) {
-      this.tyGoal = holdTy(keepY - this.y[anchor] * this.k, this.tallTo, this.k, this.H);
+      this.tyGoal = clampTy(keepY - this.y[anchor] * this.k, this.tallTo, this.k, this.H);
       this.tyFrom = this.ty;
       if (this.tweenStart < 0) { this.ty = this.tyGoal; this.tyGoal = NaN; }
     }
@@ -362,7 +362,7 @@ export class Scene {
 
   // the view held inside the tree's reach and the inset
   clampView(): void {
-    this.tx = holdTx(this.tx, this.viewport(), { wide: this.wide, kx: this.kx(), hug: !this.rootShown });
-    this.ty = holdTy(this.ty, this.tall, this.k, this.H);
+    this.tx = clampTx(this.tx, this.viewport(), { wide: this.wide, kx: this.kx(), hug: !this.rootShown });
+    this.ty = clampTy(this.ty, this.tall, this.k, this.H);
   }
 }

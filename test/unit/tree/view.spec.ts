@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 import type { ViewTarget, Viewport, ZoomBounds } from '../../../src/tree/view';
-import { fitView, holdTx, holdTy, isWhole, revealView, scaleAcross, zoomView } from '../../../src/tree/view';
+import { clampTx, clampTy, fitView, isWhole, revealView, scaleAcross, zoomView } from '../../../src/tree/view';
 
 const inset = { top: 0, right: 0, bottom: 0, left: 0 };
 const room: Viewport = { W: 400, H: 300, inset };
@@ -78,37 +78,37 @@ describe('view', () => {
 
   });
 
-  describe('holdTx', () => {
+  describe('clampTx', () => {
 
     it('hugging: never right of the edge, never past the tree\'s reach', () => {
-      assert.equal(holdTx(50, room, { wide: 100, kx: 1, hug: true }), 0);
-      assert.equal(holdTx(-9999, room, { wide: 1000, kx: 1, hug: true }), 400 - 20 - 1000);
+      assert.equal(clampTx(50, room, { wide: 100, kx: 1, hug: true }), 0);
+      assert.equal(clampTx(-9999, room, { wide: 1000, kx: 1, hug: true }), 400 - 20 - 1000);
     });
 
     it('free: anywhere inside when the tree fits, else to its edges', () => {
-      assert.equal(holdTx(50, room, { wide: 100, kx: 1, hug: false }), 50);
-      assert.equal(holdTx(9999, room, { wide: 100, kx: 1, hug: false }), 400 - 14 - 100);
-      assert.equal(holdTx(-9999, room, { wide: 100, kx: 1, hug: false }), 14);
-      assert.equal(holdTx(-9999, room, { wide: 1000, kx: 1, hug: false }), 400 - 14 - 1000);
-      assert.equal(holdTx(9999, room, { wide: 1000, kx: 1, hug: false }), 14);
+      assert.equal(clampTx(50, room, { wide: 100, kx: 1, hug: false }), 50);
+      assert.equal(clampTx(9999, room, { wide: 100, kx: 1, hug: false }), 400 - 14 - 100);
+      assert.equal(clampTx(-9999, room, { wide: 100, kx: 1, hug: false }), 14);
+      assert.equal(clampTx(-9999, room, { wide: 1000, kx: 1, hug: false }), 400 - 14 - 1000);
+      assert.equal(clampTx(9999, room, { wide: 1000, kx: 1, hug: false }), 14);
     });
 
     it('the right inset is kept clear', () => {
-      assert.equal(holdTx(-9999, { ...room, inset: { ...inset, right: 100 } }, { wide: 1000, kx: 1, hug: true }), 400 - 100 - 20 - 1000);
+      assert.equal(clampTx(-9999, { ...room, inset: { ...inset, right: 100 } }, { wide: 1000, kx: 1, hug: true }), 400 - 100 - 20 - 1000);
     });
 
   });
 
-  describe('holdTy', () => {
+  describe('clampTy', () => {
 
     it('a short tree stays wholly inside', () => {
-      assert.equal(holdTy(-50, 100, 1, 300), 14);
-      assert.equal(holdTy(500, 100, 1, 300), 300 - 14 - 100);
+      assert.equal(clampTy(-50, 100, 1, 300), 14);
+      assert.equal(clampTy(500, 100, 1, 300), 300 - 14 - 100);
     });
 
     it('a tall tree: the foot never climbs past the window, the top never drops below 70', () => {
-      assert.equal(holdTy(500, 1000, 1, 300), 70);
-      assert.equal(holdTy(-5000, 1000, 1, 300), 300 - 50 - 1000);
+      assert.equal(clampTy(500, 1000, 1, 300), 70);
+      assert.equal(clampTy(-5000, 1000, 1, 300), 300 - 50 - 1000);
     });
 
   });

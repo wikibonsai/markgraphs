@@ -334,18 +334,18 @@ A node brought into view: at least scale 0.9, its column a third of the way acro
 - `x`, `y`: the node's world position.
 - returns: the view.
 
-### `holdTx()`
+### `clampTx()`
 
 ```ts
-holdTx(tx: number, v: Viewport, reach: Reach): number
+clampTx(tx: number, v: Viewport, reach: Reach): number
 ```
 
 `tx` held so the tree stays in reach sideways. Hugging (a hidden root), the tree never stands right of the edge; otherwise it may stand anywhere inside, 14px clear.
 
-### `holdTy()`
+### `clampTy()`
 
 ```ts
-holdTy(ty: number, tall: number, k: number, H: number): number
+clampTy(ty: number, tall: number, k: number, H: number): number
 ```
 
 `ty` held so the foot never climbs past the window's and the top never drops below it, unless the whole tree is shorter than the window, when it stays wholly inside.

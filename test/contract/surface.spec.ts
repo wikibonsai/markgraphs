@@ -26,8 +26,8 @@ describe('contract: what each subpath exports', () => {
       surface: tree,
       names: [
         'fromNested', 'toArrays', 'packTree', 'unpackTree', 'buildModel', 'pathOf', 'layoutTree',
-        'thickness', 'branchView', 'fitView', 'scaleAcross', 'zoomView', 'revealView', 'holdTx',
-        'holdTy', 'isWhole', 'limbDrop', 'mountTree',
+        'thickness', 'branchView', 'fitView', 'scaleAcross', 'zoomView', 'revealView', 'clampTx',
+        'clampTy', 'isWhole', 'limbDrop', 'mountTree',
       ],
     }));
 

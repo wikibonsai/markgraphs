@@ -44,7 +44,7 @@ export function isWhole(ty: number, tall: number, k: number, H: number): boolean
  * `ty` held so the foot never climbs past the window's,
  * unless the whole tree is shorter than the window
  */
-export function holdTy(ty: number, tall: number, k: number, H: number): number {
+export function clampTy(ty: number, tall: number, k: number, H: number): number {
   const t: number = tall * k, least: number = Math.min(14 + (H - 60 - t) / 2, H - 50 - t);
   return t < H - 60 ? Math.min(H - 14 - t, Math.max(ty, 14)) : Math.min(70, Math.max(ty, least));
 }
@@ -53,7 +53,7 @@ export function holdTy(ty: number, tall: number, k: number, H: number): number {
  * `tx` held sideways as far as the tree reaches. Hugging (a hidden root) it never stands right of the edge;
  * free, it stays anywhere inside when it fits, else between its own edges
  */
-export function holdTx(tx: number, v: Viewport, reach: Reach): number {
+export function clampTx(tx: number, v: Viewport, reach: Reach): number {
   const { wide, kx, hug } = reach;
   const across: number = v.W - v.inset.left - v.inset.right;
   if (hug) { return Math.min(0, Math.max(tx, across - 20 - wide * kx)); }

@@ -37,9 +37,9 @@ export type {
 } from './view';
 export {
   branchView,
+  clampTx,
+  clampTy,
   fitView,
-  holdTx,
-  holdTy,
   isWhole,
   revealView,
   scaleAcross,
