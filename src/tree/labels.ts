@@ -33,6 +33,8 @@ interface Spot { x: number; y: number; fs: number; opacity: number }
 
 export class LabelLayer {
   private readonly host: HTMLElement;
+  /** the host's document, where every label is made */
+  private readonly doc: Document;
   private readonly scene: Scene;
   private readonly dotsOf: (i: number) => string[];
   private readonly pool: Map<number, Label> = new Map();
@@ -40,6 +42,7 @@ export class LabelLayer {
 
   constructor(host: HTMLElement, scene: Scene, look: TreeLook, dotsOf: (i: number) => string[]) {
     this.host = host;
+    this.doc = host.ownerDocument;
     this.scene = scene;
     this.look = look;
     this.dotsOf = dotsOf;
@@ -50,19 +53,19 @@ export class LabelLayer {
     if (hit) { return hit; }
     const { model } = this.scene;
     const hub: boolean = model.kids[i].length > 0;
-    const el: HTMLDivElement = document.createElement('div');
+    const el: HTMLDivElement = this.doc.createElement('div');
     el.className = (hub ? 'lab hub' : 'lab leaf') + (i === 0 ? ' root' : '');
-    const name: HTMLButtonElement = document.createElement('button');
+    const name: HTMLButtonElement = this.doc.createElement('button');
     const full: string = model.names[i], short: string = shortName(full);
     name.className = 'nm'; name.textContent = short; name.dataset.i = String(i);
     if (short !== full) { name.title = full; }
     el.append(name);
     const dots: string[] = this.dotsOf(i);
     if (dots.length > 0) {
-      const d: HTMLDivElement = document.createElement('div');
+      const d: HTMLDivElement = this.doc.createElement('div');
       d.className = 'dots';
       for (const c of dots) {
-        const dot: HTMLElement = document.createElement('i');
+        const dot: HTMLElement = this.doc.createElement('i');
         dot.style.background = c;
         d.append(dot);
       }
@@ -70,9 +73,9 @@ export class LabelLayer {
     }
     let toggle: HTMLButtonElement | null = null, badge: HTMLButtonElement | null = null;
     if (hub) {
-      toggle = document.createElement('button');
+      toggle = this.doc.createElement('button');
       toggle.className = 'tg'; toggle.dataset.t = String(i);
-      badge = document.createElement('button');
+      badge = this.doc.createElement('button');
       badge.className = 'bd'; badge.dataset.t = String(i);
       badge.tabIndex = -1; badge.setAttribute('aria-hidden', 'true');
       el.prepend(toggle); el.append(badge);

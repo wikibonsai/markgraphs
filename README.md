@@ -80,6 +80,9 @@ flowchart TB
         input["<b>input</b><br/>pointer, pinch, wheel, clicks<hr/><i>src/tree/input.ts</i>"]
         mount["<b>mount</b><br/>wires the pieces, runs the frame loop, binds keys and resize<br/>owns: the actions<hr/><i>src/tree/mount.ts</i>"]
         web["<b>web</b><br/>a concept's clusters laid out and drawn as an svg<hr/><i>src/web</i>"]
+        dom["<b>dom</b><br/>the document a host belongs to<hr/><i>src/dom.ts</i>"]
+        dom -.->|"a host in, its document out"| web
+        dom -.->|"a host in, its document out"| mount
         look -.->|"a paper in, colours out"| web
         markdown -.->|"names in, spoken names out"| web
         scene -.->|"folds and view moves in, drawn positions out"| mount
@@ -116,6 +119,7 @@ flowchart TB
     style look stroke:#5a8fd6,stroke-width:2px,fill:none
     style model stroke:#5a8fd6,stroke-width:2px,fill:none
     style data stroke:#5a8fd6,stroke-width:2px,fill:none
+    style dom stroke:#5a8fd6,stroke-width:2px,fill:none
 ```
 
 ## API
@@ -428,13 +432,13 @@ interface TreeMount {
 mountTree(host: HTMLElement, tree: TreeInput, opts?: MountOpts): TreeMount
 ```
 
-Mounts a tree on the host: a canvas and a label layer are appended and sized to it, the frame loop runs, keys and resize are bound. `dispose()` unbinds everything it bound and empties the host of what it added. The label styles are one `<style data-markgraphs>` in the document's head, shared by every mount; the host overrides its colours with `--mg-ink`, `--mg-hover`, `--mg-pick`, `--mg-paper`.
+Mounts a tree on the host: a canvas and a label layer are appended and sized to it, the frame loop runs, keys and resize are bound. `dispose()` unbinds everything it bound and empties the host of what it added. The canvas and the labels are made in the host's document, and the label styles are one `<style data-markgraphs>` in that document's head, shared by every mount on it; the host overrides its colours with `--mg-ink`, `--mg-hover`, `--mg-pick`, `--mg-paper`.
 
 - `host`: a positioned element.
 - `tree`: nested nodes or arrays.
 - `opts`: see `MountOpts`.
 - returns: the mount.
-- throws when the tree has no root at 0 or a parent that is not before its child, or when the host's canvas has no 2d context; the host is left as it was. A `setData()` that throws keeps the last tree. `toggle()`, `reveal()`, `focusBranch()` and `select()` throw on an index the tree does not have (`select(-1)` drops the pick).
+- throws when the tree has no root at 0 or a parent that is not before its child, when the host has no document, or when the host's canvas has no 2d context; the host is left as it was. A `setData()` that throws keeps the last tree. `toggle()`, `reveal()`, `focusBranch()` and `select()` throw on an index the tree does not have (`select(-1)` drops the pick).
 
 ### web
 
@@ -484,12 +488,13 @@ Lays out a concept's relations, each kind a cluster: hypernyms and holonyms abov
 mountWeb(host: HTMLElement, web: Web, opts?: WebOpts): WebMount
 ```
 
-Mounts a web on the host as an svg as wide as the host, no larger than 1.1. Names are links: a click or `Enter` picks one. The styles are one `<style data-markgraphs-web>` in the document's head, shared by every mount; the host overrides the colours with `--mg-ink`, `--mg-hover`, `--mg-paper`, and the halo round a name with `--mg-halo`.
+Mounts a web on the host as an svg as wide as the host, no larger than 1.1. Names are links: a click or `Enter` picks one. The svg is made in the host's document, and the styles are one `<style data-markgraphs-web>` in that document's head, shared by every mount on it; the host overrides the colours with `--mg-ink`, `--mg-hover`, `--mg-paper`, and the halo round a name with `--mg-halo`.
 
 - `host`: any element.
 - `web`: the concept and its relations.
 - `opts`: see `WebOpts`.
 - returns: the mount.
+- throws when the host has no document; the host is left as it was.
 
 ### markdown
 

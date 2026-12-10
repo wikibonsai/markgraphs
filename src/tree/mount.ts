@@ -7,6 +7,7 @@ import type { TreeModel } from './model';
 import type { Paper, TreeLook } from '../look/look';
 import type { FitOpts, Inset, ViewTarget, ZoomOpts } from './view';
 import type { Rows } from './scene';
+import { documentOf } from '../dom';
 import { toArrays } from './data';
 import { buildModel } from './model';
 import { treeLook } from '../look/look';
@@ -108,12 +109,12 @@ const EDITING: Set<string> = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
 const NO_INSET: Inset = { top: 0, right: 0, bottom: 0, left: 0 };
 
 /** the label styles, once per document */
-function ensureStyle(): void {
-  if (document.head.querySelector('style[data-markgraphs]') !== null) { return; }
-  const style: HTMLStyleElement = document.createElement('style');
+function ensureStyle(doc: Document): void {
+  if (doc.head.querySelector('style[data-markgraphs]') !== null) { return; }
+  const style: HTMLStyleElement = doc.createElement('style');
   style.dataset.markgraphs = '';
   style.textContent = LABEL_CSS;
-  document.head.append(style);
+  doc.head.append(style);
 }
 
 function context(canvas: HTMLCanvasElement, what: string): CanvasRenderingContext2D {
@@ -138,13 +139,17 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
   // the tree is read and both contexts taken before the host is touched, so a mount that throws
   // leaves the host as it was
   const first: TreeModel = buildModel(toArrays(tree));
-  const canvas: HTMLCanvasElement = document.createElement('canvas');
+  const doc: Document = documentOf(host);
+  const canvas: HTMLCanvasElement = doc.createElement('canvas');
   canvas.className = 'mg-canvas';
-  const labelHost: HTMLDivElement = document.createElement('div');
+  const labelHost: HTMLDivElement = doc.createElement('div');
   labelHost.className = 'mg-labels';
   const g: CanvasRenderingContext2D = context(canvas, 'on the host\'s canvas');
-  const measurer: CanvasRenderingContext2D = context(document.createElement('canvas'), 'to measure labels with');
-  ensureStyle();
+  const measurer: CanvasRenderingContext2D = context(
+    doc.createElement('canvas'),
+    'to measure labels with',
+  );
+  ensureStyle(doc);
   host.classList.add('mg');
   host.append(canvas, labelHost);
   const measure = (text: string, root: boolean): number => {

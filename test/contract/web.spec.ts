@@ -459,16 +459,12 @@ describe('contract: a web mounted on a host', () => {
       expected: 1,
     }));
 
-    // bug: mountWeb makes its svg and its style with the global document, so the style lands in the
-    // global head
-    it.skip(
+    it(
       'a host from another document gets the style in that document\'s head, not the global one',
       testOtherDocument({ expected: [1, 0] }),
     );
 
-    // bug: mountWeb uses the global document, so with none it throws a TypeError (reading 'head')
-    // though the host has one
-    it.skip('without a global document a mount draws into the host\'s document', testWithoutGlobals({
+    it('without a global document a mount draws into the host\'s document', testWithoutGlobals({
       expected: MOUNTED,
     }));
 
@@ -476,9 +472,7 @@ describe('contract: a web mounted on a host', () => {
 
   describe('error', () => {
 
-    // bug: mountWeb uses the global document, never the host's, so a host with no document is
-    // mounted on
-    it.skip('a host with no document throws', testNoDocument({
+    it('a host with no document throws', testNoDocument({
       error: /^markgraphs: the host has no document$/,
     }));
 

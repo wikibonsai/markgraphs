@@ -64,9 +64,12 @@ describe('mountWeb', () => {
     assert.equal(host.classList.contains('mg-web'), false);
   });
 
-  it('without a document it throws', () => {
+  it('without a global document it draws into the host\'s document', () => {
+    mount.dispose();
     Object.assign(globalThis, { document: undefined });
-    assert.throws(() => mountWeb(host, WEB), /head/);
+    mountWeb(host, WEB);
+    assert.equal(all('svg').length, 1);
+    assert.equal(host.ownerDocument.head.querySelectorAll('style[data-markgraphs-web]').length, 1);
   });
 
 });

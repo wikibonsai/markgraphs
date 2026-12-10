@@ -772,9 +772,7 @@ describe('contract: a tree mounted on a host', () => {
       expected: [false, false],
     }));
 
-    // bug: mountTree makes its elements and its style with the global document, so the style lands
-    // in the global head
-    it.skip(
+    it(
       'a host from another document gets the style in that document\'s head, not the global one',
       testOtherDocument({ expected: [1, 0] }),
     );
@@ -816,15 +814,11 @@ describe('contract: a tree mounted on a host', () => {
       tree: TREE,
     }));
 
-    // bug: mountTree uses the global document, never the host's, so a host with no document is
-    // mounted on
-    it.skip('a host with no document throws', testNoDocument({
+    it('a host with no document throws', testNoDocument({
       error: /^markgraphs: the host has no document$/,
     }));
 
-    // bug: mountTree uses the global document, never the host's, so a host with no document is
-    // mounted on
-    it.skip('a host with no document leaves the host as it was', () => {
+    it('a host with no document leaves the host as it was', () => {
       const d: Dom = dom();
       Object.defineProperty(d.host, 'ownerDocument', { value: null });
       // (the wording is pinned by testNoDocument)
