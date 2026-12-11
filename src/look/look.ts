@@ -1,7 +1,8 @@
 /**
- * the tree's colours: a juniper palette on bonsai bark, worn on a dark or light paper. Each subject (a root's
- * child) is a band: the tree's tone drifted in hue and stepped in lightness, held readable on the paper. Each leaf
- * (a childless node) wears its top branch's leaf green from the leaf palette, lifted until it reads on the paper
+ * the tree's colours: a juniper palette on bonsai bark, worn on a dark or light paper. Each
+ * subject (a root's child) is a band: the tree's tone drifted in hue and stepped in lightness,
+ * held readable on the paper. Each leaf (a childless node) wears its top branch's leaf green from
+ * the leaf palette, lifted until it reads on the paper
  */
 import type { TreeModel } from '../tree/model';
 import type { HSL } from './color';
@@ -26,15 +27,25 @@ function slot(index: number, count: number, of: number): number {
 /** the bark a band keeps a share of */
 const BONSAI_BARK: number = 0x4e3d30;
 
-interface PaperTokens { bg: number; ink: number; soil: number; warm: number; light: [number, number]; root: number; bark: number }
+interface PaperTokens {
+  bg: number;
+  ink: number;
+  soil: number;
+  warm: number;
+  light: [number, number];
+  root: number;
+  bark: number;
+}
 /**
  * the papers: the background, the label ink, the soil, a focus's warm,
  * a branch's lightness range (sRGB HSL), the root's green and its bark
  */
+/* eslint-disable @stylistic/max-len */
 const PAPERS: Record<Paper, PaperTokens> = {
   dark: { bg: 0x061412, ink: 0xeae6da, soil: 0x1c3030, warm: 0xffc861, light: [0.6, 0.72], root: 0x7fd65a, bark: 0x9c7450 },
   light: { bg: 0xf3fcf8, ink: 0x2f2a24, soil: 0xe4d6bc, warm: 0xd9861c, light: [0.34, 0.48], root: 0x4f9a2e, bark: 0x4e3d30 },
 };
+/* eslint-enable @stylistic/max-len */
 /**
  * the gold of a picked leaf; a band's hue drift's width; a branch's least saturation and the share
  * of bark it keeps; WCAG's least contrast for wood on the paper (AA non-text)
@@ -47,7 +58,11 @@ const WOOD_CONTRAST: number = 3;
 
 /** the tree's tone: between the palette's young and old leaves, per channel */
 export function treeTone(pal: Palette = JUNIPER): number {
-  const mid = (sh: number): number => ((((pal.young >> sh) & 255) + ((pal.old >> sh) & 255)) >> 1) << sh;
+  const mid = (sh: number): number => {
+    const young: number = (pal.young >> sh) & 255;
+    const old: number = (pal.old >> sh) & 255;
+    return ((young + old) >> 1) << sh;
+  };
   return mid(16) | mid(8) | mid(0);
 }
 
@@ -55,7 +70,9 @@ export function treeTone(pal: Palette = JUNIPER): number {
  * a band's tone over a palette: a gentle hue drift in list order and a lightness that alternates
  */
 export function bandTone(i: number, n: number): { dh: number; dl: number } {
-  if (!Number.isInteger(i) || !Number.isInteger(n) || i < 0 || i >= n) { throw new Error(`markgraphs look: no band ${i} of ${n}`); }
+  if (!Number.isInteger(i) || !Number.isInteger(n) || i < 0 || i >= n) {
+    throw new Error(`markgraphs look: no band ${i} of ${n}`);
+  }
   if (n === 1) { return { dh: 0, dl: 0 }; }
   const dh: number = -0.06 + (0.12 * i) / (n - 1);
   const dl: number = n % 2 === 1 && i === n - 1 ? 0 : i % 2 === 0 ? 0.07 : -0.07;
@@ -67,7 +84,11 @@ export function bandColor(hex: number, i: number, n: number, k: number = 1): num
   const t: { dh: number; dl: number } = bandTone(i, n);
   const c: Color = new Color(hex);
   const hsl: HSL = c.getHSL();
-  c.setHSL((hsl.h + t.dh * k + 1) % 1, Math.min(1, hsl.s + 0.08 * k), Math.min(0.9, Math.max(0.1, hsl.l + t.dl * k)));
+  c.setHSL(
+    (hsl.h + t.dh * k + 1) % 1,
+    Math.min(1, hsl.s + 0.08 * k),
+    Math.min(0.9, Math.max(0.1, hsl.l + t.dl * k)),
+  );
   return c.getHex();
 }
 
@@ -82,7 +103,12 @@ export function branchTone(band: number, n: number, paper: PaperTokens): number 
   const [l0, l1]: [number, number] = paper.light;
   const l: number = band % 2 === 0 ? l0 + (l1 - l0) * 0.35 : l1 - (l1 - l0) * 0.15;
   c.setHSL(h.h, Math.min(0.75, Math.max(LEAST_SAT, h.s)), l, true);
-  return liftToContrast(c.lerp(new Color(bark), BARK_SHARE).getHex(), paper.bg, WOOD_CONTRAST, paper.ink);
+  return liftToContrast(
+    c.lerp(new Color(bark), BARK_SHARE).getHex(),
+    paper.bg,
+    WOOD_CONTRAST,
+    paper.ink,
+  );
 }
 
 /** one tree's colours on one paper, as `treeLook` answers them */
@@ -108,7 +134,8 @@ export function treeLook(model: TreeModel, paper: Paper): TreeLook {
   const tokens: PaperTokens = PAPERS[paper];
   const bg: number = tokens.bg;
   const dark: boolean = luminance(bg) < 0.2;
-  // the bands: the subjects with children, in list order (a leaf straight off the root is in no band)
+  // the bands: the subjects with children, in list order
+  // (a leaf straight off the root is in no band)
   const bandOf: Int16Array = new Int16Array(model.subjects.length).fill(-1);
   let n: number = 0;
   model.subjects.forEach((s: number, k: number): void => {
@@ -117,8 +144,10 @@ export function treeLook(model: TreeModel, paper: Paper): TreeLook {
   // (one band, or none: every branch the one tone)
   const banded: boolean = n > 1;
   // the leaf greens, one per top branch
-  const greens: string[] = model.subjects.map((_: number, k: number): string =>
-    cssHex(liftToContrast(LEAVES[paper][slot(k, model.subjects.length, LEAVES[paper].length)], bg, WOOD_CONTRAST, tokens.ink)));
+  const greens: string[] = model.subjects.map((_: number, k: number): string => {
+    const green: number = LEAVES[paper][slot(k, model.subjects.length, LEAVES[paper].length)];
+    return cssHex(liftToContrast(green, bg, WOOD_CONTRAST, tokens.ink));
+  });
   const leaves: string[] = new Array<string>(model.size).fill('');
   for (let i: number = 1; i < model.size; i++) {
     if (model.kids[i].length === 0) { leaves[i] = greens[model.subjectOf[i]]; }
@@ -129,7 +158,15 @@ export function treeLook(model: TreeModel, paper: Paper): TreeLook {
     return cssHex(branchTone(banded ? bandOf[k] : 0, banded ? n : 1, tokens));
   });
   return {
-    paper, dark, bg: cssHex(bg), soil: cssHex(tokens.soil), warm: cssHex(tokens.warm), pick: cssHex(PICK), root: cssHex(tokens.root),
-    bark: cssHex(tokens.bark), subjects, leaves,
+    paper,
+    dark,
+    bg: cssHex(bg),
+    soil: cssHex(tokens.soil),
+    warm: cssHex(tokens.warm),
+    pick: cssHex(PICK),
+    root: cssHex(tokens.root),
+    bark: cssHex(tokens.bark),
+    subjects,
+    leaves,
   };
 }

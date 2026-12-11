@@ -1,6 +1,7 @@
 /**
- * a tree's two forms: nested nodes, and the engine's arrays (one entry per node in document order, so every
- * subtree is a contiguous index range after its root, the root at 0). The packed text ships the arrays as lines
+ * a tree's two forms: nested nodes, and the engine's arrays (one entry per node in document
+ * order, so every subtree is a contiguous index range after its root, the root at 0). The packed
+ * text ships the arrays as lines
  */
 
 /** a tree as nested nodes */
@@ -43,10 +44,16 @@ export function fromNested(root: TreeNode): TreeArrays {
 
 /** the arrays checked: a root at 0, every parent before its child */
 export function checkArrays(data: TreeArrays): TreeArrays {
-  if (data.names.length === 0 || data.parents[0] !== -1) { throw new Error('markgraphs: the tree has no root at index 0'); }
+  if (data.names.length === 0 || data.parents[0] !== -1) {
+    throw new Error('markgraphs: the tree has no root at index 0');
+  }
   for (let i: number = 1; i < data.names.length; i++) {
     const p: number = data.parents[i];
-    if (!(p >= 0 && p < i)) { throw new Error(`markgraphs: node ${i} ('${data.names[i]}') has parent ${p}, which is not before it`); }
+    if (!(p >= 0 && p < i)) {
+      throw new Error(
+        `markgraphs: node ${i} ('${data.names[i]}') has parent ${p}, which is not before it`,
+      );
+    }
   }
   return data;
 }

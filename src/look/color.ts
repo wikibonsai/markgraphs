@@ -1,13 +1,17 @@
 /**
- * a colour held in linear sRGB, read and written as sRGB hex or HSL (the maths of a colour managed renderer, so
- * palettes written for one come out the same here)
+ * a colour held in linear sRGB, read and written as sRGB hex or HSL (the maths of a colour
+ * managed renderer, so palettes written for one come out the same here)
  */
 
 export interface HSL { h: number; s: number; l: number }
 
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
-const srgbToLinear = (c: number): number => (c < 0.04045) ? c * 0.0773993808 : Math.pow(c * 0.9478672986 + 0.0521327014, 2.4);
-const linearToSrgb = (c: number): number => (c < 0.0031308) ? c * 12.92 : 1.055 * Math.pow(c, 0.41666) - 0.055;
+const srgbToLinear = (c: number): number => (c < 0.04045)
+                                          ? c * 0.0773993808
+                                          : Math.pow(c * 0.9478672986 + 0.0521327014, 2.4);
+const linearToSrgb = (c: number): number => (c < 0.0031308)
+                                          ? c * 12.92
+                                          : 1.055 * Math.pow(c, 0.41666) - 0.055;
 
 function hue2rgb(p: number, q: number, t: number): number {
   if (t < 0) { t += 1; }

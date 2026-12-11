@@ -7,7 +7,10 @@ import { bandTone, treeLook } from '../../../src/look/look';
 import { Color, contrast, cssHex, liftToContrast } from '../../../src/look/color';
 
 /** r > (a > b, c), (d > e), f */
-const model: TreeModel = buildModel({ names: ['r', 'a', 'b', 'c', 'd', 'e', 'f'], parents: [-1, 0, 1, 1, 0, 4, 0] });
+const model: TreeModel = buildModel({
+  names: ['r', 'a', 'b', 'c', 'd', 'e', 'f'],
+  parents: [-1, 0, 1, 1, 0, 4, 0],
+});
 
 describe('look', () => {
 
@@ -24,7 +27,9 @@ describe('look', () => {
     assert.equal(look.subjects.length, 3);
     for (const c of look.subjects) { assert.ok(contrast(parseInt(c.slice(1), 16), bg) >= 3, c); }
     assert.ok(contrast(parseInt(look.bark.slice(1), 16), bg) >= 3, look.bark);
-    for (const i of [2, 3, 5, 6]) { assert.ok(contrast(parseInt(look.leaves[i].slice(1), 16), bg) >= 3, look.leaves[i]); }
+    for (const i of [2, 3, 5, 6]) {
+      assert.ok(contrast(parseInt(look.leaves[i].slice(1), 16), bg) >= 3, look.leaves[i]);
+    }
     assert.equal(look.leaves[1], '');
     assert.equal(look.dark, params.paper === 'dark');
   };
@@ -33,11 +38,14 @@ describe('look', () => {
 
   it('light: every branch and leaf reads on the paper', testReads({ paper: 'light' }));
 
-  it('subjects with children get different bands; a childless subject wears its leaf colour', () => {
-    const look: TreeLook = treeLook(model, 'dark');
-    assert.notEqual(look.subjects[0], look.subjects[1]);
-    assert.equal(look.subjects[2], look.leaves[6]);
-  });
+  it(
+    'subjects with children get different bands; a childless subject wears its leaf colour',
+    () => {
+      const look: TreeLook = treeLook(model, 'dark');
+      assert.notEqual(look.subjects[0], look.subjects[1]);
+      assert.equal(look.subjects[2], look.leaves[6]);
+    },
+  );
 
   it('leaves wear one colour per top branch, from the palette by band', () => {
     const look: TreeLook = treeLook(model, 'light');

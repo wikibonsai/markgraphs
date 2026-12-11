@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import type { TreeModel } from '../../../src/tree/model';
 import { buildModel, pathOf } from '../../../src/tree/model';
 
-const model: TreeModel = buildModel({ names: ['r', 'a-b', 'c', 'c', 'd'], parents: [-1, 0, 1, 1, 0] });
+const model: TreeModel = buildModel({
+  names: ['r', 'a-b', 'c', 'c', 'd'],
+  parents: [-1, 0, 1, 1, 0],
+});
 
 describe('model', () => {
 

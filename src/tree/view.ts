@@ -1,6 +1,6 @@
 /**
- * the view's maths: the scale and offsets that keep the tree in the viewport. `k` is the scale, `tx` the px the
- * tree stands right of the left inset's edge, `ty` the screen y of world 0
+ * the view's maths: the scale and offsets that keep the tree in the viewport. `k` is the scale,
+ * `tx` the px the tree stands right of the left inset's edge, `ty` the screen y of world 0
  */
 
 /** the px kept clear on each side of the host */
@@ -27,8 +27,8 @@ export interface ZoomBounds { tall: number; wide: number; zoom: ZoomOpts; least:
 const MARGIN: number = 14;
 
 /**
- * the scale across: held open at `least` and closed enough to fit the window (the right inset may cover it),
- * until zoomed in past that
+ * the scale across: held open at `least` and closed enough to fit the window (the right inset
+ * may cover it), until zoomed in past that
  */
 export function scaleAcross(k: number, v: Viewport, wide: number, least: number): number {
   const room: number = v.W - v.inset.left - 24;
@@ -50,8 +50,8 @@ export function clampTy(ty: number, tall: number, k: number, H: number): number 
 }
 
 /**
- * `tx` held sideways as far as the tree reaches. Hugging (a hidden root) it never stands right of the edge;
- * free, it stays anywhere inside when it fits, else between its own edges
+ * `tx` held sideways as far as the tree reaches. Hugging (a hidden root) it never stands right
+ * of the edge; free, it stays anywhere inside when it fits, else between its own edges
  */
 export function clampTx(tx: number, v: Viewport, reach: Reach): number {
   const { wide, kx, hug } = reach;
@@ -62,14 +62,18 @@ export function clampTx(tx: number, v: Viewport, reach: Reach): number {
 }
 
 /**
- * the whole tree in the viewport. Squeezed, only the height sets the scale and the tree hugs the left; else the
- * width counts too and the tree is centred
+ * the whole tree in the viewport. Squeezed, only the height sets the scale and the tree hugs the
+ * left; else the width counts too and the tree is centred
  */
 export function fitView(v: Viewport, tall: number, wide: number, fit: FitOpts): ViewTarget {
   const across: number = v.W - v.inset.left - v.inset.right - 2 * MARGIN;
   const down: number = v.H - v.inset.top - v.inset.bottom - 2 * MARGIN;
   const k: number = Math.min(fit.most, down / tall, fit.squeeze ? Infinity : across / wide);
-  return { k, tx: fit.squeeze ? 0 : MARGIN + (across - wide * k) / 2, ty: v.inset.top + MARGIN + (down - tall * k) / 2 };
+  return {
+    k,
+    tx: fit.squeeze ? 0 : MARGIN + (across - wide * k) / 2,
+    ty: v.inset.top + MARGIN + (down - tall * k) / 2,
+  };
 }
 
 /** a branch framed: scaled to fit its rows, centred when they fit, else from the top */
@@ -84,19 +88,35 @@ export function branchView(H: number, y: number, span: number): ViewTarget {
  */
 export function revealView(v: Viewport, k: number, x: number, y: number): ViewTarget {
   const kk: number = Math.max(k, 0.9);
-  return { k: kk, tx: Math.min(0, (v.W - v.inset.left) * 0.35 - x * Math.max(kk, 0.8)), ty: v.H / 2 - y * kk };
+  return {
+    k: kk,
+    tx: Math.min(0, (v.W - v.inset.left) * 0.35 - x * Math.max(kk, 0.8)),
+    ty: v.H / 2 - y * kk,
+  };
 }
 
 /** the view zoomed a step: its point stays put */
-export function zoomView(view: ViewTarget, step: ZoomStep, v: Viewport, bounds: ZoomBounds): ViewTarget {
+export function zoomView(
+  view: ViewTarget,
+  step: ZoomStep,
+  v: Viewport,
+  bounds: ZoomBounds,
+): ViewTarget {
   const { f, cx, cy } = step;
   const { tall, wide, zoom, least } = bounds;
-  const kk: number = Math.max(Math.min(zoom.least, (v.H - 60) / tall), Math.min(zoom.most, view.k * f)), r: number = kk / view.k;
-  const q0: number = scaleAcross(view.k, v, wide, least), q1: number = scaleAcross(kk, v, wide, least);
+  const kk: number = Math.max(
+    Math.min(zoom.least, (v.H - 60) / tall),
+    Math.min(zoom.most, view.k * f),
+  );
+  const r: number = kk / view.k;
+  const q0: number = scaleAcross(view.k, v, wide, least);
+  const q1: number = scaleAcross(kk, v, wide, least);
   const L: number = v.inset.left;
   return { k: kk, ty: cy - (cy - view.ty) * r, tx: cx - L - (cx - L - view.tx) * (q1 / q0) };
 }
 
 /** the fold's ease, and the glide's */
 export const easeOut = (u: number): number => 1 - Math.pow(1 - u, 3);
-export const easeInOut = (u: number): number => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+export const easeInOut = (u: number): number => u < 0.5
+                                              ? 4 * u * u * u
+                                              : 1 - Math.pow(-2 * u + 2, 3) / 2;

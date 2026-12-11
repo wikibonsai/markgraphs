@@ -1,6 +1,6 @@
 /**
- * mounts the tree on a host: the canvas, the label layer, the frame loop, the keys and the resize. Everything it
- * binds is unbound by dispose()
+ * mounts the tree on a host: the canvas, the label layer, the frame loop, the keys and the
+ * resize. Everything it binds is unbound by dispose()
  */
 import type { TreeInput } from './data';
 import type { TreeModel } from './model';
@@ -134,7 +134,9 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
   const zoomOpts: ZoomOpts = opts.zoom ?? { least: 0.15, most: 4 };
   const across: number = fitOpts.squeeze ? 0.8 : 0;
   const reducedMotion: boolean = opts.reducedMotion === true;
-  const insetOf = (W: number, H: number): Inset => typeof opts.inset === 'function' ? opts.inset(W, H) : opts.inset ?? NO_INSET;
+  const insetOf = (W: number, H: number): Inset => typeof opts.inset === 'function'
+                                                 ? opts.inset(W, H)
+                                                 : opts.inset ?? NO_INSET;
 
   // the tree is read and both contexts taken before the host is touched, so a mount that throws
   // leaves the host as it was
@@ -180,7 +182,10 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     W: scene.W, H: scene.H, dpr: scene.dpr, k: scene.k, kx: scene.kx(), tx: scene.tx, ty: scene.ty,
     tall: scene.tall, wide: scene.wide, inset: scene.inset, look,
   });
-  const at = (e: { clientX: number; clientY: number }): { x: number; y: number } => ({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  const at = (e: { clientX: number; clientY: number }): { x: number; y: number } => ({
+    x: e.clientX - rect.left,
+    y: e.clientY - rect.top,
+  });
 
   // acts
 
@@ -191,8 +196,16 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     }
   }
   const glide = (v: ViewTarget): void => scene.glideTo(v.k, v.tx, v.ty);
-  const fitTarget = (): ViewTarget => fitView(scene.viewport(), scene.tallTo, scene.wideTo, fitOpts);
-  const widthFit = (): number => Math.min(fitOpts.most, (scene.W - scene.inset.left - scene.inset.right - 28) / scene.wideTo);
+  const fitTarget = (): ViewTarget => fitView(
+    scene.viewport(),
+    scene.tallTo,
+    scene.wideTo,
+    fitOpts,
+  );
+  const widthFit = (): number => Math.min(
+    fitOpts.most,
+    (scene.W - scene.inset.left - scene.inset.right - 28) / scene.wideTo,
+  );
   function fit(): void { movedByHand = false; glide(fitTarget()); }
   function home(): void { fit(); scene.settle(); }
   // a fold or a resize keeps the fit until the view was moved by hand
@@ -229,9 +242,13 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
   }
   function setAll(v: 0 | 1): void {
     // inside the picked branch, else the whole tree
-    const root: number = scene.selected > 0 && model.kids[scene.selected].length ? scene.selected : 0;
+    const root: number = scene.selected > 0 && model.kids[scene.selected].length
+                       ? scene.selected
+                       : 0;
     for (let i: number = root + 1; i < root + model.count[root]; i++) {
-      if (model.kids[i].length && (root > 0 || model.depth[i] > 1 || v || rootShown)) { scene.open[i] = v; }
+      if (model.kids[i].length && (root > 0 || model.depth[i] > 1 || v || rootShown)) {
+        scene.open[i] = v;
+      }
     }
     if (root > 0) {
       scene.open[root] = v;
@@ -250,7 +267,12 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
   function zoomAt(f: number, cx: number, cy: number): void {
     movedByHand = true;
     const now: ViewTarget = { k: scene.k, tx: scene.tx, ty: scene.ty };
-    const v: ViewTarget = zoomView(now, { f, cx, cy }, scene.viewport(), { tall: scene.tallTo, wide: scene.wide, zoom: zoomOpts, least: across });
+    const v: ViewTarget = zoomView(
+      now,
+      { f, cx, cy },
+      scene.viewport(),
+      { tall: scene.tallTo, wide: scene.wide, zoom: zoomOpts, least: across },
+    );
     scene.k = v.k; scene.tx = v.tx; scene.ty = v.ty; scene.dirty = true;
     opts.onMoved?.();
   }
@@ -259,11 +281,16 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
   function walk(key: string): void {
     const sel: number = scene.selected;
     if (sel < 0) {
-      const first: number = rootShown ? 0 : model.subjects.length && model.kids[model.subjects[0]].length ? model.kids[model.subjects[0]][0] : -1;
+      const first: number = rootShown
+                          ? 0
+                          : model.subjects.length && model.kids[model.subjects[0]].length
+                          ? model.kids[model.subjects[0]][0]
+                          : -1;
       if (first >= 0) { reveal(first); }
       return;
     }
-    const sib: number[] = sel === 0 ? [0] : model.kids[model.parents[sel]], j: number = sib.indexOf(sel);
+    const sib: number[] = sel === 0 ? [0] : model.kids[model.parents[sel]];
+    const j: number = sib.indexOf(sel);
     let to: number = -1;
     if (key === 'ArrowDown') { to = sib[j + 1] ?? -1; }
     if (key === 'ArrowUp') { to = sib[j - 1] ?? -1; }
@@ -276,12 +303,13 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
     }
     if (to < 0 || (to === 0 && !rootShown)) { return; }
     select(to);
-    const y: number = scene.ty + scene.y[to] * scene.k, x: number = scene.inset.left + scene.tx + scene.x[to] * scene.kx();
-    scene.glideTo(
-      scene.k,
-      x < scene.inset.left || x > scene.W - 220 ? (scene.W - scene.inset.left) * 0.35 - scene.x[to] * scene.kx() : scene.tx,
-      y < 60 || y > scene.H - 60 ? scene.H / 2 - scene.y[to] * scene.k : scene.ty,
-    );
+    const y: number = scene.ty + scene.y[to] * scene.k;
+    const x: number = scene.inset.left + scene.tx + scene.x[to] * scene.kx();
+    const tx: number = x < scene.inset.left || x > scene.W - 220
+                     ? (scene.W - scene.inset.left) * 0.35 - scene.x[to] * scene.kx()
+                     : scene.tx;
+    const ty: number = y < 60 || y > scene.H - 60 ? scene.H / 2 - scene.y[to] * scene.k : scene.ty;
+    scene.glideTo(scene.k, tx, ty);
   }
   function setPaper(p: Paper, nextBg?: string): void {
     paper = paperOf(p);
@@ -314,7 +342,8 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
 
   function resize(): void {
     rect = host.getBoundingClientRect();
-    const W: number = Math.max(1, Math.round(rect.width)), H: number = Math.max(1, Math.round(rect.height));
+    const W: number = Math.max(1, Math.round(rect.width));
+    const H: number = Math.max(1, Math.round(rect.height));
     scene.resize(W, H, Math.min(2, window.devicePixelRatio || 1), insetOf(W, H));
     canvas.width = W * scene.dpr;
     canvas.height = H * scene.dpr;
@@ -365,9 +394,15 @@ export function mountTree(host: HTMLElement, tree: TreeInput, opts: MountOpts = 
   }
 
   boot(first);
-  const keyTarget: Window | HTMLElement | null = opts.keys === 'window' ? window : opts.keys === 'none' ? null : host;
+  const keyTarget: Window | HTMLElement | null = opts.keys === 'window'
+                                               ? window
+                                               : opts.keys === 'none'
+                                               ? null
+                                               : host;
   keyTarget?.addEventListener('keydown', onKey as EventListener);
-  const observer: ResizeObserver | null = typeof ResizeObserver === 'function' ? new ResizeObserver((): void => resize()) : null;
+  const observer: ResizeObserver | null = typeof ResizeObserver === 'function'
+                                        ? new ResizeObserver((): void => resize())
+                                        : null;
   observer?.observe(host);
   window.addEventListener('resize', resize);
   raf = requestAnimationFrame(tick);

@@ -51,12 +51,20 @@ function toHub(c: Cluster, coreWidth: number): string {
 
 function toNode(c: Cluster, n: WebNode): string {
   const { x, y } = c.hub;
-  if (upright(c)) { return `M${x} ${y} C${x} ${(y + n.y) / 2} ${n.x} ${(y + n.y) / 2} ${n.x} ${n.y}`; }
+  if (upright(c)) {
+    return `M${x} ${y} C${x} ${(y + n.y) / 2} ${n.x} ${(y + n.y) / 2} ${n.x} ${n.y}`;
+  }
   return `M${x} ${y} C${(x + n.x) / 2} ${y} ${(x + n.x) / 2} ${n.y} ${n.x} ${n.y}`;
 }
 
-const labelX = (n: WebNode): number => n.anchor === 'middle' ? n.x : n.x + (n.anchor === 'end' ? -10 : 10);
-const labelY = (c: Cluster, n: WebNode): number => c.side === 'above' ? n.y - 13 : c.side === 'below' ? n.y + 13 : n.y;
+const labelX = (n: WebNode): number => n.anchor === 'middle'
+                                    ? n.x
+                                    : n.x + (n.anchor === 'end' ? -10 : 10);
+const labelY = (c: Cluster, n: WebNode): number => c.side === 'above'
+                                                ? n.y - 13
+                                                : c.side === 'below'
+                                                ? n.y + 13
+                                                : n.y;
 
 function drawCluster(
   doc: Document,
@@ -65,19 +73,57 @@ function drawCluster(
   pick: (name: string) => void,
 ): SVGElement {
   const g: SVGElement = el(doc, 'g', { class: 'cluster' });
-  for (const n of c.nodes) { g.append(el(doc, 'path', { class: 'bond', d: toNode(c, n), stroke: color, 'stroke-width': 1.6, opacity: 0.75 })); }
+  for (const n of c.nodes) {
+    g.append(el(doc, 'path', {
+      class: 'bond',
+      d: toNode(c, n),
+      stroke: color,
+      'stroke-width': 1.6,
+      opacity: 0.75,
+    }));
+  }
   g.append(
-    el(doc, 'circle', { class: 'hub', cx: c.hub.x, cy: c.hub.y, r: 4.5, stroke: color, 'stroke-width': 2 }),
-    el(doc, 'text', { class: 'heading', x: c.heading.x, y: c.heading.y, 'text-anchor': c.heading.anchor, style: `fill: ${color}` }, c.kind),
+    el(doc, 'circle', {
+      class: 'hub',
+      cx: c.hub.x,
+      cy: c.hub.y,
+      r: 4.5,
+      stroke: color,
+      'stroke-width': 2,
+    }),
+    el(
+      doc,
+      'text',
+      {
+        class: 'heading',
+        x: c.heading.x,
+        y: c.heading.y,
+        'text-anchor': c.heading.anchor,
+        style: `fill: ${color}`,
+      },
+      c.kind,
+    ),
   );
   for (const n of c.nodes) {
-    const node: SVGElement = el(doc, 'g', { class: 'node', role: 'link', tabindex: 0, 'aria-label': n.label });
+    const node: SVGElement = el(doc, 'g', {
+      class: 'node',
+      role: 'link',
+      tabindex: 0,
+      'aria-label': n.label,
+    });
     node.append(
       el(doc, 'circle', { cx: n.x, cy: n.y, r: 4, fill: color }),
-      el(doc, 'text', { x: labelX(n), y: labelY(c, n), 'text-anchor': n.anchor, 'font-size': FONT }, n.label),
+      el(
+        doc,
+        'text',
+        { x: labelX(n), y: labelY(c, n), 'text-anchor': n.anchor, 'font-size': FONT },
+        n.label,
+      ),
     );
     node.addEventListener('click', (): void => pick(n.name));
-    node.addEventListener('keydown', (e: KeyboardEvent): void => { if (e.key === 'Enter') { pick(n.name); } });
+    node.addEventListener('keydown', (e: KeyboardEvent): void => {
+      if (e.key === 'Enter') { pick(n.name); }
+    });
     g.append(node);
   }
   return g;
@@ -95,14 +141,27 @@ function drawWeb(
     style: `max-width: ${box.width * 1.1}px; aspect-ratio: ${box.width} / ${box.height}`,
     role: 'group', 'aria-label': `${core.label} and its related concepts`,
   });
-  for (const c of clusters) { svg.append(el(doc, 'path', { class: 'bond', d: toHub(c, core.width), stroke: look.bark, 'stroke-width': 3 })); }
+  for (const c of clusters) {
+    svg.append(el(doc, 'path', {
+      class: 'bond',
+      d: toHub(c, core.width),
+      stroke: look.bark,
+      'stroke-width': 3,
+    }));
+  }
   for (const c of clusters) {
     svg.append(drawCluster(doc, c, look.kinds[c.kind] ?? look.other, pick));
   }
   svg.append(
     el(doc, 'rect', {
-      class: 'core', x: -core.width / 2, y: -core.height / 2, width: core.width, height: core.height, rx: core.height / 2,
-      stroke: look.core, 'stroke-width': 2.5,
+      class: 'core',
+      x: -core.width / 2,
+      y: -core.height / 2,
+      width: core.width,
+      height: core.height,
+      rx: core.height / 2,
+      stroke: look.core,
+      'stroke-width': 2.5,
     }),
     el(
       doc,
@@ -127,7 +186,9 @@ export function mountWeb(host: HTMLElement, web: Web, opts: WebOpts = {}): WebMo
     const look: WebLook = webLook(paper);
     const next: SVGElement = drawWeb(doc, layoutWeb(data), look, pick);
     const vars: Record<string, string> = { ink: look.ink, hover: look.hover, paper: bg ?? look.bg };
-    for (const [name, value] of Object.entries(vars)) { next.style.setProperty(`--mg-web-${name}`, value); }
+    for (const [name, value] of Object.entries(vars)) {
+      next.style.setProperty(`--mg-web-${name}`, value);
+    }
     if (svg === null) { host.append(next); } else { svg.replaceWith(next); }
     svg = next;
   }

@@ -1,6 +1,6 @@
 /**
- * the web's styles, one sheet per document. The host overrides the colours with --mg-ink, --mg-hover and --mg-paper,
- * and the halo round a name with --mg-halo
+ * the web's styles, one sheet per document. The host overrides the colours with --mg-ink,
+ * --mg-hover and --mg-paper, and the halo round a name with --mg-halo
  */
 
 export const WEB_CSS: string =

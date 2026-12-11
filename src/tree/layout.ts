@@ -1,6 +1,6 @@
 /**
- * the tree's rows and columns: a row to each leaf and folded branch, a column to each depth, a branch centred on
- * its children. World units are px at scale 1
+ * the tree's rows and columns: a row to each leaf and folded branch, a column to each depth, a
+ * branch centred on its children. World units are px at scale 1
  */
 import type { TreeModel } from './model';
 
@@ -60,7 +60,12 @@ export interface LayoutResult {
 }
 
 /** lays out every node reachable through open branches */
-export function layoutTree(model: TreeModel, open: Uint8Array, opts: LayoutOpts, out: LayoutOut): LayoutResult {
+export function layoutTree(
+  model: TreeModel,
+  open: Uint8Array,
+  opts: LayoutOpts,
+  out: LayoutOut,
+): LayoutResult {
   const { x, y, span } = out;
   const { row: ROW, rootShown, labelWidth } = opts;
   const visible: number[] = [];

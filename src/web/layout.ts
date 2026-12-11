@@ -66,7 +66,15 @@ const SIDES: Record<string, Side> = {
   synonym: 'right', alias: 'right',
   antonym: 'left',
 };
-const ORDER: string[] = ['hypernym', 'holonym', 'synonym', 'alias', 'antonym', 'hyponym', 'meronym'];
+const ORDER: string[] = [
+  'hypernym',
+  'holonym',
+  'synonym',
+  'alias',
+  'antonym',
+  'hyponym',
+  'meronym',
+];
 const rank = (kind: string): number => (ORDER.indexOf(kind) + 1) || ORDER.length + 1;
 
 const sideOf = (kind: string): Side => SIDES[kind] ?? 'left';
@@ -118,8 +126,10 @@ export function layoutWeb(web: Web): WebLayout {
     const anchor: 'start' | 'end' = side === 'left' ? 'end' : 'start';
     const x: number = dir * (core.width / 2 + SIDE);
     const relations: WebRelation[] = on(side);
-    const tall: number = relations.reduce((h: number, r: WebRelation): number => h + HEAD + r.concepts.length * ROW, 0)
-                       + Math.max(0, relations.length - 1) * GROUP_GAP;
+    const tall: number = relations.reduce(
+      (h: number, r: WebRelation): number => h + HEAD + r.concepts.length * ROW,
+      0,
+    ) + Math.max(0, relations.length - 1) * GROUP_GAP;
     let y: number = -tall / 2;
     for (const r of relations) {
       const nodes: WebNode[] = r.concepts.map((name: string, i: number): WebNode => ({
@@ -129,10 +139,27 @@ export function layoutWeb(web: Web): WebLayout {
         x,
         y: y + HEAD + (i + 0.5) * ROW,
       }));
-      const hub: Point = { x: dir * (core.width / 2 + SIDE / 2), y: y + HEAD + (r.concepts.length * ROW) / 2 };
-      clusters.push({ kind: r.kind, side, hub, heading: { x: x + dir * 10, y: y + HEAD / 2, anchor }, nodes });
-      const wide: number = Math.max(textWidth(r.kind, FONT), ...nodes.map((n: WebNode): number => textWidth(n.label, FONT))) + 14;
-      cover(Math.min(x, x + dir * wide), Math.max(x, x + dir * wide), y, y + HEAD + r.concepts.length * ROW);
+      const hub: Point = {
+        x: dir * (core.width / 2 + SIDE / 2),
+        y: y + HEAD + (r.concepts.length * ROW) / 2,
+      };
+      clusters.push({
+        kind: r.kind,
+        side,
+        hub,
+        heading: { x: x + dir * 10, y: y + HEAD / 2, anchor },
+        nodes,
+      });
+      const wide: number = Math.max(
+        textWidth(r.kind, FONT),
+        ...nodes.map((n: WebNode): number => textWidth(n.label, FONT)),
+      ) + 14;
+      cover(
+        Math.min(x, x + dir * wide),
+        Math.max(x, x + dir * wide),
+        y,
+        y + HEAD + r.concepts.length * ROW,
+      );
       y += HEAD + r.concepts.length * ROW + GROUP_GAP;
     }
   }
@@ -148,14 +175,29 @@ export function layoutWeb(web: Web): WebLayout {
       const nodes: WebNode[] = rows.flatMap((row: Slot[], i: number): WebNode[] => {
         let x: number = -row.reduce((w: number, s: Slot): number => w + s.width, 0) / 2;
         return row.map((s: Slot): WebNode => {
-          const at: WebNode = { name: s.name, label: s.label, anchor: 'middle', x: x + s.width / 2, y: hub.y + dir * (RISE + i * 40) };
+          const at: WebNode = {
+            name: s.name,
+            label: s.label,
+            anchor: 'middle',
+            x: x + s.width / 2,
+            y: hub.y + dir * (RISE + i * 40),
+          };
           x += s.width;
           return at;
         });
       });
-      clusters.push({ kind: r.kind, side, hub, heading: { x: 12, y: hub.y - dir * 2, anchor: 'start' }, nodes });
+      clusters.push({
+        kind: r.kind,
+        side,
+        hub,
+        heading: { x: 12, y: hub.y - dir * 2, anchor: 'start' },
+        nodes,
+      });
       edge = hub.y + dir * (RISE + (rows.length - 1) * 40 + 24);
-      const half: number = Math.max(...rows.map((row: Slot[]): number => row.reduce((w: number, s: Slot): number => w + s.width, 0))) / 2;
+      const widths: number[] = rows.map(
+        (row: Slot[]): number => row.reduce((w: number, s: Slot): number => w + s.width, 0),
+      );
+      const half: number = Math.max(...widths) / 2;
       cover(-half, half, Math.min(hub.y, edge), Math.max(hub.y, edge));
     }
   }
@@ -163,6 +205,11 @@ export function layoutWeb(web: Web): WebLayout {
   return {
     core,
     clusters,
-    box: { x: bounds.x0 - PAD, y: bounds.y0 - PAD, width: bounds.x1 - bounds.x0 + 2 * PAD, height: bounds.y1 - bounds.y0 + 2 * PAD },
+    box: {
+      x: bounds.x0 - PAD,
+      y: bounds.y0 - PAD,
+      width: bounds.x1 - bounds.x0 + 2 * PAD,
+      height: bounds.y1 - bounds.y0 + 2 * PAD,
+    },
   };
 }

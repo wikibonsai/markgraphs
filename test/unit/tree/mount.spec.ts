@@ -32,29 +32,35 @@ describe('mountTree', () => {
     assert.equal(d.host.classList.contains('mg'), false);
   });
 
-  it('a toggle click folds, with a badge; a name click picks; a second mount shares the one style sheet', () => {
-    const d: Dom = dom();
-    const picked: number[] = [], folds: [number, boolean][] = [];
-    const tree: TreeMount = mountTree(d.host, TREE, {
-      reducedMotion: true,
-      onPick: (i: number): void => { picked.push(i); },
-      onFold: (i: number, open: boolean): void => { folds.push([i, open]); },
-    });
-    frame(d);
-    (d.host.querySelector('.lab.hub .tg[data-t="1"]') as HTMLButtonElement).click();
-    assert.deepEqual(folds, [[1, false]]);
-    assert.equal(tree.isOpen(1), false);
-    frame(d);
-    assert.equal(tree.visible(), 3);
-    assert.equal((d.host.querySelector('.lab.hub .bd[data-t="1"]') as HTMLButtonElement).textContent, '+2');
-    (d.host.querySelector('.lab .nm[data-i="4"]') as HTMLButtonElement).click();
-    assert.deepEqual(picked, [4]);
-    const other: HTMLElement = d.window.document.createElement('div');
-    d.window.document.body.append(other);
-    mountTree(other, TREE).dispose();
-    assert.equal(d.window.document.head.querySelectorAll('style[data-markgraphs]').length, 1);
-    tree.dispose();
-  });
+  it(
+    'a toggle click folds, with a badge; a name click picks; a second mount shares the one style sheet',
+    () => {
+      const d: Dom = dom();
+      const picked: number[] = [], folds: [number, boolean][] = [];
+      const tree: TreeMount = mountTree(d.host, TREE, {
+        reducedMotion: true,
+        onPick: (i: number): void => { picked.push(i); },
+        onFold: (i: number, open: boolean): void => { folds.push([i, open]); },
+      });
+      frame(d);
+      (d.host.querySelector('.lab.hub .tg[data-t="1"]') as HTMLButtonElement).click();
+      assert.deepEqual(folds, [[1, false]]);
+      assert.equal(tree.isOpen(1), false);
+      frame(d);
+      assert.equal(tree.visible(), 3);
+      assert.equal(
+        (d.host.querySelector('.lab.hub .bd[data-t="1"]') as HTMLButtonElement).textContent,
+        '+2',
+      );
+      (d.host.querySelector('.lab .nm[data-i="4"]') as HTMLButtonElement).click();
+      assert.deepEqual(picked, [4]);
+      const other: HTMLElement = d.window.document.createElement('div');
+      d.window.document.body.append(other);
+      mountTree(other, TREE).dispose();
+      assert.equal(d.window.document.head.querySelectorAll('style[data-markgraphs]').length, 1);
+      tree.dispose();
+    },
+  );
 
   it('keys on the host: f fits, Escape drops the pick, the arrows walk', () => {
     const d: Dom = dom();
@@ -65,7 +71,9 @@ describe('mountTree', () => {
       onUnpick: (): void => { unpicked++; },
     });
     frame(d);
-    const key = (key: string): void => { d.host.dispatchEvent(new d.window.KeyboardEvent('keydown', { key, bubbles: true })); };
+    const key = (key: string): void => {
+      d.host.dispatchEvent(new d.window.KeyboardEvent('keydown', { key, bubbles: true }));
+    };
     key('ArrowDown');
     assert.deepEqual(picked, [0]);
     key('ArrowRight');
@@ -94,11 +102,17 @@ describe('mountTree', () => {
     const tx0: number = tree.frame().tx;
     // (jsdom has no PointerEvent: a MouseEvent with the pointer's fields)
     const ev = (type: string, x: number, y: number, target: Element = d.host): void => {
-      const e: MouseEvent = new d.window.MouseEvent(type, { clientX: x, clientY: y, bubbles: true, button: 0 });
+      const e: MouseEvent = new d.window.MouseEvent(type, {
+        clientX: x,
+        clientY: y,
+        bubbles: true,
+        button: 0,
+      });
       Object.assign(e, { pointerId: 1, pointerType: 'mouse' });
       target.dispatchEvent(e);
     };
-    const name: HTMLButtonElement = d.host.querySelector('.lab .nm[data-i="4"]') as HTMLButtonElement;
+    const name: HTMLButtonElement =
+      d.host.querySelector('.lab .nm[data-i="4"]') as HTMLButtonElement;
     d.host.setPointerCapture = (): void => {};
     ev('pointerdown', 100, 100, name); ev('pointermove', 140, 100); ev('pointerup', 140, 100);
     name.dispatchEvent(new d.window.MouseEvent('click', { bubbles: true }));
@@ -137,9 +151,19 @@ describe('mountTree', () => {
 
   it('setData swaps the tree; foldUnder opens a wide tree on its root only; rows spread', () => {
     const d: Dom = dom(300, 2000);
-    const leaves: TreeNode[] = [0, 1, 2, 3].map((j: number): TreeNode => ({ name: `a very long leaf name number ${j} that goes on`, children: [] }));
-    const wide: TreeNode = { name: 'r', children: [0, 1, 2].map((i: number): TreeNode => ({ name: `limb ${i}`, children: leaves })) };
-    const tree: TreeMount = mountTree(d.host, TREE, { reducedMotion: true, foldUnder: 0.5, rows: { least: 25, most: 40 } });
+    const leaves: TreeNode[] = [0, 1, 2, 3].map((j: number): TreeNode => ({
+      name: `a very long leaf name number ${j} that goes on`,
+      children: [],
+    }));
+    const wide: TreeNode = {
+      name: 'r',
+      children: [0, 1, 2].map((i: number): TreeNode => ({ name: `limb ${i}`, children: leaves })),
+    };
+    const tree: TreeMount = mountTree(d.host, TREE, {
+      reducedMotion: true,
+      foldUnder: 0.5,
+      rows: { least: 25, most: 40 },
+    });
     assert.equal(tree.visible(), 5);
     tree.setData(wide);
     assert.equal(tree.model.size, 16);
@@ -148,21 +172,27 @@ describe('mountTree', () => {
     tree.dispose();
   });
 
-  it('labels scale with the view when the tree is not squeezed, and never under 0.82 when it is', () => {
-    const scale = (host: HTMLElement): number => Number((host.querySelector('.lab .nm[data-i="2"]') as HTMLElement).parentElement?.style.transform.match(/scale\(([\d.]+)\)/)?.[1]);
-    const d: Dom = dom();
-    const uniform: TreeMount = mountTree(d.host, TREE, { reducedMotion: true });
-    uniform.zoom(0.3);
-    frame(d);
-    assert.ok(Math.abs(scale(d.host) - uniform.frame().k) < 0.002);
-    assert.equal(d.host.querySelectorAll('.lab').length, 5);
-    uniform.dispose();
-    const squeezed: TreeMount = mountTree(d.host, TREE, { reducedMotion: true, fit: { most: 1, squeeze: true } });
-    squeezed.zoom(0.3);
-    frame(d);
-    assert.equal(scale(d.host), 0.82);
-    squeezed.dispose();
-  });
+  it(
+    'labels scale with the view when the tree is not squeezed, and never under 0.82 when it is',
+    () => {
+      const scale = (host: HTMLElement): number => Number((host.querySelector('.lab .nm[data-i="2"]') as HTMLElement).parentElement?.style.transform.match(/scale\(([\d.]+)\)/)?.[1]);
+      const d: Dom = dom();
+      const uniform: TreeMount = mountTree(d.host, TREE, { reducedMotion: true });
+      uniform.zoom(0.3);
+      frame(d);
+      assert.ok(Math.abs(scale(d.host) - uniform.frame().k) < 0.002);
+      assert.equal(d.host.querySelectorAll('.lab').length, 5);
+      uniform.dispose();
+      const squeezed: TreeMount = mountTree(d.host, TREE, {
+        reducedMotion: true,
+        fit: { most: 1, squeeze: true },
+      });
+      squeezed.zoom(0.3);
+      frame(d);
+      assert.equal(scale(d.host), 0.82);
+      squeezed.dispose();
+    },
+  );
 
   it('throws when the canvas has no 2d context', () => {
     const d: Dom = dom(800, 600, false);

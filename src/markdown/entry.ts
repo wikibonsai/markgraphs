@@ -44,7 +44,8 @@ export function entryOf(attrs: Record<string, unknown>): Entry {
     title: byKind.get('title')?.[0] ?? '',
     tldr: byKind.get('tldr')?.join(', ') ?? '',
     relations: [...byKind]
-      .filter(([kind, concepts]: [string, string[]]): boolean => !PLAIN.includes(kind) && concepts.length > 0)
+      .filter(([kind, concepts]: [string, string[]]): boolean => !PLAIN.includes(kind)
+                                                              && concepts.length > 0)
       .map(([kind, concepts]: [string, string[]]): Relation => ({ kind, concepts })),
   };
 }

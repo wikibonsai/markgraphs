@@ -10,7 +10,9 @@ describe('webLook', () => {
 
   const testReads = (params: { paper: Paper }) => (): void => {
     const { bg, core, bark, kinds, other } = webLook(params.paper);
-    for (const c of [core, bark, other, ...Object.values(kinds)]) { assert.ok(contrast(hex(c), hex(bg)) >= 3, c); }
+    for (const c of [core, bark, other, ...Object.values(kinds)]) {
+      assert.ok(contrast(hex(c), hex(bg)) >= 3, c);
+    }
   };
 
   it('dark: every kind\'s colour reads on the paper', testReads({ paper: 'dark' }));

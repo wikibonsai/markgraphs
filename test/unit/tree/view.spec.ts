@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 
 import type { ViewTarget, Viewport, ZoomBounds } from '../../../src/tree/view';
-import { clampTx, clampTy, fitView, isWhole, revealView, scaleAcross, zoomView } from '../../../src/tree/view';
+import {
+  clampTx,
+  clampTy,
+  fitView,
+  isWhole,
+  revealView,
+  scaleAcross,
+  zoomView,
+} from '../../../src/tree/view';
 
 const inset = { top: 0, right: 0, bottom: 0, left: 0 };
 const room: Viewport = { W: 400, H: 300, inset };
@@ -27,14 +35,24 @@ describe('view', () => {
     it('fits 50 by 50 whole, centred', testFits({ tall: 50, wide: 50 }));
 
     it('squeezed: only the height sets the scale, the tree hugs the left', () => {
-      const v: ViewTarget = fitView({ W: 1440, H: 900, inset: { top: 0, right: 0, bottom: 32, left: 176 } }, 840, 9000, { most: 1, squeeze: true });
+      const v: ViewTarget = fitView(
+        { W: 1440, H: 900, inset: { top: 0, right: 0, bottom: 32, left: 176 } },
+        840,
+        9000,
+        { most: 1, squeeze: true },
+      );
       assert.equal(v.k, 1);
       assert.equal(v.tx, 0);
       assert.equal(v.ty, 14 + (900 - 60 - 840) / 2);
     });
 
     it('the inset is kept clear', () => {
-      const v: ViewTarget = fitView({ W: 400, H: 300, inset: { top: 42, right: 0, bottom: 32, left: 0 } }, 1000, 10, { most: 1, squeeze: true });
+      const v: ViewTarget = fitView(
+        { W: 400, H: 300, inset: { top: 42, right: 0, bottom: 32, left: 0 } },
+        1000,
+        10,
+        { most: 1, squeeze: true },
+      );
       assert.equal(v.k, (300 - 42 - 32 - 28) / 1000);
       assert.equal(v.ty, 42 + 14);
     });
@@ -54,7 +72,10 @@ describe('view', () => {
     });
 
     it('the right inset may cover the tree: it does not close it further', () => {
-      assert.equal(scaleAcross(0.3, { ...room, inset: { ...inset, right: 200 } }, 1000, 0.8), 0.376);
+      assert.equal(
+        scaleAcross(0.3, { ...room, inset: { ...inset, right: 200 } }, 1000, 0.8),
+        0.376,
+      );
     });
 
   });
@@ -63,7 +84,12 @@ describe('view', () => {
 
     it('keeps its point', () => {
       const bounds: ZoomBounds = { tall: 100, wide: 100, zoom: { least: 0.15, most: 4 }, least: 0 };
-      const z: ViewTarget = zoomView({ k: 1, tx: 10, ty: 20 }, { f: 2, cx: 110, cy: 70 }, room, bounds);
+      const z: ViewTarget = zoomView(
+        { k: 1, tx: 10, ty: 20 },
+        { f: 2, cx: 110, cy: 70 },
+        room,
+        bounds,
+      );
       assert.ok(Math.abs((110 - z.tx) / z.k - 100) < 1e-9);
       assert.ok(Math.abs((70 - z.ty) / z.k - 50) < 1e-9);
     });
@@ -71,9 +97,11 @@ describe('view', () => {
     it('has ends, and can always zoom out to see the whole tree', () => {
       const zoom = { least: 0.15, most: 4 };
       const bounds = (tall: number): ZoomBounds => ({ tall, wide: 100, zoom, least: 0 });
+      /* eslint-disable @stylistic/max-len */
       assert.equal(zoomView({ k: 3.9, tx: 0, ty: 0 }, { f: 9, cx: 0, cy: 0 }, room, bounds(100)).k, 4);
       assert.equal(zoomView({ k: 0.2, tx: 0, ty: 0 }, { f: 0.01, cx: 0, cy: 0 }, room, bounds(100)).k, 0.15);
       assert.equal(zoomView({ k: 0.2, tx: 0, ty: 0 }, { f: 0.01, cx: 0, cy: 0 }, room, bounds(10000)).k, (300 - 60) / 10000);
+      /* eslint-enable @stylistic/max-len */
     });
 
   });
@@ -94,7 +122,14 @@ describe('view', () => {
     });
 
     it('the right inset is kept clear', () => {
-      assert.equal(clampTx(-9999, { ...room, inset: { ...inset, right: 100 } }, { wide: 1000, kx: 1, hug: true }), 400 - 100 - 20 - 1000);
+      assert.equal(
+        clampTx(
+          -9999,
+          { ...room, inset: { ...inset, right: 100 } },
+          { wide: 1000, kx: 1, hug: true },
+        ),
+        400 - 100 - 20 - 1000,
+      );
     });
 
   });

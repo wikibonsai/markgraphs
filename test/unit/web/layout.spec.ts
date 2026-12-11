@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import type { Cluster, Web, WebLayout, WebNode } from '../../../src/web/layout';
 import { layoutWeb } from '../../../src/web/layout';
 
-const words = (stem: string, n: number): string[] => Array.from({ length: n }, (_: unknown, i: number): string => `${stem}-${i}`);
+const words = (stem: string, n: number): string[] => Array.from(
+  { length: n },
+  (_: unknown, i: number): string => `${stem}-${i}`,
+);
 const WEB: Web = {
   title: 'the-concept',
   relations: [
@@ -19,20 +22,26 @@ const WEB: Web = {
 describe('layoutWeb', () => {
 
   const web: WebLayout = layoutWeb(WEB);
-  const of = (kind: string): Cluster => web.clusters.find((c: Cluster): boolean => c.kind === kind) as Cluster;
+  const of = (kind: string): Cluster => web.clusters.find(
+    (c: Cluster): boolean => c.kind === kind,
+  ) as Cluster;
 
   it('broader above, narrower below, unlike left, alike right', () => {
     const half: number = web.core.height / 2;
     for (const n of of('hypernym').nodes) { assert.ok(n.y < -half); }
     for (const n of of('hyponym').nodes) { assert.ok(n.y > half); }
-    for (const kind of ['synonym', 'alias']) for (const n of of(kind).nodes) { assert.ok(n.x > web.core.width / 2); }
+    for (const kind of ['synonym', 'alias']) {
+      for (const n of of(kind).nodes) { assert.ok(n.x > web.core.width / 2); }
+    }
     for (const n of of('antonym').nodes) { assert.ok(n.x < -web.core.width / 2); }
   });
 
   it('an attribute it does not know goes left', () => assert.equal(of('cousin').side, 'left'));
 
   it('rows above and below clear the sides', () => {
-    const ys: number[] = ['synonym', 'alias', 'antonym', 'cousin'].flatMap((k: string): number[] => of(k).nodes.map((n: WebNode): number => n.y));
+    const ys: number[] = ['synonym', 'alias', 'antonym', 'cousin'].flatMap(
+      (k: string): number[] => of(k).nodes.map((n: WebNode): number => n.y),
+    );
     for (const n of of('hypernym').nodes) { assert.ok(n.y < Math.min(...ys)); }
     for (const n of of('hyponym').nodes) { assert.ok(n.y > Math.max(...ys)); }
   });

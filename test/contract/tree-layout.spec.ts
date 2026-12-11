@@ -307,7 +307,10 @@ describe('contract: the view held in the window', () => {
       expected: 0.5,
     }));
 
-    it('limbDrop grows with the scale', testHold({ actual: () => tree.limbDrop(0.5), expected: 25 }));
+    it('limbDrop grows with the scale', testHold({
+      actual: () => tree.limbDrop(0.5),
+      expected: 25,
+    }));
 
   });
 

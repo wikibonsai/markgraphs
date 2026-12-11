@@ -1,6 +1,6 @@
 /**
- * the drawing: ribbons, knots and leaves, one canvas frame. The host draws its own decoration (a trunk, soil)
- * behind and in front through the mount's hooks
+ * the drawing: ribbons, knots and leaves, one canvas frame. The host draws its own decoration
+ * (a trunk, soil) behind and in front through the mount's hooks
  */
 import type { Scene } from './scene';
 import type { TreeLook } from '../look/look';
@@ -36,10 +36,13 @@ interface Branch { x0: number; y0: number; w0: number; x1: number; y1: number; w
 const NX: number[] = [], NY: number[] = [], NW: number[] = [];
 function ribbon(p: Path2D, b: Branch): void {
   const { x0, y0, w0, x1, y1, w1 } = b;
-  const n: number = Math.min(24, Math.max(6, Math.round((Math.abs(y1 - y0) + Math.abs(x1 - x0)) / 9))), m: number = (x0 + x1) / 2;
+  const span: number = Math.abs(y1 - y0) + Math.abs(x1 - x0);
+  const n: number = Math.min(24, Math.max(6, Math.round(span / 9)));
+  const m: number = (x0 + x1) / 2;
   for (let s: number = 0; s <= n; s++) {
     const t: number = s / n, u: number = 1 - t;
-    const dx: number = 3 * u * u * (m - x0) + 3 * t * t * (x1 - m), dy: number = 6 * u * t * (y1 - y0);
+    const dx: number = 3 * u * u * (m - x0) + 3 * t * t * (x1 - m);
+    const dy: number = 6 * u * t * (y1 - y0);
     const l: number = Math.hypot(dx, dy) || 1, h: number = (w0 + (w1 - w0) * t) / 2;
     NX[s] = u * u * u * x0 + 3 * u * t * m + t * t * t * x1;
     NY[s] = (u * u * u + 3 * u * u * t) * y0 + (3 * u * t * t + t * t * t) * y1;
@@ -94,20 +97,30 @@ function drawWood(s: Scene, pen: Pen): number[] {
   for (const i of s.drawn) {
     const gr: number = s.drawnGrow[i];
     if (gr < 0.02 || s.skip[i]) { continue; }
-    const p: number = parents[i], limb: boolean = !s.rootShown && depth[i] === 1, hub: boolean = kids[i].length > 0;
+    const p: number = parents[i];
+    const limb: boolean = !s.rootShown && depth[i] === 1;
+    const hub: boolean = kids[i].length > 0;
     const y1: number = s.screenY(i), x1: number = ox + s.drawnX[i] * q;
-    const x2: number = x1 + (hub && (s.open[i] || s.row * k >= 20) ? (limb && !s.open[i] ? 0 : s.labelWidth(i) * q * gr) : 0);
+    const showsStalk: boolean = hub && (s.open[i] > 0 || s.row * k >= 20);
+    const x2: number = x1 + (showsStalk ? (limb && !s.open[i] ? 0 : s.labelWidth(i) * q * gr) : 0);
     s.hitX[i] = hub ? x1 : x1 + LEAF * 0.58 * z; s.hitY[i] = y1;
     if (y1 > -20 && y1 < H + 20 && x1 < W && x1 + s.labelWidth(i) * q > L - 40) { shown.push(i); }
     // the root has no branch of its own
     if (i === 0) { continue; }
     const y0: number = limb ? y1 + drop : s.screenY(p);
-    const x0: number = limb ? edge(y1 + drop) : ox + (s.drawnX[p] + s.labelWidth(p) * s.drawnGrow[p]) * q;
-    if (Math.max(y0, y1) < -20 || Math.min(y0, y1) > H + 20 || x0 > W || Math.max(x1, x2) < L - 40) { continue; }
+    const x0: number = limb
+                     ? edge(y1 + drop)
+                     : ox + (s.drawnX[p] + s.labelWidth(p) * s.drawnGrow[p]) * q;
+    if (Math.max(y0, y1) < -20
+     || Math.min(y0, y1) > H + 20
+     || x0 > W
+     || Math.max(x1, x2) < L - 40) { continue; }
     // a subtree under a pixel tall is its neighbours' stroke already
     if (s.span[i] * k < 1.2 && i % 3) { continue; }
     const w1: number = Math.max(k < 0.3 ? 0.9 : 1.4, s.thick(i) * z * gr);
-    const w0: number = limb ? w1 * 2.2 + 7 * z : Math.max(w1, Math.min(s.thick(p) * z * 0.85, w1 * 1.6));
+    const w0: number = limb
+                     ? w1 * 2.2 + 7 * z
+                     : Math.max(w1, Math.min(s.thick(p) * z * 0.85, w1 * 1.6));
     const si: number = bandOf(s, i);
     if (Math.max(w0, w1) < 1.6) {
       const m: number = (x0 + x1) / 2;
@@ -133,7 +146,9 @@ function drawWood(s: Scene, pen: Pen): number[] {
   }
   // the root's own stalk
   if (s.rootShown && s.drawn.includes(0) && kids[0].length) {
-    const x1: number = ox + s.drawnX[0] * q, y1: number = s.screenY(0), e: number = s.open[0] ? Math.max(s.thick(0) * z * 0.6, 1.6) : 1.6;
+    const x1: number = ox + s.drawnX[0] * q;
+    const y1: number = s.screenY(0);
+    const e: number = s.open[0] ? Math.max(s.thick(0) * z * 0.6, 1.6) : 1.6;
     g.fillStyle = look.bark; g.fillRect(x1, y1 - e / 2, s.labelWidth(0) * q, e);
   }
   g.lineCap = 'round'; g.lineJoin = 'round';
@@ -152,7 +167,11 @@ function drawWood(s: Scene, pen: Pen): number[] {
 function drawKnots(s: Scene, pen: Pen, shown: number[]): void {
   const { g, look, leaf, bg } = pen;
   const { kids } = s.model;
-  const dpr: number = s.dpr, k: number = s.k, ox: number = s.inset.left + s.tx, q: number = s.kx(), z: number = Math.max(0.45, Math.min(1.5, k));
+  const dpr: number = s.dpr;
+  const k: number = s.k;
+  const ox: number = s.inset.left + s.tx;
+  const q: number = s.kx();
+  const z: number = Math.max(0.45, Math.min(1.5, k));
   for (const i of shown) {
     const gr: number = s.drawnGrow[i], x: number = ox + s.drawnX[i] * q, y: number = s.hitY[i];
     const sel: boolean = i === s.selected;

@@ -1,6 +1,6 @@
 /**
- * the pointer, wheel and label clicks on the host: drag or scroll to move, pinch or ctrl scroll to zoom, a click
- * on a knot folds, on a name picks. Keys are the mount's
+ * the pointer, wheel and label clicks on the host: drag or scroll to move, pinch or ctrl scroll
+ * to zoom, a click on a knot folds, on a name picks. Keys are the mount's
  */
 import type { Scene } from './scene';
 

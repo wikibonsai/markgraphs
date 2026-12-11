@@ -19,7 +19,15 @@ const PAD_BOTTOM: number = 44;
 /** a hidden root's children carry no label: only a knot's width */
 const KNOT_ONLY: number = 26;
 
-export interface Glide { t: number; k0: number; k1: number; x0: number; x1: number; y0: number; y1: number }
+export interface Glide {
+  t: number;
+  k0: number;
+  k1: number;
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+}
 
 export interface Rows { least: number; most: number }
 
@@ -115,7 +123,8 @@ export class Scene {
 
   get rootShown(): boolean { return this.opts.rootShown; }
 
-  // the tree as it opens: everything open under a shown root; a hidden root's subjects open, all under them folded
+  // the tree as it opens: everything open under a shown root; a hidden root's subjects open,
+  // all under them folded
   openDefaults(): void {
     this.open.fill(0);
     if (this.rootShown) {
@@ -133,11 +142,13 @@ export class Scene {
     this.open[0] = 1;
   }
 
-  // the px a node's label takes: a hidden root's subjects stand on the host's edge, so only a knot's width
+  // the px a node's label takes: a hidden root's subjects stand on the host's edge, so only a
+  // knot's width
   labelWidth(i: number): number {
     if (!this.rootShown && this.model.depth[i] < 2) { return KNOT_ONLY; }
     if (this.widths[i] === 0) {
-      this.widths[i] = Math.ceil(this.measure(this.model.names[i], i === 0)) + (this.model.kids[i].length ? 18 : 26);
+      this.widths[i] = Math.ceil(this.measure(this.model.names[i], i === 0))
+                     + (this.model.kids[i].length ? 18 : 26);
     }
     return this.widths[i];
   }
@@ -163,7 +174,11 @@ export class Scene {
 
   private lay(row: number): LayoutResult {
     const out: LayoutOut = { x: this.x, y: this.y, span: this.span };
-    const opts: LayoutOpts = { row, rootShown: this.rootShown, labelWidth: (i: number): number => this.labelWidth(i) };
+    const opts: LayoutOpts = {
+      row,
+      rootShown: this.rootShown,
+      labelWidth: (i: number): number => this.labelWidth(i),
+    };
     return layoutTree(this.model, this.open, opts, out);
   }
 
@@ -188,8 +203,8 @@ export class Scene {
     for (const i of r.visible) { this.grow[i] = 1; }
   }
 
-  // lays the tree out again after a fold; what was clicked (`anchor`) stays where it was on screen. `jump` lands
-  // at once instead of tweening
+  // lays the tree out again after a fold; what was clicked (`anchor`) stays where it was on
+  // screen. `jump` lands at once instead of tweening
   relayout(anchor: number, jump: boolean = false): void {
     const { parents } = this.model;
     const before: Set<number> = new Set(this.drawn);
@@ -258,14 +273,26 @@ export class Scene {
     const { kids } = this.model;
     const y: number = this.ty + this.drawnY[i] * this.k, c: number[] = kids[i];
     if (!this.open[i] || !c.length || this.drawnGrow[c[0]] < 0.01) { return y; }
-    const lo: number = this.ty + this.drawnY[c[0]] * this.k, hi: number = this.ty + this.drawnY[c[c.length - 1]] * this.k;
-    return Math.max(Math.min(hi, Math.max(lo, PAD_TOP)), Math.min(Math.max(lo, Math.min(hi, this.H - PAD_BOTTOM)), y));
+    const lo: number = this.ty + this.drawnY[c[0]] * this.k;
+    const hi: number = this.ty + this.drawnY[c[c.length - 1]] * this.k;
+    return Math.max(
+      Math.min(hi, Math.max(lo, PAD_TOP)),
+      Math.min(Math.max(lo, Math.min(hi, this.H - PAD_BOTTOM)), y),
+    );
   }
 
   // the view glides to a scale and offsets (a reveal, a fit)
   glideTo(k: number, tx: number, ty: number): void {
     this.tyGoal = NaN;
-    this.glide = { t: this.opts.reducedMotion ? -1e9 : performance.now(), k0: this.k, k1: k, x0: this.tx, x1: tx, y0: this.ty, y1: ty };
+    this.glide = {
+      t: this.opts.reducedMotion ? -1e9 : performance.now(),
+      k0: this.k,
+      k1: k,
+      x0: this.tx,
+      x1: tx,
+      y0: this.ty,
+      y1: ty,
+    };
     this.dirty = true;
   }
 
@@ -281,8 +308,8 @@ export class Scene {
   }
 
   /**
-   * how far each node has grown out of its parent (0 to 1), asked every frame; null when the tree stands grown.
-   * A hidden root's limbs grow from the host's edge
+   * how far each node has grown out of its parent (0 to 1), asked every frame; null when the
+   * tree stands grown. A hidden root's limbs grow from the host's edge
    */
   setGrowth(growth: ((i: number) => number) | null): void {
     this.growth = growth;
@@ -299,7 +326,11 @@ export class Scene {
     for (const i of this.drawn) {
       const u: number = Math.max(0, Math.min(1, growth(i)));
       const p: number = this.model.parents[i], limb: boolean = p === 0 && !this.opts.rootShown;
-      const x0: number = p < 0 ? this.x[i] : limb ? -LIMB_START : this.drawnX[p] + this.labelWidth(p) * this.drawnGrow[p];
+      const x0: number = p < 0
+                       ? this.x[i]
+                       : limb
+                       ? -LIMB_START
+                       : this.drawnX[p] + this.labelWidth(p) * this.drawnGrow[p];
       const y0: number = p < 0 || limb ? this.y[i] : this.drawnY[p];
       this.drawnX[i] = x0 + (this.x[i] - x0) * u;
       this.drawnY[i] = y0 + (this.y[i] - y0) * u;
@@ -313,7 +344,11 @@ export class Scene {
       if (this.tweenStart === 0) {
         this.tweenStart = now;
         const endK: number = this.glide ? this.glide.k1 : this.k;
-        const endY: number = !Number.isNaN(this.tyGoal) ? this.tyGoal : this.glide ? this.glide.y1 : this.ty;
+        const endY: number = !Number.isNaN(this.tyGoal)
+                           ? this.tyGoal
+                           : this.glide
+                           ? this.glide.y1
+                           : this.ty;
         for (const i of this.came) {
           const y: number = endY + this.y[i] * endK;
           this.skip[i] = y < -this.H * 0.5 || y > this.H * 1.5 ? 1 : 0;
@@ -362,7 +397,11 @@ export class Scene {
 
   // the view held inside the tree's reach and the inset
   clampView(): void {
-    this.tx = clampTx(this.tx, this.viewport(), { wide: this.wide, kx: this.kx(), hug: !this.rootShown });
+    this.tx = clampTx(
+      this.tx,
+      this.viewport(),
+      { wide: this.wide, kx: this.kx(), hug: !this.rootShown },
+    );
     this.ty = clampTy(this.ty, this.tall, this.k, this.H);
   }
 }

@@ -47,6 +47,8 @@ export function buildModel(data: TreeArrays): TreeModel {
 /** the node's ancestors' names, root excluded, outermost first ('number › counting') */
 export function pathOf(model: TreeModel, i: number): string {
   const names: string[] = [];
-  for (let p: number = model.parents[i]; p > 0; p = model.parents[p]) { names.unshift(model.names[p]); }
+  for (let p: number = model.parents[i]; p > 0; p = model.parents[p]) {
+    names.unshift(model.names[p]);
+  }
   return names.join(' › ');
 }

@@ -28,7 +28,10 @@ describe('readEntry', () => {
     ]);
   });
 
-  it('reads relations without brackets', () => assert.deepEqual(relation(readEntry(': synonym :: ai\n'), 'synonym'), ['ai']));
+  it(
+    'reads relations without brackets',
+    () => assert.deepEqual(relation(readEntry(': synonym :: ai\n'), 'synonym'), ['ai']),
+  );
 
   it('takes a plural attribute as its singular', () => {
     assert.deepEqual(relation(readEntry(': synonyms :: [[ai]]\n'), 'synonym'), ['ai']);
@@ -48,13 +51,22 @@ describe('readEntry', () => {
 describe('entryOf', () => {
 
   it('joins a plural with its singular, each concept once', () => {
-    assert.deepEqual(relation(entryOf({ synonym: '[[a]]', synonyms: ['a', '[[b]]'] }), 'synonym'), ['a', 'b']);
+    assert.deepEqual(
+      relation(entryOf({ synonym: '[[a]]', synonyms: ['a', '[[b]]'] }), 'synonym'),
+      ['a', 'b'],
+    );
   });
 
   it('a value that is missing or empty is no relation', () => {
-    assert.deepEqual(entryOf({ synonym: null, antonym: undefined, hyponym: [], alias: '' }).relations, []);
+    assert.deepEqual(
+      entryOf({ synonym: null, antonym: undefined, hyponym: [], alias: '' }).relations,
+      [],
+    );
   });
 
-  it('a value that is not text is read as text', () => assert.deepEqual(relation(entryOf({ alias: 42 }), 'alias'), ['42']));
+  it(
+    'a value that is not text is read as text',
+    () => assert.deepEqual(relation(entryOf({ alias: 42 }), 'alias'), ['42']),
+  );
 
 });

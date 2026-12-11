@@ -5,7 +5,13 @@ import type { Web, WebMount } from '../../../src/web';
 import { webLook } from '../../../src/look';
 import { mountWeb } from '../../../src/web';
 
-const WEB: Web = { title: 'the-core', relations: [{ kind: 'synonym', concepts: ['a-b', '<b>'] }, { kind: 'cousin', concepts: ['c'] }] };
+const WEB: Web = {
+  title: 'the-core',
+  relations: [
+    { kind: 'synonym', concepts: ['a-b', '<b>'] },
+    { kind: 'cousin', concepts: ['c'] },
+  ],
+};
 
 describe('mountWeb', () => {
 
@@ -14,14 +20,19 @@ describe('mountWeb', () => {
   let mount: WebMount;
 
   const all = (selector: string): Element[] => [...host.querySelectorAll(selector)];
-  const texts = (selector: string): (string | null)[] => all(selector).map((e: Element): string | null => e.textContent);
+  const texts = (selector: string): (string | null)[] => all(selector).map(
+    (e: Element): string | null => e.textContent,
+  );
 
   beforeEach(() => {
     const { window } = new JSDOM('<!doctype html><html><body><div id="host"></div></body></html>');
     Object.assign(globalThis, { window, document: window.document });
     host = window.document.getElementById('host') as HTMLElement;
     picked = [];
-    mount = mountWeb(host, WEB, { paper: 'light', onPick: (name: string): void => { picked.push(name); } });
+    mount = mountWeb(host, WEB, {
+      paper: 'light',
+      onPick: (name: string): void => { picked.push(name); },
+    });
   });
 
   it('draws the core, each cluster\'s heading and its names as prose', () => {
@@ -32,7 +43,9 @@ describe('mountWeb', () => {
 
   it('a click or enter on a name picks it as written, another key does not', () => {
     const node: Element = all('.node[aria-label="a b"]')[0];
-    const press = (key: string): boolean => node.dispatchEvent(new window.KeyboardEvent('keydown', { key }));
+    const press = (key: string): boolean => node.dispatchEvent(
+      new window.KeyboardEvent('keydown', { key }),
+    );
     node.dispatchEvent(new window.MouseEvent('click'));
     press('Enter');
     press('x');
@@ -40,8 +53,13 @@ describe('mountWeb', () => {
   });
 
   it('a kind it does not know wears the other colour', () => {
-    const colors: (string | null)[] = all('.hub').map((e: Element): string | null => e.getAttribute('stroke'));
-    assert.deepEqual(colors.sort(), [webLook('light').kinds.synonym, webLook('light').other].sort());
+    const colors: (string | null)[] = all('.hub').map(
+      (e: Element): string | null => e.getAttribute('stroke'),
+    );
+    assert.deepEqual(
+      colors.sort(),
+      [webLook('light').kinds.synonym, webLook('light').other].sort(),
+    );
   });
 
   it('setPaper wears the paper, setData draws the next web, each in place of the last', () => {

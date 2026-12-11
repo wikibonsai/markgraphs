@@ -5,13 +5,24 @@ import { buildModel } from '../../../src/tree/model';
 import { Scene } from '../../../src/tree/scene';
 
 /** r > (a > b, c), (d > e) */
-const model: TreeModel = buildModel({ names: ['r', 'a', 'b', 'c', 'd', 'e'], parents: [-1, 0, 1, 1, 0, 4] });
+const model: TreeModel = buildModel({
+  names: ['r', 'a', 'b', 'c', 'd', 'e'],
+  parents: [-1, 0, 1, 1, 0, 4],
+});
 const measure = (text: string): number => text.length * 8;
 const INSET = { top: 0, right: 0, bottom: 0, left: 0 };
 
-function scene(rootShown: boolean, reducedMotion: boolean = false, rows: { least: number; most: number } = { least: 31, most: 31 }): Scene {
+function scene(
+  rootShown: boolean,
+  reducedMotion: boolean = false,
+  rows: { least: number; most: number } = { least: 31, most: 31 },
+): Scene {
   const s: Scene = new Scene(model, measure, {
-    reducedMotion, rootShown, rows, across: rootShown ? 0 : 0.8, fit: { most: 1.15, squeeze: !rootShown },
+    reducedMotion,
+    rootShown,
+    rows,
+    across: rootShown ? 0 : 0.8,
+    fit: { most: 1.15, squeeze: !rootShown },
   });
   s.resize(800, 600, 1, INSET);
   return s;

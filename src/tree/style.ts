@@ -1,6 +1,6 @@
 /**
- * the label layer's styles, one sheet per document. The host overrides the colours with --mg-ink, --mg-hover,
- * --mg-pick and --mg-paper on the host element
+ * the label layer's styles, one sheet per document. The host overrides the colours with
+ * --mg-ink, --mg-hover, --mg-pick and --mg-paper on the host element
  */
 
 export const LABEL_CSS: string =
