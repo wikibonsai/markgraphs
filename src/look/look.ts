@@ -124,8 +124,10 @@ export function treeLook(model: TreeModel, paper: Paper): TreeLook {
     if (model.kids[i].length === 0) { leaves[i] = greens[model.subjectOf[i]]; }
   }
   // a childless subject's stalk and button wear its leaf's colour
-  const subjects: string[] = model.subjects.map((s: number, k: number): string =>
-    bandOf[k] < 0 ? leaves[s] : cssHex(branchTone(banded ? bandOf[k] : 0, banded ? n : 1, tokens)));
+  const subjects: string[] = model.subjects.map((s: number, k: number): string => {
+    if (bandOf[k] < 0) { return leaves[s]; }
+    return cssHex(branchTone(banded ? bandOf[k] : 0, banded ? n : 1, tokens));
+  });
   return {
     paper, dark, bg: cssHex(bg), soil: cssHex(tokens.soil), warm: cssHex(tokens.warm), pick: cssHex(PICK), root: cssHex(tokens.root),
     bark: cssHex(tokens.bark), subjects, leaves,

@@ -23,7 +23,13 @@ describe('readTree', () => {
 
   it('reads "\\t" indents', testIndent({ indent: '\t' }));
 
-  it('several roots hang from a nameless one', () => assert.deepEqual(outline(readTree('- a\n- b')), ['', ['a'], ['b']]));
+  it('several roots hang from a nameless one', () => assert.deepEqual(
+    outline(readTree(
+      '- a\n'
+    + '- b',
+    )),
+    ['', ['a'], ['b']],
+  ));
 
   it('no outline is no tree', () => assert.equal(readTree('sorry'), null));
 

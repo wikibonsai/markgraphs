@@ -6,15 +6,14 @@ import { entryOf, readEntry } from '../../../src/markdown';
 const relation = (entry: Entry, kind: string): string[] | undefined =>
   entry.relations.find((r: Relation): boolean => r.kind === kind)?.concepts;
 
-const CAML: string = `: title    :: Machine Learning
-: alias    :: ML
-: hypernym :: [[ai]]
-: hyponym  ::
-             - [[supervised-learning]]
-             - [[unsupervised learning]]
-: antonym  :: ''
-: tldr     :: "A branch of AI: data in, predictions out."
-`;
+const CAML: string = ': title    :: Machine Learning\n'
+                   + ': alias    :: ML\n'
+                   + ': hypernym :: [[ai]]\n'
+                   + ': hyponym  ::\n'
+                   + '             - [[supervised-learning]]\n'
+                   + '             - [[unsupervised learning]]\n'
+                   + ": antonym  :: ''\n"
+                   + ': tldr     :: "A branch of AI: data in, predictions out."\n';
 
 describe('readEntry', () => {
 

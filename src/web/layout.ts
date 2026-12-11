@@ -122,8 +122,13 @@ export function layoutWeb(web: Web): WebLayout {
                        + Math.max(0, relations.length - 1) * GROUP_GAP;
     let y: number = -tall / 2;
     for (const r of relations) {
-      const nodes: WebNode[] = r.concepts.map((name: string, i: number): WebNode =>
-        ({ name, label: spoken(name), anchor, x, y: y + HEAD + (i + 0.5) * ROW }));
+      const nodes: WebNode[] = r.concepts.map((name: string, i: number): WebNode => ({
+        name,
+        label: spoken(name),
+        anchor,
+        x,
+        y: y + HEAD + (i + 0.5) * ROW,
+      }));
       const hub: Point = { x: dir * (core.width / 2 + SIDE / 2), y: y + HEAD + (r.concepts.length * ROW) / 2 };
       clusters.push({ kind: r.kind, side, hub, heading: { x: x + dir * 10, y: y + HEAD / 2, anchor }, nodes });
       const wide: number = Math.max(textWidth(r.kind, FONT), ...nodes.map((n: WebNode): number => textWidth(n.label, FONT))) + 14;

@@ -50,14 +50,28 @@ describe('data', () => {
 
     it('round trips the arrays', () => {
       const text: string = packTree(ARRAYS);
-      assert.equal(text, '0\tr\n1\ta\n2\tb\n2\tc\n1\td');
+      assert.equal(
+        text,
+        '0\tr\n'
+      + '1\ta\n'
+      + '2\tb\n'
+      + '2\tc\n'
+      + '1\td',
+      );
       const back: UnpackedTree = unpackTree(text);
       assert.deepEqual(back, { ...ARRAYS, columns: [] });
     });
 
     it('carries extra columns, trailing empties dropped', () => {
       const text: string = packTree(ARRAYS, [['R', '', 'B', '', ''], ['', '1', '', '', '']]);
-      assert.equal(text, '0\tr\tR\n1\ta\t\t1\n2\tb\tB\n2\tc\n1\td');
+      assert.equal(
+        text,
+        '0\tr\tR\n'
+      + '1\ta\t\t1\n'
+      + '2\tb\tB\n'
+      + '2\tc\n'
+      + '1\td',
+      );
       assert.deepEqual(unpackTree(text).columns, [['R', '', 'B', '', ''], ['', '1', '', '', '']]);
     });
 
@@ -67,8 +81,20 @@ describe('data', () => {
     });
 
     it('a line that cannot be read throws with its number', () => {
-      assert.throws(() => unpackTree('0\tr\nx\ta'), /line 2/);
-      assert.throws(() => unpackTree('0\tr\n2\ta'), /line 2/);
+      assert.throws(
+        () => unpackTree(
+          '0\tr\n'
+        + 'x\ta',
+        ),
+        /line 2/,
+      );
+      assert.throws(
+        () => unpackTree(
+          '0\tr\n'
+        + '2\ta',
+        ),
+        /line 2/,
+      );
       assert.throws(() => unpackTree('0'), /line 1/);
     });
 
