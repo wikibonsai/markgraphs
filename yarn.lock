@@ -1221,7 +1221,6 @@ __metadata:
     typescript-eslint: "npm:^8.15.0"
   bin:
     before-spec: ./scripts/custom/before-spec.mjs
-    check-strings: ./scripts/custom/strings.mjs
     complexity: ./scripts/custom/complexity.mjs
     del: ./scripts/bin/del.mjs
     doc: ./scripts/custom/doc.mjs
@@ -1242,6 +1241,8 @@ __metadata:
 "@wikibonsai/twine-utils@portal:../twine-utils::locator=%40wikibonsai%2Fmarkgraphs%40workspace%3A.":
   version: 0.0.0-use.local
   resolution: "@wikibonsai/twine-utils@portal:../twine-utils::locator=%40wikibonsai%2Fmarkgraphs%40workspace%3A."
+  dependencies:
+    js-yaml: "npm:^4.1.0"
   languageName: node
   linkType: soft
 
