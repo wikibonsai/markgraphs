@@ -59,6 +59,8 @@ export interface WebLayout {
   box: { x: number; y: number; width: number; height: number };
 }
 
+interface Slot { name: string; label: string; width: number }
+
 /** broader above, narrower below, unlike to the left, alike to the right */
 const SIDES: Record<string, Side> = {
   hypernym: 'above', holonym: 'above',
@@ -78,8 +80,6 @@ const ORDER: string[] = [
 const rank = (kind: string): number => (ORDER.indexOf(kind) + 1) || ORDER.length + 1;
 
 const sideOf = (kind: string): Side => SIDES[kind] ?? 'left';
-
-interface Slot { name: string; label: string; width: number }
 
 const slot = (name: string): Slot => {
   const label: string = spoken(name);

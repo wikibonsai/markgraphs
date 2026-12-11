@@ -12,6 +12,34 @@ import { Color, cssHex, liftToContrast, luminance } from './color';
 export type Paper = 'dark' | 'light';
 
 interface Palette { young: number; old: number }
+interface PaperTokens {
+  bg: number;
+  ink: number;
+  soil: number;
+  warm: number;
+  light: [number, number];
+  root: number;
+  bark: number;
+}
+
+/** one tree's colours on one paper, as `treeLook` answers them */
+export interface TreeLook {
+  paper: Paper;
+  dark: boolean;
+  bg: string;
+  soil: string;
+  warm: string;
+  pick: string;
+  /** a lone root's leaf green */
+  root: string;
+  /** the bark: a shown root's knot and stalk, and the root side of its branches */
+  bark: string;
+  /** each subject's branch colour, in the root's list order */
+  subjects: string[];
+  /** each node's leaf colour; '' for a node with children (it is a branch, not a leaf) */
+  leaves: string[];
+}
+
 /** the juniper palette */
 const JUNIPER: Palette = { young: 0xb2dc7c, old: 0x3a8050 };
 /** the leaf greens, one per top branch, on each paper */
@@ -27,15 +55,6 @@ function slot(index: number, count: number, of: number): number {
 /** the bark a band keeps a share of */
 const BONSAI_BARK: number = 0x4e3d30;
 
-interface PaperTokens {
-  bg: number;
-  ink: number;
-  soil: number;
-  warm: number;
-  light: [number, number];
-  root: number;
-  bark: number;
-}
 /**
  * the papers: the background, the label ink, the soil, a focus's warm,
  * a branch's lightness range (sRGB HSL), the root's green and its bark
@@ -109,24 +128,6 @@ export function branchTone(band: number, n: number, paper: PaperTokens): number 
     WOOD_CONTRAST,
     paper.ink,
   );
-}
-
-/** one tree's colours on one paper, as `treeLook` answers them */
-export interface TreeLook {
-  paper: Paper;
-  dark: boolean;
-  bg: string;
-  soil: string;
-  warm: string;
-  pick: string;
-  /** a lone root's leaf green */
-  root: string;
-  /** the bark: a shown root's knot and stalk, and the root side of its branches */
-  bark: string;
-  /** each subject's branch colour, in the root's list order */
-  subjects: string[];
-  /** each node's leaf colour; '' for a node with children (it is a branch, not a leaf) */
-  leaves: string[];
 }
 
 /** every colour the drawing needs for one tree on one paper */

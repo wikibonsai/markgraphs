@@ -18,10 +18,6 @@ export const LABEL_FONT: string =
 export const ROOT_FONT: string =
   '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
 
-export function shortName(name: string): string {
-  return name.length > LONGEST ? `${name.slice(0, LONGEST - 1).trimEnd()}…` : name;
-}
-
 interface Label {
   el: HTMLDivElement;
   name: HTMLButtonElement;
@@ -33,6 +29,10 @@ interface Label {
 
 /** where a label stands on screen, its scale and its opacity */
 interface Spot { x: number; y: number; fs: number; opacity: number }
+
+export function shortName(name: string): string {
+  return name.length > LONGEST ? `${name.slice(0, LONGEST - 1).trimEnd()}…` : name;
+}
 
 export class LabelLayer {
   private readonly host: HTMLElement;

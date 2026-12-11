@@ -16,6 +16,13 @@ export interface InputActions {
 interface Drag { x: number; y: number; moved: boolean }
 interface Point { x: number; y: number }
 
+/** what input is bound to: the host, its label layer, and a client point mapped onto the host */
+export interface InputSurface {
+  host: HTMLElement;
+  labels: HTMLElement;
+  at: (e: { clientX: number; clientY: number }) => Point;
+}
+
 /** the hit radius, px, of a knot or leaf under the pointer */
 const HIT: number = 13;
 /** a press that moved this far is a drag, not a click */
@@ -30,13 +37,6 @@ export function nearest(scene: Scene, x: number, y: number): number {
     if (d < best) { best = d; hit = i; }
   }
   return hit;
-}
-
-/** what input is bound to: the host, its label layer, and a client point mapped onto the host */
-export interface InputSurface {
-  host: HTMLElement;
-  labels: HTMLElement;
-  at: (e: { clientX: number; clientY: number }) => Point;
 }
 
 /** binds the host's pointer, wheel and click handlers. Returns the unbind */

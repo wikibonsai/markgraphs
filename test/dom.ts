@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 
+export interface Dom {
+  window: Window & typeof globalThis;
+  host: HTMLElement;
+  frames: FrameRequestCallback[];
+  contexts: number;
+}
+
 /** a 2d context that records nothing and measures 8px a character: jsdom draws no canvas */
 function fakeContext(): CanvasRenderingContext2D {
   const noop = (): void => {};
@@ -13,13 +20,6 @@ function fakeContext(): CanvasRenderingContext2D {
       : noop,
     set: (): boolean => true,
   });
-}
-
-export interface Dom {
-  window: Window & typeof globalThis;
-  host: HTMLElement;
-  frames: FrameRequestCallback[];
-  contexts: number;
 }
 
 /** `context`: how many canvases get a 2d context before the rest get none */

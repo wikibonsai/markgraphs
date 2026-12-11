@@ -18,15 +18,6 @@ const SUBJECT_LEAD: number = 20;
 const MAX_STEP: number = 120;
 
 /**
- * a branch's thickness, by how much it holds: 43 nodes is as
- * thick as a branch gets, and more in a tree of thousands
- */
-export function thickness(model: TreeModel, i: number): number {
-  const most: number = Math.max(43, model.count[0] / 4.6);
-  return model.kids[i].length ? 1.8 + 7.2 * Math.sqrt(Math.min(1, model.count[i] / most)) : 1.5;
-}
-
-/**
  * what a layout reads beside the model: the row height, whether the root shows, and each node's
  * label width
  */
@@ -57,6 +48,15 @@ export interface LayoutResult {
   wide: number;
   /** leaves and folded branches on show */
   rows: number;
+}
+
+/**
+ * a branch's thickness, by how much it holds: 43 nodes is as
+ * thick as a branch gets, and more in a tree of thousands
+ */
+export function thickness(model: TreeModel, i: number): number {
+  const most: number = Math.max(43, model.count[0] / 4.6);
+  return model.kids[i].length ? 1.8 + 7.2 * Math.sqrt(Math.min(1, model.count[i] / most)) : 1.5;
 }
 
 /** lays out every node reachable through open branches */

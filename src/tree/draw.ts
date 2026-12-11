@@ -7,9 +7,6 @@ import type { TreeLook } from '../look/look';
 
 /** a leaf's length at scale 1 */
 const LEAF: number = 19;
-/** a hidden root's limb drops this far below its row before it meets the host's edge */
-export function limbDrop(k: number): number { return Math.min(46, 50 * k); }
-
 /** the screen x where a limb meets the host's edge at screen y */
 export type Edge = (sy: number) => number;
 
@@ -32,6 +29,9 @@ export interface Pen {
  * w1
  */
 interface Branch { x0: number; y0: number; w0: number; x1: number; y1: number; w1: number }
+
+/** a hidden root's limb drops this far below its row before it meets the host's edge */
+export function limbDrop(k: number): number { return Math.min(46, 50 * k); }
 
 const NX: number[] = [], NY: number[] = [], NW: number[] = [];
 function ribbon(p: Path2D, b: Branch): void {
