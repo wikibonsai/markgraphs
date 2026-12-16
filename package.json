@@ -53,12 +53,12 @@
     "ci": "e=0; yarn test || e=1; yarn lint || e=1; yarn format || e=1; yarn doc || e=1; exit $e"
   },
   "packageManager": "yarn@4.18.1",
-  "dependencies": {
-    "@wikibonsai/caml": "^0.0.12"
-  },
   "resolutions": {
     "@wikibonsai/caml": "portal:../caml",
     "@wikibonsai/twine-utils": "portal:../twine-utils"
+  },
+  "dependencies": {
+    "@wikibonsai/caml": "^0.0.12"
   },
   "devDependencies": {
     "@types/jsdom": "^30.0.0",
