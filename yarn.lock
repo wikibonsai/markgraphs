@@ -1182,7 +1182,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@wikibonsai/caml@portal:../caml::locator=%40wikibonsai%2Fmarkgraphs%40workspace%3A."
   dependencies:
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
   languageName: node
   linkType: soft
 
@@ -1191,7 +1191,7 @@ __metadata:
   resolution: "@wikibonsai/markgraphs@workspace:."
   dependencies:
     "@types/jsdom": "npm:^30.0.0"
-    "@wikibonsai/caml": "npm:^0.0.12"
+    "@wikibonsai/caml": "npm:^0.1.0"
     "@wikibonsai/soil-kit": "portal:../soil-kit/ts"
     jsdom: "npm:^26.0.0"
   languageName: unknown
@@ -1227,6 +1227,7 @@ __metadata:
     doc: ./scripts/custom/doc.mjs
     eslint: ./scripts/bin/eslint.mjs
     feat: ./scripts/custom/feat.mjs
+    manifest-order: ./scripts/custom/manifest-order.mjs
     mocha: ./scripts/bin/mocha.mjs
     nyc: ./scripts/bin/nyc.mjs
     readme: ./scripts/custom/readme.mjs
